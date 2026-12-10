@@ -1,0 +1,10 @@
+{
+  "name": "bbb-client-contract-conformance",
+  "private": true,
+  "type": "module",
+  "description": "Conformance tests for the BigBlueButton client contract. No dependencies: Node 22+ built-ins only.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 --test-force-exit tests/*.test.mjs"
+  }
+}

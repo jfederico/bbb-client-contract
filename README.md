@@ -10,7 +10,7 @@ BBB core.
 | `mutations/` | Catalogue of client mutations: arguments, role guards, validation, Akka messages |
 | `transport/` | Join and session-token flow, WebSocket protocol, `Patched_` JSON-patch opt-in |
 | `asyncapi/` | AsyncAPI description of the subscriptions |
-| `conformance/` | Conformance test suite, run against a stock BBB 4.0.x server |
+| `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev: 8 pass, 2 fail, 8 skipped. The session flow stops at the first subscription: the middleware forwards it to Hasura but returns no reply to this client, while html5 works. Under investigation; see `conformance/README.md`. |
 | `tools/` | Scripts that generate the above from the BBB source |
 
 Target: BigBlueButton `v4.0.x-develop` (4.0.7), source in `~/xdev/bigbluebutton`.
@@ -33,9 +33,9 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 | --- | --- |
 | `schema/` | Generated. 84 types, 725 fields, 87 relationships; 687 field types worked out statically, 38 `unknown`. The html5 client uses 62 types. |
 | `mutations/` | Generated. 115 mutation names, 112 callable, 105 used by html5. Role guard, validated inputs and Akka message for each. |
-| `transport/` | To do: join and session token, WebSocket protocol, `Patched_` opt-in, middleware limits. |
+| `transport/` | Written from source: join and tokens, the WebSocket handshake, rejections, limits, `Patched_` updates, mutation rules, heartbeat and reconnection. Akka's handling of disconnects and the media contract are still open. |
 | `asyncapi/` | To do. |
-| `conformance/` | To do. Needs a way to create meetings on a test server; see below. |
+| `conformance/` | 18 tests, no dependencies (Node built-ins). The 7 transport tests run without the API secret: 6 pass on bbb40-xdev, 1 fails on a known difference in its older build. The 11 session tests need the secret and have not run yet. See `conformance/README.md`. |
 
 ### Findings so far
 
@@ -49,6 +49,13 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - **3 declared mutations have no handler** (`allUsersClearEmoji`, `echoTestRunningAt`,
   `userSetEmojiStatus`). **2 handlers are not declared** but are callable
   (`presentationSetFitToWidth`, `userSetEchoTestRunning`).
+- **Authentication needs the `bbb-web` session cookie** as well as the session token, unless the
+  meeting sets `allowRequestsWithoutSession`. Native and cross-origin clients must keep the cookies
+  from `join`. See `transport/join.md`.
+- **`join` always redirects to the html5 client**; there is no parameter to choose another client.
+- **The server's "not responding" limit comes from the html5 client settings.** See
+  `transport/session.md`.
+- **Introspection is refused by the depth limit (6).** Per-type introspection queries fit.
 - **Reads are well fenced.** Every type is filtered by session variables (meeting, user, role),
   and clients cannot write to any table directly.
 
@@ -57,5 +64,8 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - Field types that come from subqueries (38) need a live Hasura introspection.
 - Checks done inside Akka (`akka-bbb-apps`) are not in the catalogue. The role guards listed are a
   minimum.
-- The conformance suite needs to create and join meetings, which needs the BBB API shared secret
-  on the test server. The tests should read it from the environment, never from this repo.
+- The session tests need the BBB API shared secret in `~/.bbb-conformance.env` on the machine that
+  runs them. They read it from there, never from this repo.
+- bbb40-xdev runs packages built from `7d27e7e206` (2026-10-14), 1,691 commits older than the
+  source the contract describes. The client API is almost the same (1 type swapped each way, 2
+  fields and 1 mutation added since), but middleware behaviour can differ.
