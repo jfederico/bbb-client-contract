@@ -43,6 +43,20 @@ moderator and a viewer, and end the meeting at the end.
 | `tests/01-transport.test.mjs` | no | API index JSON/XML, `graphql-transport-ws`, `param_missing`, unknown token, `rtt-check` |
 | `tests/02-session.test.mjs` | yes | `join` tokens and cookie, refusal without the cookie, `userJoinMeeting`, public chat round trip, moderator-only refusal, heartbeat, mutations bypassing Hasura, missing handler, depth limit, per-type introspection, meeting end signalled in data |
 
+## Proposal tests
+
+`tests/proposals/` holds tests for proposed changes to BigBlueButton, one file per proposal. They
+describe the behaviour a change should have, so **stock BigBlueButton fails them by design**; they
+pass on a server running the change. `npm test` does not run them:
+
+```sh
+npm run test:proposals
+```
+
+| File | Proposal | Stock BBB | With the change |
+| --- | --- | --- | --- |
+| `issue-1-prejoin-root-fields.test.mjs` | [jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5): before joining, decide by root fields, not operation names | 2 fail, 1 skipped | 3 pass (branch `issue-1-prejoin-root-fields`, `aedfde0908`) |
+
 ## Reading the live schema
 
 `tools/introspect.mjs` joins a test meeting as a moderator and as a viewer, reads every client type
