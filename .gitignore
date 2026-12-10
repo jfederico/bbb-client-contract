@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+.ci/
+drift-report.md

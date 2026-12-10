@@ -1,7 +1,6 @@
 {
  "provenance": {
   "source": "bigbluebutton",
-  "ref": "4d1de5aa8c",
   "describe": "v4.0.4-817-g4d1de5aa8c",
   "commit": "4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc"
  },
@@ -1657,7 +1656,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "chat_message_public.reactions",
+    "via": "chat_message_private.reactions",
     "fieldsReferenced": [
      "createdAt",
      "reactionEmoji",
@@ -8504,7 +8503,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "user_connectionStatusReport.user",
+    "via": "caption.user",
     "fieldsReferenced": [
      "authed",
      "avatar",

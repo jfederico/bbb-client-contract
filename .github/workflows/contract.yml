@@ -1,0 +1,53 @@
+# Keeps the contract in step with BigBlueButton. The steps are in tools/ci.sh; see .gitlab-ci.yml
+# for what each one does. conformance runs only when the BBB_URL variable is set (Settings >
+# Secrets and variables > Actions), with BBB_SECRET as a secret for the session tests.
+name: contract
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml
+      - run: tools/ci.sh check
+
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyyaml
+      - id: drift
+        run: tools/ci.sh drift
+        # Exit 2 means "the client API changed upstream": a failure only on the schedule.
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+      - if: always()
+        run: cat drift-report.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-report
+          path: drift-report.md
+
+  conformance:
+    if: vars.BBB_URL != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: tools/ci.sh conformance
+        env:
+          BBB_URL: ${{ vars.BBB_URL }}
+          BBB_SECRET: ${{ secrets.BBB_SECRET }}

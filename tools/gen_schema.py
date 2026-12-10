@@ -288,7 +288,7 @@ def build(src):
     changed = True
     while changed:
         changed = False
-        for n in list(used):
+        for n in sorted(used):  # sorted: a set's order changes from run to run
             for r in types[n]["relationships"]:
                 if r["target"] in types and r["name"] in idents and r["target"] not in used:
                     used.add(r["target"])
@@ -423,16 +423,23 @@ def write_readme(schema, path):
     open(path, "w").write("\n".join(out) + "\n")
 
 
-def main():
-    repo = sys.argv[1]
-    ref = sys.argv[2] if len(sys.argv) > 2 else "HEAD"
-    out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(__file__), "..", "schema")
-    schema = build(BBBSource(repo, ref))
-    merge_live(schema, os.path.join(out, "introspected.json"))
+def generate(src, out, live=True):
+    """Write the schema files to <out>. With live, merge <out>/introspected.json if it is there."""
+    schema = build(src)
+    if live:
+        merge_live(schema, os.path.join(out, "introspected.json"))
     os.makedirs(out, exist_ok=True)
     json.dump(schema, open(os.path.join(out, "client-schema.json"), "w"), indent=1)
     write_sdl(schema, os.path.join(out, "client-schema.graphql"))
     write_readme(schema, os.path.join(out, "README.md"))
+    return schema
+
+
+def main():
+    repo = sys.argv[1]
+    ref = sys.argv[2] if len(sys.argv) > 2 else "HEAD"
+    out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(__file__), "..", "schema")
+    schema = generate(BBBSource(repo, ref), out)
     ts = schema["types"]
     nf = sum(len(t["fields"]) for t in ts.values())
     unk = sum(1 for t in ts.values() for f in t["fields"] if f["type"] == "unknown")

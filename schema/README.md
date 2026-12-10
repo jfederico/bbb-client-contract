@@ -29,7 +29,7 @@ The **Row filter on** column lists the session variables each view filters by, w
 | `chat` | 13 | 2 | x-hasura-meetingid, x-hasura-userid | yes | root |
 | `chat_message_private` | 16 | 4 | x-hasura-meetingid, x-hasura-userid | yes | root |
 | `chat_message_public` | 15 | 4 | x-hasura-meetingid | yes | root |
-| `chat_message_reaction` | 3 | 1 | x-hasura-meetingid | yes | chat_message_public.reactions |
+| `chat_message_reaction` | 3 | 1 | x-hasura-meetingid | yes | chat_message_private.reactions |
 | `chat_user` | 5 | 1 | x-hasura-meetingid, x-hasura-userid | — |  |
 | `current_time` | 2 | 0 | none | yes | root |
 | `externalVideo` | 8 | 0 | x-hasura-meetingid | yes | root |
@@ -86,7 +86,7 @@ The **Row filter on** column lists the session variables each view filters by, w
 | `user_metadata` | 2 | 0 | x-hasura-meetingid, x-hasura-sessiontoken, x-hasura-userid | — |  |
 | `user_presenceLog` | 4 | 0 | x-hasura-meetingid, x-hasura-notlockedinmeeting | — |  |
 | `user_reaction` | 4 | 1 | x-hasura-meetingid, x-hasura-notlockedinmeeting, x-hasura-userid | yes | root |
-| `user_ref` | 35 | 0 | x-hasura-meetingid | yes | user_connectionStatusReport.user |
+| `user_ref` | 35 | 0 | x-hasura-meetingid | yes | caption.user |
 | `user_session` | 4 | 0 | x-hasura-meetingid, x-hasura-userid | — |  |
 | `user_session_current` | 3 | 0 | x-hasura-meetingid, x-hasura-sessiontoken, x-hasura-userid | yes | user_current.sessionCurrent |
 | `user_transcriptionError` | 3 | 0 | x-hasura-meetingid, x-hasura-userid | — |  |

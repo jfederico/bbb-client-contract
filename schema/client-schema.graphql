@@ -213,7 +213,7 @@ type chat_message_public {
   reactions: [chat_message_reaction!]!
 }
 
-# view: v_chat_message_reaction | row filter on: x-hasura-meetingid | used by html5 (chat_message_public.reactions)
+# view: v_chat_message_reaction | row filter on: x-hasura-meetingid | used by html5 (chat_message_private.reactions)
 type chat_message_reaction {
   createdAt: timestamptz
   reactionEmoji: String
@@ -1017,7 +1017,7 @@ type user_reaction {
   user: user_ref
 }
 
-# view: v_user_ref | row filter on: x-hasura-meetingid | used by html5 (user_connectionStatusReport.user)
+# view: v_user_ref | row filter on: x-hasura-meetingid | used by html5 (caption.user)
 type user_ref {
   authed: Boolean
   avatar: String

@@ -11,7 +11,7 @@ BBB core.
 | `transport/` | Join and session-token flow, WebSocket protocol, `Patched_` JSON-patch opt-in |
 | `asyncapi/` | AsyncAPI 3.1 description of the client WebSocket |
 | `conformance/` | Conformance test suite, run against a BBB 4.0.x server, and the live-schema reader |
-| `tools/` | Scripts that generate the above from the BBB source |
+| `tools/` | Scripts that generate the above from the BBB source, the drift check and the CI steps |
 
 Target: BigBlueButton `v4.0.x-develop` (4.0.7), source in `~/xdev/bigbluebutton`.
 
@@ -19,6 +19,7 @@ Target: BigBlueButton `v4.0.x-develop` (4.0.7), source in `~/xdev/bigbluebutton`
 
 The generators read the BigBlueButton source through `git show` at a ref, so the working tree is
 never touched and every output records the commit it describes. They need Python 3.10+ and PyYAML.
+Regenerating from the same commit gives the same files.
 
 ```sh
 python3 tools/gen_schema.py    ~/xdev/bigbluebutton HEAD
@@ -33,6 +34,31 @@ server (needs the API secret, see `conformance/README.md`), then regenerate:
 cd conformance && node tools/introspect.mjs --build <commit of the server's packages>
 ```
 
+## Keeping it current
+
+`tools/drift.py` compares the contract with the source:
+
+```sh
+python3 tools/drift.py check  ~/xdev/bigbluebutton                       # committed files = generator output?
+python3 tools/drift.py report ~/xdev/bigbluebutton contract upstream/v4.0.x-develop   # what changed since?
+```
+
+`report` lists changes to the client API between two refs: types, fields and row filters,
+mutations with their arguments, role guards and validation, the pre-join allowlist, rejection ids,
+close codes and limits. Either ref may be `contract`, the commit the contract records.
+
+CI runs the same steps through `tools/ci.sh`, on GitLab (`.gitlab-ci.yml`) and GitHub
+(`.github/workflows/contract.yml`). It fetches only what the generators read (a blobless clone of
+one branch, four folders):
+
+| Job | When | Fails if |
+| --- | --- | --- |
+| `check` | every push and merge request | a generated file is not what the generators produce |
+| `drift` | every push, for information; on a schedule, to alert | the client API changed on `v4.0.x-develop` since the recorded commit (report as an artifact) |
+| `conformance` | on a schedule or by hand, when `BBB_URL` is set | a conformance test fails (`BBB_SECRET` as a masked variable for the session tests) |
+
+The schedule itself is set in the CI settings (GitLab: CI/CD > Schedules); GitHub's runs on weekdays.
+
 ## Status
 
 Generated from `v4.0.x-develop` at `4d1de5aa8c`.
@@ -44,6 +70,7 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 | `transport/` | Written from source: join and tokens, the WebSocket handshake, rejections, limits, `Patched_` updates, mutation rules, heartbeat and reconnection. Akka's handling of disconnects and the media contract are still open. |
 | `asyncapi/` | Generated. AsyncAPI 3.1: the `graphql-transport-ws` messages and their payloads, plus rejection ids, close codes, limits and the pre-join allowlist read from the middleware source (no drift). Valid with `@asyncapi/parser` 3.6; a recorded session on bbb40-xdev, 107 messages including JSON patches, matches every schema. |
 | `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev (build `7d27e7e206`): 17 pass, 1 fails because of a real difference in that older build. See `conformance/README.md`. |
+| CI | `check` and `drift` run locally through `tools/ci.sh` from a fresh clone (about 20 s each). No pipeline has run on GitLab or GitHub yet. On 2026-12-10, `v4.0.x-develop` had moved to `124b8344c5` with no change to the client API. |
 
 ### Findings so far
 
@@ -71,6 +98,10 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - **Introspection is refused by the depth limit (6).** Per-type introspection queries fit.
 - **Moderators and viewers see the same schema.** Every client is the Hasura role `bbb_client`;
   what differs is rows, through row filters, and which mutations succeed, through handler guards.
+- **The client API changes inside a release line.** From the deployed build (`7d27e7e206`) to
+  `4d1de5aa8c`, `tools/drift.py report` finds 20 changes: a type swapped each way, new fields, a new
+  mutation, a new rejection id, row filters on renamed session variables, and a **new required
+  argument** on `captionSubmitTranscript`, which breaks a client that does not send it.
 - **Reads are well fenced.** Every type is filtered by session variables (meeting, user, role),
   and clients cannot write to any table directly.
 

@@ -1,0 +1,61 @@
+# Keeps the contract in step with BigBlueButton. The steps are in tools/ci.sh.
+#
+# - check: on every push and merge request. Generated files must match the generators.
+# - drift: on every push (informational) and on a schedule (fails when the client API changed
+#   upstream, so someone looks). Set up the schedule in CI/CD > Schedules.
+# - conformance: when BBB_URL is set as a CI/CD variable, on a schedule or by hand. Add BBB_SECRET as
+#   a masked, protected variable for the session tests. The runner must reach that server.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+
+.python:
+  image: python:3.12
+  before_script:
+    - pip install --quiet --disable-pip-version-check pyyaml
+  cache:
+    key: bbb-source
+    paths: [.ci/bigbluebutton]
+
+check:
+  extends: .python
+  script: tools/ci.sh check
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+
+.drift:
+  extends: .python
+  script: tools/ci.sh drift
+  artifacts:
+    when: always
+    paths: [drift-report.md]
+    expose_as: drift report
+
+# On a push the report is for information: exit 2 (the API changed upstream) is allowed.
+drift:
+  extends: .drift
+  allow_failure:
+    exit_codes: [2]
+  rules:
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+
+# On the schedule it fails, so a change upstream gets looked at.
+drift:scheduled:
+  extends: .drift
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+
+conformance:
+  image: node:24
+  script: tools/ci.sh conformance
+  rules:
+    - if: $BBB_URL == null || $BBB_URL == ""
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - when: manual
+      allow_failure: true

@@ -450,7 +450,6 @@ components:
           type: object
 x-bbb-source:
   source: bigbluebutton
-  ref: 4d1de5aa8c
   describe: v4.0.4-817-g4d1de5aa8c
   commit: 4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc
 x-bbb-rejections:

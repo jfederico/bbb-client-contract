@@ -32,5 +32,6 @@ class BBBSource:
         return idents, len(docs)
 
     def provenance(self):
-        return {"source": "bigbluebutton", "ref": self.ref,
-                "describe": self.describe, "commit": self.commit}
+        # Not the ref name as typed ("HEAD", a branch): only what identifies the source, so that
+        # regenerating from the same commit gives the same files.
+        return {"source": "bigbluebutton", "describe": self.describe, "commit": self.commit}

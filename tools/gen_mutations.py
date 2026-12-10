@@ -226,15 +226,21 @@ def write_readme(cat, path):
     open(path, "w").write("\n".join(out) + "\n")
 
 
-def main():
-    repo = sys.argv[1]
-    ref = sys.argv[2] if len(sys.argv) > 2 else "HEAD"
-    out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(__file__), "..", "mutations")
-    cat = build(BBBSource(repo, ref))
+def generate(src, out):
+    """Write the mutation catalogue files to <out>."""
+    cat = build(src)
     os.makedirs(out, exist_ok=True)
     json.dump(cat, open(os.path.join(out, "catalogue.json"), "w"), indent=1)
     write_sdl(cat, os.path.join(out, "mutations.graphql"))
     write_readme(cat, os.path.join(out, "README.md"))
+    return cat
+
+
+def main():
+    repo = sys.argv[1]
+    ref = sys.argv[2] if len(sys.argv) > 2 else "HEAD"
+    out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(__file__), "..", "mutations")
+    cat = generate(BBBSource(repo, ref), out)
     ms = cat["mutations"]
     print(f"mutations={len(ms)} html5={sum(m['html5Uses'] for m in ms.values())} "
           f"no_akka_msg={sum(1 for m in ms.values() if m.get('handler') and not m.get('akkaMessages'))} "
