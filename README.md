@@ -10,7 +10,7 @@ BBB core.
 | `mutations/` | Catalogue of client mutations: arguments, role guards, validation, Akka messages |
 | `transport/` | Join and session-token flow, WebSocket protocol, `Patched_` JSON-patch opt-in |
 | `asyncapi/` | AsyncAPI description of the subscriptions |
-| `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev (build `7d27e7e206`): 17 pass, 1 fails because of a real difference in that older build. See `conformance/README.md`. |
+| `conformance/` | Conformance test suite, run against a BBB 4.0.x server, and the live-schema reader |
 | `tools/` | Scripts that generate the above from the BBB source |
 
 Target: BigBlueButton `v4.0.x-develop` (4.0.7), source in `~/xdev/bigbluebutton`.
@@ -25,17 +25,24 @@ python3 tools/gen_schema.py    ~/xdev/bigbluebutton HEAD
 python3 tools/gen_mutations.py ~/xdev/bigbluebutton HEAD
 ```
 
+`gen_schema.py` also merges `schema/introspected.json` when it is there. To refresh that file from a
+server (needs the API secret, see `conformance/README.md`), then regenerate:
+
+```sh
+cd conformance && node tools/introspect.mjs --build <commit of the server's packages>
+```
+
 ## Status
 
 Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 
 | Part | State |
 | --- | --- |
-| `schema/` | Generated. 84 types, 725 fields, 87 relationships; 687 field types worked out statically, 38 `unknown`. The html5 client uses 62 types. |
+| `schema/` | Generated. 84 types, 725 fields, 87 relationships. 687 field types worked out statically and all 678 checked agree with a live server; 32 read from it; 6 `unknown` (a type that server does not have yet). Nullability from the live server. The html5 client uses 62 types. |
 | `mutations/` | Generated. 115 mutation names, 112 callable, 105 used by html5. Role guard, validated inputs and Akka message for each. |
 | `transport/` | Written from source: join and tokens, the WebSocket handshake, rejections, limits, `Patched_` updates, mutation rules, heartbeat and reconnection. Akka's handling of disconnects and the media contract are still open. |
 | `asyncapi/` | To do. |
-| `conformance/` | 18 tests, no dependencies (Node built-ins). The 7 transport tests run without the API secret: 6 pass on bbb40-xdev, 1 fails on a known difference in its older build. The 11 session tests need the secret and have not run yet. See `conformance/README.md`. |
+| `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev (build `7d27e7e206`): 17 pass, 1 fails because of a real difference in that older build. See `conformance/README.md`. |
 
 ### Findings so far
 
@@ -61,16 +68,20 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - **The server's "not responding" limit comes from the html5 client settings.** See
   `transport/session.md`.
 - **Introspection is refused by the depth limit (6).** Per-type introspection queries fit.
+- **Moderators and viewers see the same schema.** Every client is the Hasura role `bbb_client`;
+  what differs is rows, through row filters, and which mutations succeed, through handler guards.
 - **Reads are well fenced.** Every type is filtered by session variables (meeting, user, role),
   and clients cannot write to any table directly.
 
 ### Not covered yet
 
-- Field types that come from subqueries (38) need a live Hasura introspection.
+- 6 field types stay `unknown`: they belong to `breakoutRoom_lastJoinedRoom`, which is newer than the
+  server that was introspected. Introspecting a server built from the same source will fill them.
 - Checks done inside Akka (`akka-bbb-apps`) are not in the catalogue. The role guards listed are a
   minimum.
 - The session tests need the BBB API shared secret in `~/.bbb-conformance.env` on the machine that
   runs them. They read it from there, never from this repo.
 - bbb40-xdev runs packages built from `7d27e7e206` (2026-10-14), 1,691 commits older than the
-  source the contract describes. The client API is almost the same (1 type swapped each way, 2
-  fields and 1 mutation added since), but middleware behaviour can differ.
+  source the contract describes. Its live schema is a subset of the source's: 2 types, 2 fields and
+  the mutation `breakoutRoomUnassignUser` are in the source but not served, and it serves nothing
+  the source lacks. Middleware behaviour differs more (see `conformance/README.md`).

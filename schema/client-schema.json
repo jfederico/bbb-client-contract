@@ -1,7 +1,7 @@
 {
  "provenance": {
   "source": "bigbluebutton",
-  "ref": "HEAD",
+  "ref": "4d1de5aa8c",
   "describe": "v4.0.4-817-g4d1de5aa8c",
   "commit": "4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc"
  },
@@ -15,103 +15,137 @@
      "name": "assignedAt",
      "column": "assignedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isUserCurrentlyInRoom",
      "column": "isUserCurrentlyInRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasJoined",
      "column": "hasJoined",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isLastAssignedRoom",
      "column": "isLastAssignedRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "durationInSeconds",
      "column": "durationInSeconds",
      "sqlType": "int4",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "endedAt",
      "column": "endedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "freeJoin",
      "column": "freeJoin",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "inviteDismissedAt",
      "column": "inviteDismissedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "isDefaultName",
      "column": "isDefaultName",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "joinURL",
      "column": "joinURL",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "sendInvitationToModerators",
      "column": "sendInvitationToModerators",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "shortName",
      "column": "shortName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "showInvitation",
      "column": "showInvitation",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "startedAt",
      "column": "startedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -178,49 +212,65 @@
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isLastAssignedRoom",
      "column": "isLastAssignedRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "assignedAt",
      "column": "assignedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "inviteDismissedAt",
      "column": "inviteDismissedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "isLastJoinedRoom",
      "column": "isLastJoinedRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasJoined",
      "column": "hasJoined",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "joinedAt",
      "column": "joinedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "isUserCurrentlyInRoom",
      "column": "isUserCurrentlyInRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -271,37 +321,49 @@
      "name": "captureNotes",
      "column": "captureNotes",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captureSlides",
      "column": "captureSlides",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "durationInSeconds",
      "column": "durationInSeconds",
      "sqlType": "int4",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "freeJoin",
      "column": "freeJoin",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sendInvitationToModerators",
      "column": "sendInvitationToModerators",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "startedAt",
      "column": "startedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -335,79 +397,105 @@
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "captureNotes",
      "column": "captureNotes",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captureSlides",
      "column": "captureSlides",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "durationInSeconds",
      "column": "durationInSeconds",
      "sqlType": "int4",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "endedAt",
      "column": "endedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "freeJoin",
      "column": "freeJoin",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isDefaultName",
      "column": "isDefaultName",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "sendInvitationToModerators",
      "column": "sendInvitationToModerators",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "shortName",
      "column": "shortName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "startedAt",
      "column": "startedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -509,13 +597,17 @@
      "name": "isAudioOnly",
      "column": "isAudioOnly",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -556,31 +648,41 @@
      "name": "assignedAt",
      "column": "assignedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "inviteDismissedAt",
      "column": "inviteDismissedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "joinURL",
      "column": "joinURL",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "joinedAt",
      "column": "joinedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -616,25 +718,33 @@
      "name": "activityName",
      "column": "activityName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "bucketTime",
      "column": "bucketTime",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "count",
      "column": "count",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -661,25 +771,36 @@
      "name": "totalOfBreakoutRooms",
      "column": "totalOfBreakoutRooms",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "totalOfIsUserCurrentlyInRoom",
      "column": "totalOfIsUserCurrentlyInRoom",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "totalOfShowInvitation",
      "column": "totalOfShowInvitation",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "totalOfJoinURL",
      "column": "totalOfJoinURL",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -720,19 +841,26 @@
      "name": "activityName",
      "column": "activityName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "bucketTime",
      "column": "bucketTime",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "total",
      "column": "total",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -755,37 +883,49 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "captionText",
      "column": "captionText",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "captionId",
      "column": "captionId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "captionType",
      "column": "captionType",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "locale",
      "column": "locale",
      "sqlType": "varchar(15)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -825,13 +965,17 @@
      "name": "locale",
      "column": "locale",
      "sqlType": "varchar(15)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "captionType",
      "column": "captionType",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -867,37 +1011,49 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "captionText",
      "column": "captionText",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "captionId",
      "column": "captionId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "captionType",
      "column": "captionType",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "locale",
      "column": "locale",
      "sqlType": "varchar(15)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -930,79 +1086,107 @@
      "name": "chatId",
      "column": "chatId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "lastSeenAt",
      "column": "lastSeenAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "participantId",
      "column": "participantId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "public",
      "column": "public",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "totalMessages",
      "column": "totalMessages",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "totalUnread",
      "column": "totalUnread",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "visible",
      "column": "visible",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "pinnedMessageId",
      "column": "pinnedMessageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pinnedByUserId",
      "column": "pinnedByUserId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pinnedAt",
      "column": "pinnedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "lastMessage",
      "column": "lastMessage",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "lastMessageAt",
      "column": "lastMessageAt",
      "sqlType": null,
-     "type": "unknown"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "lastMessageDeletedByName",
      "column": "lastMessageDeletedByName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -1061,97 +1245,129 @@
      "name": "chatEmphasizedText",
      "column": "chatEmphasizedText",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "chatId",
      "column": "chatId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "correlationId",
      "column": "correlationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "deletedAt",
      "column": "deletedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "message",
      "column": "message",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageAsHtml",
      "column": "messageAsHtml",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageId",
      "column": "messageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "messageMetadata",
      "column": "messageMetadata",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageSequence",
      "column": "messageSequence",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "messageType",
      "column": "messageType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "recipientHasSeen",
      "column": "recipientHasSeen",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "senderId",
      "column": "senderId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "senderName",
      "column": "senderName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "senderRole",
      "column": "senderRole",
      "sqlType": "varchar(20)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "editedAt",
      "column": "editedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -1224,91 +1440,121 @@
      "name": "chatEmphasizedText",
      "column": "chatEmphasizedText",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "chatId",
      "column": "chatId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "correlationId",
      "column": "correlationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "deletedAt",
      "column": "deletedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "message",
      "column": "message",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageAsHtml",
      "column": "messageAsHtml",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageId",
      "column": "messageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "messageMetadata",
      "column": "messageMetadata",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageSequence",
      "column": "messageSequence",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "messageType",
      "column": "messageType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "senderId",
      "column": "senderId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "senderName",
      "column": "senderName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "senderRole",
      "column": "senderRole",
      "sqlType": "varchar(20)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "editedAt",
      "column": "editedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -1371,19 +1617,25 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "reactionEmoji",
      "column": "reactionEmoji",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -1405,7 +1657,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "chat_message_private.reactions",
+    "via": "chat_message_public.reactions",
     "fieldsReferenced": [
      "createdAt",
      "reactionEmoji",
@@ -1420,31 +1672,41 @@
      "name": "chatId",
      "column": "chatId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "lastSeenAt",
      "column": "lastSeenAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "lastTypingAt",
      "column": "lastTypingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -1486,13 +1748,19 @@
      "name": "currentTimestamp",
      "column": "currentTimestamp",
      "sqlType": null,
-     "type": "unknown"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "currentTimeMillis",
      "column": "currentTimeMillis",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -1517,49 +1785,65 @@
      "name": "externalVideoId",
      "column": "externalVideoId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "externalVideoUrl",
      "column": "externalVideoUrl",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "playerPlaybackRate",
      "column": "playerPlaybackRate",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "playerPlaying",
      "column": "playerPlaying",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "playerCurrentTime",
      "column": "playerCurrentTime",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "startedSharingAt",
      "column": "startedSharingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "stoppedSharingAt",
      "column": "stoppedSharingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "updatedAt",
      "column": "updatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -1595,61 +1879,81 @@
      "name": "cameraDockAspectRatio",
      "column": "cameraDockAspectRatio",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "cameraDockIsResizing",
      "column": "cameraDockIsResizing",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "cameraDockPlacement",
      "column": "cameraDockPlacement",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "cameraWithFocus",
      "column": "cameraWithFocus",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "currentLayoutType",
      "column": "currentLayoutType",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "presentationMinimized",
      "column": "presentationMinimized",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "propagateLayout",
      "column": "propagateLayout",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "screenshareAsContent",
      "column": "screenshareAsContent",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "setByUserId",
      "column": "setByUserId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "updatedAt",
      "column": "updatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -1687,31 +1991,41 @@
      "name": "groupId",
      "column": "groupId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "mediaType",
      "column": "mediaType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "locked",
      "column": "locked",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "record",
      "column": "record",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "createdBy",
      "column": "createdBy",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -1744,181 +2058,241 @@
      "name": "bannerColor",
      "column": "bannerColor",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "bannerText",
      "column": "bannerText",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "createdTime",
      "column": "createdTime",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "customLogoUrl",
      "column": "customLogoUrl",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "customDarkLogoUrl",
      "column": "customDarkLogoUrl",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "disabledFeatures",
      "column": "disabledFeatures",
      "sqlType": "varchar[]",
-     "type": "_text"
+     "type": "[String!]",
+     "liveType": "[String!]",
+     "nonNull": false
     },
     {
      "name": "durationInSeconds",
      "column": "durationInSeconds",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "endWhenNoModerator",
      "column": "endWhenNoModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "endWhenNoModeratorDelayInMinutes",
      "column": "endWhenNoModeratorDelayInMinutes",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "ended",
      "column": "ended",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "endedAt",
      "column": "endedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "endedBy",
      "column": "endedBy",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "endedByUserName",
      "column": "endedByUserName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "endedReasonCode",
      "column": "endedReasonCode",
      "sqlType": "varchar(200)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "extId",
      "column": "extId",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isBreakout",
      "column": "isBreakout",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "loginUrl",
      "column": "loginUrl",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "logoutUrl",
      "column": "logoutUrl",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "maxPinnedCameras",
      "column": "maxPinnedCameras",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "meetingCameraCap",
      "column": "meetingCameraCap",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "cameraBridge",
      "column": "cameraBridge",
      "sqlType": "varchar(30)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "screenShareBridge",
      "column": "screenShareBridge",
      "sqlType": "varchar(30)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "audioBridge",
      "column": "audioBridge",
      "sqlType": "varchar(30)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "notifyRecordingAppend",
      "column": "notifyRecordingAppend",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "notifyRecordingIsOn",
      "column": "notifyRecordingIsOn",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "presentationUploadExternalDescription",
      "column": "presentationUploadExternalDescription",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "presentationUploadExternalUrl",
      "column": "presentationUploadExternalUrl",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -2036,61 +2410,81 @@
      "name": "breakoutRooms",
      "column": "breakoutRooms",
      "sqlType": "varchar[]",
-     "type": "_text"
+     "type": "[String!]",
+     "liveType": "[String!]",
+     "nonNull": false
     },
     {
      "name": "captureNotes",
      "column": "captureNotes",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captureNotesFilename",
      "column": "captureNotesFilename",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "captureSlides",
      "column": "captureSlides",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captureSlidesFilename",
      "column": "captureSlidesFilename",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "freeJoin",
      "column": "freeJoin",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "parentMeetingId",
      "column": "parentMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "privateChatEnabled",
      "column": "privateChatEnabled",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "record",
      "column": "record",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2116,14 +2510,18 @@
     {
      "name": "name",
      "column": "name",
-     "sqlType": null,
-     "type": "unknown"
+     "sqlType": "text",
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "settings",
      "column": "settings",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2150,7 +2548,9 @@
      "name": "clientSettingsJson",
      "column": "clientSettingsJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2177,73 +2577,98 @@
      "name": "hasBreakoutRoom",
      "column": "hasBreakoutRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasCameraAsContent",
      "column": "hasCameraAsContent",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasCaption",
      "column": "hasCaption",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasCurrentPresentation",
      "column": "hasCurrentPresentation",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasExternalVideo",
      "column": "hasExternalVideo",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasPoll",
      "column": "hasPoll",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasScreenshare",
      "column": "hasScreenshare",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasScreenshareAsContent",
      "column": "hasScreenshareAsContent",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasSharedNotes",
      "column": "hasSharedNotes",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hasTimer",
      "column": "hasTimer",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isSharedNotesPinned",
      "column": "isSharedNotesPinned",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "showRemainingTime",
      "column": "showRemainingTime",
      "sqlType": null,
-     "type": "unknown"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "typeSource": "live",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2283,25 +2708,33 @@
      "name": "groupId",
      "column": "groupId",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "groupIndex",
      "column": "groupIndex",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "usersExtId",
      "column": "usersExtId",
      "sqlType": "varchar[]",
-     "type": "_text"
+     "type": "[String!]",
+     "liveType": "[\u2026!]!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -2333,7 +2766,9 @@
      "name": "learningDashboardAccessToken",
      "column": "learningDashboardAccessToken",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2362,79 +2797,105 @@
      "name": "disableCam",
      "column": "disableCam",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "disableMic",
      "column": "disableMic",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "disableNotes",
      "column": "disableNotes",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "disablePrivateChat",
      "column": "disablePrivateChat",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "disablePublicChat",
      "column": "disablePublicChat",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "presenterPolicy",
      "column": "presenterPolicy",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "hasActiveLockSetting",
      "column": "hasActiveLockSetting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hideUserList",
      "column": "hideUserList",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hideViewersAnnotation",
      "column": "hideViewersAnnotation",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "hideViewersCursor",
      "column": "hideViewersCursor",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "lockOnJoin",
      "column": "lockOnJoin",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "lockOnJoinConfigurable",
      "column": "lockOnJoinConfigurable",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "webcamsOnlyForModerator",
      "column": "webcamsOnlyForModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2475,37 +2936,54 @@
      "name": "isRecording",
      "column": "isRecording",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "previousRecordedTimeInSeconds",
      "column": "previousRecordedTimeInSeconds",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "startedAt",
      "column": "startedAt",
      "sqlType": null,
-     "type": "unknown"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "startedBy",
      "column": "startedBy",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "stoppedAt",
      "column": "stoppedAt",
      "sqlType": null,
-     "type": "unknown"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "stoppedBy",
      "column": "stoppedBy",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2538,25 +3016,33 @@
      "name": "allowStartStopRecording",
      "column": "allowStartStopRecording",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "autoStartRecording",
      "column": "autoStartRecording",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "keepEvents",
      "column": "keepEvents",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "record",
      "column": "record",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2583,85 +3069,113 @@
      "name": "allowModsToEjectCameras",
      "column": "allowModsToEjectCameras",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "allowModsToUnmuteUsers",
      "column": "allowModsToUnmuteUsers",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "authenticatedGuest",
      "column": "authenticatedGuest",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "allowPromoteGuestToModerator",
      "column": "allowPromoteGuestToModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "guestLobbyMessage",
      "column": "guestLobbyMessage",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "guestPolicy",
      "column": "guestPolicy",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "maxUserConcurrentAccesses",
      "column": "maxUserConcurrentAccesses",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "maxUsers",
      "column": "maxUsers",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "meetingLayout",
      "column": "meetingLayout",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "moderatorsCanMuteAudio",
      "column": "moderatorsCanMuteAudio",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "moderatorsCanUnmuteAudio",
      "column": "moderatorsCanUnmuteAudio",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userCameraCap",
      "column": "userCameraCap",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "webcamsOnlyForModerator",
      "column": "webcamsOnlyForModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "multiUserWhiteboardEnabled",
      "column": "multiUserWhiteboardEnabled",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "requireUserConsentBeforeUnmuting",
@@ -2699,25 +3213,33 @@
      "name": "dialNumber",
      "column": "dialNumber",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "muteOnStart",
      "column": "muteOnStart",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "telVoice",
      "column": "telVoice",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "voiceConf",
      "column": "voiceConf",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2744,49 +3266,65 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "icon",
      "column": "icon",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "isSingleUserNotification",
      "column": "isSingleUserNotification",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "messageDescription",
      "column": "messageDescription",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "messageId",
      "column": "messageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "messageValues",
      "column": "messageValues",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "notificationType",
      "column": "notificationType",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "role",
      "column": "role",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2830,43 +3368,57 @@
      "name": "javascriptEntrypointIntegrity",
      "column": "javascriptEntrypointIntegrity",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "javascriptEntrypointUrl",
      "column": "javascriptEntrypointUrl",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "loggerSettings",
      "column": "loggerSettings",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "localesBaseUrl",
      "column": "localesBaseUrl",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "loadFailureReason",
      "column": "loadFailureReason",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "loadFailureSource",
      "column": "loadFailureSource",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -2901,55 +3453,73 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "pluginName",
      "column": "pluginName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "subChannelName",
      "column": "subChannelName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "channelName",
      "column": "channelName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "entryId",
      "column": "entryId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "payloadJson",
      "column": "payloadJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "createdBy",
      "column": "createdBy",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "updatedAt",
      "column": "updatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "toRoles",
      "column": "toRoles",
      "sqlType": "varchar[]",
-     "type": "_text"
+     "type": "[String!]",
+     "liveType": "[String!]",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -3001,55 +3571,73 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "pluginName",
      "column": "pluginName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "subChannelName",
      "column": "subChannelName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "channelName",
      "column": "channelName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "entryId",
      "column": "entryId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "payloadJson",
      "column": "payloadJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "createdBy",
      "column": "createdBy",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "updatedAt",
      "column": "updatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "toRoles",
      "column": "toRoles",
      "sqlType": "varchar[]",
-     "type": "_text"
+     "type": "[String!]",
+     "liveType": "[String!]",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -3090,79 +3678,105 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "ended",
      "column": "ended",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "multipleResponses",
      "column": "multipleResponses",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "numResponders",
      "column": "numResponders",
-     "sqlType": "boolean",
-     "type": "Boolean"
+     "sqlType": "integer",
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "ownerId",
      "column": "ownerId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pollId",
      "column": "pollId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "published",
      "column": "published",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "publishedAt",
      "column": "publishedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "publishedShowingAnswer",
      "column": "publishedShowingAnswer",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "questionText",
      "column": "questionText",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "quiz",
      "column": "quiz",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "secret",
      "column": "secret",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "type",
      "column": "type",
      "sqlType": "varchar(30)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -3222,7 +3836,9 @@
      "name": "responded",
      "column": "responded",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -3260,19 +3876,25 @@
      "name": "optionDesc",
      "column": "optionDesc",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "optionId",
      "column": "optionId",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int!",
+     "nonNull": true
     },
     {
      "name": "pollId",
      "column": "pollId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -3303,49 +3925,67 @@
      "name": "correctOption",
      "column": "correctOption",
      "sqlType": null,
-     "type": "unknown"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "optionDesc",
      "column": "optionDesc",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "optionId",
      "column": "optionId",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int!",
+     "nonNull": true
     },
     {
      "name": "optionResponsesCount",
      "column": "optionResponsesCount",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "pollId",
      "column": "pollId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pollResponsesCount",
      "column": "pollResponsesCount",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "questionText",
      "column": "questionText",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "type",
      "column": "type",
      "sqlType": "varchar(30)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -3408,43 +4048,59 @@
      "name": "optionDescIds",
      "column": "optionDescIds",
      "sqlType": null,
-     "type": "unknown"
+     "type": "[String!]",
+     "liveType": "[String!]",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "optionIds",
      "column": "optionIds",
      "sqlType": null,
-     "type": "unknown"
+     "type": "[Int!]",
+     "liveType": "[Int!]",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "pollId",
      "column": "pollId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "questionText",
      "column": "questionText",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "responded",
      "column": "responded",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "type",
      "column": "type",
      "sqlType": "varchar(30)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -3511,37 +4167,49 @@
      "name": "annotationId",
      "column": "annotationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pageId",
      "column": "pageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "annotationInfo",
      "column": "annotationInfo",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastUpdatedAt",
      "column": "lastUpdatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -3626,37 +4294,49 @@
      "name": "annotationId",
      "column": "annotationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pageId",
      "column": "pageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "updatedAt",
      "column": "updatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "annotationInfo",
      "column": "annotationInfo",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -3741,127 +4421,173 @@
      "name": "content",
      "column": "content",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "fitToWidth",
      "column": "fitToWidth",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "height",
      "column": "height",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "heightRatio",
      "column": "heightRatio",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "infiniteWhiteboard",
      "column": "infiniteWhiteboard",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isCurrentPage",
      "column": "isCurrentPage",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "num",
      "column": "num",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "pageId",
      "column": "pageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "scaledHeight",
      "column": "scaledHeight",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "scaledViewBoxHeight",
      "column": "scaledViewBoxHeight",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "scaledViewBoxWidth",
      "column": "scaledViewBoxWidth",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "scaledWidth",
      "column": "scaledWidth",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "slideRevealed",
      "column": "slideRevealed",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "urlsJson",
      "column": "urlsJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "viewBoxHeight",
      "column": "viewBoxHeight",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "viewBoxWidth",
      "column": "viewBoxWidth",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "width",
      "column": "width",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "widthRatio",
      "column": "widthRatio",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "xOffset",
      "column": "xOffset",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "yOffset",
      "column": "yOffset",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -3913,181 +4639,248 @@
      "name": "content",
      "column": "content",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "downloadFileExtension",
      "column": "downloadFileExtension",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "downloadFileUri",
      "column": "downloadFileUri",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "downloadable",
      "column": "downloadable",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "fitToWidth",
      "column": "fitToWidth",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "height",
      "column": "height",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "heightRatio",
      "column": "heightRatio",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "infiniteWhiteboard",
      "column": "infiniteWhiteboard",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isCurrentPage",
      "column": "isCurrentPage",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isDefaultPresentation",
      "column": "isDefaultPresentation",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "nextPagesSvg",
      "column": "nextPagesSvg",
-     "sqlType": "boolean",
-     "type": "Boolean"
+     "sqlType": null,
+     "type": "[String!]",
+     "liveType": "[String!]",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "num",
      "column": "num",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "pageId",
      "column": "pageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationFilenameConverted",
      "column": "presentationFilenameConverted",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationName",
      "column": "presentationName",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "removable",
      "column": "removable",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "scaledHeight",
      "column": "scaledHeight",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "scaledViewBoxHeight",
      "column": "scaledViewBoxHeight",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "scaledViewBoxWidth",
      "column": "scaledViewBoxWidth",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "scaledWidth",
      "column": "scaledWidth",
      "sqlType": null,
-     "type": "unknown"
+     "type": "numeric",
+     "liveType": "numeric",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "slideRevealed",
      "column": "slideRevealed",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "totalPages",
      "column": "totalPages",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "urlsJson",
      "column": "urlsJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "viewBoxHeight",
      "column": "viewBoxHeight",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "viewBoxWidth",
      "column": "viewBoxWidth",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "width",
      "column": "width",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "widthRatio",
      "column": "widthRatio",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "xOffset",
      "column": "xOffset",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "yOffset",
      "column": "yOffset",
      "sqlType": "NUMERIC",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -4140,49 +4933,65 @@
      "name": "isCurrentPage",
      "column": "isCurrentPage",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "lastUpdatedAt",
      "column": "lastUpdatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pageId",
      "column": "pageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "xPercent",
      "column": "xPercent",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "yPercent",
      "column": "yPercent",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -4343,133 +5152,177 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "current",
      "column": "current",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "downloadFileExtension",
      "column": "downloadFileExtension",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "downloadFileUri",
      "column": "downloadFileUri",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "downloadable",
      "column": "downloadable",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "exportToChatCurrentPage",
      "column": "exportToChatCurrentPage",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "exportToChatHasError",
      "column": "exportToChatHasError",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "exportToChatInProgress",
      "column": "exportToChatInProgress",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "exportToChatStatus",
      "column": "exportToChatStatus",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "filenameConverted",
      "column": "filenameConverted",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "isDefault",
      "column": "isDefault",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "removable",
      "column": "removable",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "uploadCompletionNotified",
      "column": "uploadCompletionNotified",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "totalPages",
      "column": "totalPages",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "totalPagesUploaded",
      "column": "totalPagesUploaded",
-     "sqlType": "boolean",
-     "type": "Boolean"
+     "sqlType": "bigint",
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "uploadCompleted",
      "column": "uploadCompleted",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "uploadErrorDetailsJson",
      "column": "uploadErrorDetailsJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "uploadErrorMsgKey",
      "column": "uploadErrorMsgKey",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "uploadInProgress",
      "column": "uploadInProgress",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "uploadTemporaryId",
      "column": "uploadTemporaryId",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "uploadUserId",
@@ -4480,8 +5333,10 @@
     {
      "name": "firstPageThumbnailUrl",
      "column": "firstPageThumbnailUrl",
-     "sqlType": "boolean",
-     "type": "Boolean"
+     "sqlType": "text",
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -4538,19 +5393,25 @@
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "uploadTemporaryId",
      "column": "uploadTemporaryId",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "uploadToken",
      "column": "uploadToken",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -4590,61 +5451,81 @@
      "name": "contentType",
      "column": "contentType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "hasAudio",
      "column": "hasAudio",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "screenshareConf",
      "column": "screenshareConf",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "screenshareId",
      "column": "screenshareId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "startedAt",
      "column": "startedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "stoppedAt",
      "column": "stoppedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "stream",
      "column": "stream",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "vidHeight",
      "column": "vidHeight",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "vidWidth",
      "column": "vidWidth",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "voiceConf",
      "column": "voiceConf",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -4682,37 +5563,49 @@
      "name": "lastUpdatedAt",
      "column": "lastUpdatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "model",
      "column": "model",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "padId",
      "column": "padId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "pinned",
      "column": "pinned",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sharedNotesExtId",
      "column": "sharedNotesExtId",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -4745,49 +5638,65 @@
      "name": "accumulated",
      "column": "accumulated",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "active",
      "column": "active",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "running",
      "column": "running",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "songTrack",
      "column": "songTrack",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "startedAt",
      "column": "startedAt",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "stopwatch",
      "column": "stopwatch",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "time",
      "column": "time",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "elapsed",
      "column": "elapsed",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -4823,265 +5732,353 @@
      "name": "authed",
      "column": "authed",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "avatar",
      "column": "avatar",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "away",
      "column": "away",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "awayTime",
      "column": "awayTime",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "banned",
      "column": "banned",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captionLocale",
      "column": "captionLocale",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "clientType",
      "column": "clientType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "color",
      "column": "color",
      "sqlType": "varchar(7)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "disconnected",
      "column": "disconnected",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "expired",
      "column": "expired",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "extId",
      "column": "extId",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "bot",
      "column": "bot",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "guest",
      "column": "guest",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "guestStatus",
      "column": "guestStatus",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "whiteboardWriteAccess",
      "column": "whiteboardWriteAccess",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isDialIn",
      "column": "isDialIn",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isModerator",
      "column": "isModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean!",
+     "nonNull": true
     },
     {
      "name": "currentlyInMeeting",
      "column": "currentlyInMeeting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isRunningEchoTest",
      "column": "isRunningEchoTest",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isSharingCamera",
      "column": "isSharingCamera",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "joined",
      "column": "joined",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "locked",
      "column": "locked",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "loggedOut",
      "column": "loggedOut",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "mobile",
      "column": "mobile",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "nameSortable",
      "column": "nameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "firstName",
      "column": "firstName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "firstNameSortable",
      "column": "firstNameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastFloorTime",
      "column": "lastFloorTime",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastName",
      "column": "lastName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastNameSortable",
      "column": "lastNameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "pinned",
      "column": "pinned",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "pinnedTime",
      "column": "pinnedTime",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "presenter",
      "column": "presenter",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "raiseHand",
      "column": "raiseHand",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "raiseHandTime",
      "column": "raiseHandTime",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "reactionEmoji",
      "column": "reactionEmoji",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "registeredAt",
      "column": "registeredAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "registeredOn",
      "column": "registeredOn",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "role",
      "column": "role",
      "sqlType": "varchar(20)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "speechLocale",
      "column": "speechLocale",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "requestedPresenter",
      "column": "requestedPresenter",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -5222,37 +6219,49 @@
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isDefaultName",
      "column": "isDefaultName",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isUserCurrentlyInRoom",
      "column": "isUserCurrentlyInRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "shortName",
      "column": "shortName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -5279,37 +6288,49 @@
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isDefaultName",
      "column": "isDefaultName",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isUserCurrentlyInRoom",
      "column": "isUserCurrentlyInRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "shortName",
      "column": "shortName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -5343,37 +6364,49 @@
      "name": "contentType",
      "column": "contentType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "hasAudio",
      "column": "hasAudio",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "showAsContent",
      "column": "showAsContent",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "streamId",
      "column": "streamId",
      "sqlType": "varchar(150)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -5464,13 +6497,17 @@
      "name": "userClientSettingsJson",
      "column": "userClientSettingsJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -5506,61 +6543,81 @@
      "name": "connectionAliveAt",
      "column": "connectionAliveAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "sessionToken",
      "column": "sessionToken",
      "sqlType": "varchar(16)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "clientSessionUUID",
      "column": "clientSessionUUID",
      "sqlType": "varchar(36)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "networkRttInMs",
      "column": "networkRttInMs",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "applicationRttInMs",
      "column": "applicationRttInMs",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "status",
      "column": "status",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "statusUpdatedAt",
      "column": "statusUpdatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "traceLog",
      "column": "traceLog",
      "sqlType": "varchar(500)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -5623,25 +6680,33 @@
      "name": "networkRttInMs",
      "column": "networkRttInMs",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "status",
      "column": "status",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "statusUpdatedAt",
      "column": "statusUpdatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -5692,43 +6757,57 @@
      "name": "clientNotResponding",
      "column": "clientNotResponding",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "connectionAliveAt",
      "column": "connectionAliveAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "currentStatus",
      "column": "currentStatus",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastUnstableStatus",
      "column": "lastUnstableStatus",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastUnstableStatusAt",
      "column": "lastUnstableStatusAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -5787,319 +6866,425 @@
      "name": "authToken",
      "column": "authToken",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "authed",
      "column": "authed",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "avatar",
      "column": "avatar",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "webcamBackground",
      "column": "webcamBackground",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "away",
      "column": "away",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "banned",
      "column": "banned",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captionLocale",
      "column": "captionLocale",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "clientType",
      "column": "clientType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "color",
      "column": "color",
      "sqlType": "varchar(7)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "disconnected",
      "column": "disconnected",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "echoTestRunningAt",
      "column": "echoTestRunningAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "ejectReason",
      "column": "ejectReason",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "ejectReasonCode",
      "column": "ejectReasonCode",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "ejected",
      "column": "ejected",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "enforceLayout",
      "column": "enforceLayout",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "logoutUrl",
      "column": "logoutUrl",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "expired",
      "column": "expired",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "extId",
      "column": "extId",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "guest",
      "column": "guest",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "guestStatus",
      "column": "guestStatus",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "whiteboardWriteAccess",
      "column": "whiteboardWriteAccess",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "inactivityWarningDisplay",
      "column": "inactivityWarningDisplay",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "inactivityWarningTimeoutSecs",
      "column": "inactivityWarningTimeoutSecs",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "requestedUnmuteByMod",
      "column": "requestedUnmuteByMod",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "requestedPresenter",
      "column": "requestedPresenter",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "bot",
      "column": "bot",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isDialIn",
      "column": "isDialIn",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isModerator",
      "column": "isModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean!",
+     "nonNull": true
     },
     {
      "name": "currentlyInMeeting",
      "column": "currentlyInMeeting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isRunningEchoTest",
      "column": "isRunningEchoTest",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isSharingCamera",
      "column": "isSharingCamera",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "joinErrorCode",
      "column": "joinErrorCode",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "joinErrorMessage",
      "column": "joinErrorMessage",
      "sqlType": "varchar(400)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "joined",
      "column": "joined",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "locked",
      "column": "locked",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "loggedOut",
      "column": "loggedOut",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "mobile",
      "column": "mobile",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "nameSortable",
      "column": "nameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "firstName",
      "column": "firstName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "firstNameSortable",
      "column": "firstNameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastFloorTime",
      "column": "lastFloorTime",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastName",
      "column": "lastName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastNameSortable",
      "column": "lastNameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "pinned",
      "column": "pinned",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "presenter",
      "column": "presenter",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "raiseHand",
      "column": "raiseHand",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "reactionEmoji",
      "column": "reactionEmoji",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "registeredAt",
      "column": "registeredAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "registeredOn",
      "column": "registeredOn",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "role",
      "column": "role",
      "sqlType": "varchar(20)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "speechLocale",
      "column": "speechLocale",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -6268,37 +7453,49 @@
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isDefaultName",
      "column": "isDefaultName",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isUserCurrentlyInRoom",
      "column": "isUserCurrentlyInRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "shortName",
      "column": "shortName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -6325,37 +7522,49 @@
      "name": "breakoutRoomMeetingId",
      "column": "breakoutRoomMeetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isDefaultName",
      "column": "isDefaultName",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isUserCurrentlyInRoom",
      "column": "isUserCurrentlyInRoom",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "sequence",
      "column": "sequence",
      "sqlType": "numeric",
-     "type": "numeric"
+     "type": "numeric",
+     "liveType": "numeric",
+     "nonNull": false
     },
     {
      "name": "shortName",
      "column": "shortName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -6389,31 +7598,41 @@
      "name": "contentType",
      "column": "contentType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "hasAudio",
      "column": "hasAudio",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "showAsContent",
      "column": "showAsContent",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "streamId",
      "column": "streamId",
      "sqlType": "varchar(150)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -6441,43 +7660,59 @@
      "name": "guestLobbyMessage",
      "column": "guestLobbyMessage",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "guestStatus",
      "column": "guestStatus",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "isAllowed",
      "column": "isAllowed",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isDenied",
      "column": "isDenied",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isWaiting",
      "column": "isWaiting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "positionInWaitingQueue",
      "column": "positionInWaitingQueue",
      "sqlType": null,
-     "type": "unknown"
+     "type": "bigint",
+     "liveType": "bigint",
+     "typeSource": "live",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -6536,19 +7771,25 @@
      "name": "roomName",
      "column": "roomName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "purpose",
      "column": "purpose",
      "sqlType": "varchar(64)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "token",
      "column": "token",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -6588,7 +7829,9 @@
      "name": "disablePublicChat",
      "column": "disablePublicChat",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -6604,7 +7847,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "user_current.userLockSettings",
+    "via": "user.userLockSettings",
     "fieldsReferenced": [
      "disablePublicChat"
     ]
@@ -6617,43 +7860,57 @@
      "name": "groupId",
      "column": "groupId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "sender",
      "column": "sender",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "receiver",
      "column": "receiver",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "active",
      "column": "active",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "mediaType",
      "column": "mediaType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -6703,13 +7960,17 @@
      "name": "parameter",
      "column": "parameter",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "value",
      "column": "value",
      "sqlType": "varchar(1000)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -6750,25 +8011,33 @@
      "name": "currentlyInMeeting",
      "column": "currentlyInMeeting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "extId",
      "column": "extId",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "isModerator",
      "column": "isModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -6835,25 +8104,33 @@
      "name": "createdAt",
      "column": "createdAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "expiresAt",
      "column": "expiresAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "reactionEmoji",
      "column": "reactionEmoji",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -6937,211 +8214,281 @@
      "name": "authed",
      "column": "authed",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "avatar",
      "column": "avatar",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "away",
      "column": "away",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "banned",
      "column": "banned",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "captionLocale",
      "column": "captionLocale",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "clientType",
      "column": "clientType",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "color",
      "column": "color",
      "sqlType": "varchar(7)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "disconnected",
      "column": "disconnected",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "expired",
      "column": "expired",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "extId",
      "column": "extId",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "guest",
      "column": "guest",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "guestStatus",
      "column": "guestStatus",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "whiteboardWriteAccess",
      "column": "whiteboardWriteAccess",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isDialIn",
      "column": "isDialIn",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "isModerator",
      "column": "isModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean!",
+     "nonNull": true
     },
     {
      "name": "currentlyInMeeting",
      "column": "currentlyInMeeting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "joined",
      "column": "joined",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "locked",
      "column": "locked",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "loggedOut",
      "column": "loggedOut",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "mobile",
      "column": "mobile",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "nameSortable",
      "column": "nameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "firstName",
      "column": "firstName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "firstNameSortable",
      "column": "firstNameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastName",
      "column": "lastName",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastNameSortable",
      "column": "lastNameSortable",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "pinned",
      "column": "pinned",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "pinnedTime",
      "column": "pinnedTime",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "presenter",
      "column": "presenter",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "raiseHand",
      "column": "raiseHand",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "reactionEmoji",
      "column": "reactionEmoji",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "registeredOn",
      "column": "registeredOn",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "role",
      "column": "role",
      "sqlType": "varchar(20)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "speechLocale",
      "column": "speechLocale",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -7157,7 +8504,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "user_camera.user",
+    "via": "user_connectionStatusReport.user",
     "fieldsReferenced": [
      "authed",
      "avatar",
@@ -7198,26 +8545,34 @@
     {
      "name": "connectionsAlive",
      "column": "connectionsAlive",
-     "sqlType": "boolean",
-     "type": "Boolean"
+     "sqlType": "bigint",
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "enforceLayout",
      "column": "enforceLayout",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "sessionName",
      "column": "sessionName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "sessionToken",
      "column": "sessionToken",
      "sqlType": "varchar(16)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -7253,19 +8608,25 @@
      "name": "enforceLayout",
      "column": "enforceLayout",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "sessionName",
      "column": "sessionName",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "sessionToken",
      "column": "sessionToken",
      "sqlType": "varchar(16)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -7309,19 +8670,25 @@
      "name": "errorCode",
      "column": "errorCode",
      "sqlType": "varchar(255)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "errorMessage",
      "column": "errorMessage",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "lastUpdatedAt",
      "column": "lastUpdatedAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -7357,25 +8724,33 @@
      "name": "chatId",
      "column": "chatId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "lastTypingAt",
      "column": "lastTypingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "startedTypingAt",
      "column": "startedTypingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -7421,25 +8796,33 @@
      "name": "chatId",
      "column": "chatId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "lastTypingAt",
      "column": "lastTypingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     },
     {
      "name": "startedTypingAt",
      "column": "startedTypingAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -7518,97 +8901,129 @@
      "name": "callerNum",
      "column": "callerNum",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "callingWith",
      "column": "callingWith",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "endTime",
      "column": "endTime",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "floor",
      "column": "floor",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "joined",
      "column": "joined",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "lastFloorTime",
      "column": "lastFloorTime",
      "sqlType": "varchar(25)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "listenOnly",
      "column": "listenOnly",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "muted",
      "column": "muted",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "listenOnlyInputDevice",
      "column": "listenOnlyInputDevice",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "deafened",
      "column": "deafened",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "spoke",
      "column": "spoke",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "startTime",
      "column": "startTime",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "talking",
      "column": "talking",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "voiceConf",
      "column": "voiceConf",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "voiceUserId",
      "column": "voiceUserId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [
@@ -7677,7 +9092,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "user_camera.voice",
+    "via": "user.voice",
     "fieldsReferenced": [
      "deafened",
      "floor",
@@ -7701,43 +9116,57 @@
      "name": "endTime",
      "column": "endTime",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "muted",
      "column": "muted",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "startTime",
      "column": "startTime",
      "sqlType": "bigint",
-     "type": "bigint"
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
     },
     {
      "name": "talking",
      "column": "talking",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "voiceActivityAt",
      "column": "voiceActivityAt",
      "sqlType": "timestamp with time zone",
-     "type": "timestamptz"
+     "type": "timestamptz",
+     "liveType": "timestamptz",
+     "nonNull": false
     }
    ],
    "relationships": [
@@ -7823,13 +9252,18 @@
      "name": "welcomeMsg",
      "column": "welcomeMsg",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "welcomeMsgForModerators",
      "column": "welcomeMsgForModerators",
      "sqlType": null,
-     "type": "unknown"
+     "type": "String",
+     "liveType": "String",
+     "typeSource": "live",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -7868,31 +9302,41 @@
      "name": "isModerator",
      "column": "isModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean!",
+     "nonNull": true
     },
     {
      "name": "meetingId",
      "column": "meetingId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "presenter",
      "column": "presenter",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -7970,25 +9414,33 @@
      "name": "isModerator",
      "column": "isModerator",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean!",
+     "nonNull": true
     },
     {
      "name": "name",
      "column": "name",
      "sqlType": "text",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "presenter",
      "column": "presenter",
      "sqlType": "bool",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "userId",
      "column": "userId",
      "sqlType": "varchar(50)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     }
    ],
    "relationships": [],
@@ -8058,5 +9510,55 @@
     ]
    }
   }
+ },
+ "liveCheck": {
+  "capturedAt": "2026-12-10",
+  "serverBuild": "7d27e7e206",
+  "rolesDiffer": false,
+  "agree": 678,
+  "filled": [
+   "breakoutRoom_user_summary.totalOfIsUserCurrentlyInRoom",
+   "breakoutRoom_user_summary.totalOfShowInvitation",
+   "breakoutRoom_user_summary.totalOfJoinURL",
+   "breakoutroom_activity.total",
+   "chat.lastMessage",
+   "chat.lastMessageAt",
+   "current_time.currentTimestamp",
+   "current_time.currentTimeMillis",
+   "meeting_componentFlags.showRemainingTime",
+   "meeting_recording.previousRecordedTimeInSeconds",
+   "meeting_recording.startedAt",
+   "meeting_recording.startedBy",
+   "meeting_recording.stoppedAt",
+   "meeting_recording.stoppedBy",
+   "poll_response.correctOption",
+   "poll_response.pollResponsesCount",
+   "poll_user.optionDescIds",
+   "poll_user.optionIds",
+   "pres_page.scaledHeight",
+   "pres_page.scaledViewBoxHeight",
+   "pres_page.scaledViewBoxWidth",
+   "pres_page.scaledWidth",
+   "pres_page_curr.downloadFileExtension",
+   "pres_page_curr.downloadFileUri",
+   "pres_page_curr.nextPagesSvg",
+   "pres_page_curr.scaledHeight",
+   "pres_page_curr.scaledViewBoxHeight",
+   "pres_page_curr.scaledViewBoxWidth",
+   "pres_page_curr.scaledWidth",
+   "user_guest.guestLobbyMessage",
+   "user_guest.positionInWaitingQueue",
+   "user_welcomeMsgs.welcomeMsgForModerators"
+  ],
+  "mismatch": [],
+  "notServed": [
+   "meeting_usersPolicies.requireUserConsentBeforeUnmuting",
+   "pres_presentation.uploadUserId"
+  ],
+  "servedOnly": [],
+  "typesNotServed": [
+   "breakoutRoom_lastJoinedRoom",
+   "pres_page_speakerNotes"
+  ]
  }
 }

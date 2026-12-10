@@ -43,6 +43,17 @@ moderator and a viewer, and end the meeting at the end.
 | `tests/01-transport.test.mjs` | no | API index JSON/XML, `graphql-transport-ws`, `param_missing`, unknown token, `rtt-check` |
 | `tests/02-session.test.mjs` | yes | `join` tokens and cookie, refusal without the cookie, `userJoinMeeting`, public chat round trip, moderator-only refusal, heartbeat, mutations bypassing Hasura, missing handler, depth limit, per-type introspection, meeting end signalled in data |
 
+## Reading the live schema
+
+`tools/introspect.mjs` joins a test meeting as a moderator and as a viewer, reads every client type
+with one `__type` query each (the standard introspection query is over the depth limit), and writes
+`../schema/introspected.json`. `tools/gen_schema.py` merges it: it fills field types the static
+analysis cannot work out, adds nullability, and reports every static type the server disagrees with.
+
+```sh
+node tools/introspect.mjs --build <commit of the server's packages>
+```
+
 ## Results on bbb40-xdev
 
 That server runs packages built from `7d27e7e206` (2026-10-14), older than the source the contract
