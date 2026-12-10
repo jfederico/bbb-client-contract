@@ -18,7 +18,8 @@ from so it can be checked and kept current.
 3. Open `graphqlWebsocketUrl` with sub-protocol `graphql-transport-ws`, sending the cookies.
 4. Send `connection_init` with `X-Session-Token`, `X-ClientSessionUUID`, `X-ClientType`,
    `X-ClientIsMobile` in `payload.headers`. Wait for `connection_ack`.
-5. Subscribe to `user_current`. When allowed in, call `userJoinMeeting`. Wait for `joined`.
+5. Subscribe to `user_current` as `subscription userCurrentSubscription`. When allowed in, call
+   `userJoinMeeting`. Wait for `joined`. Other subscriptions are held until then.
 6. Every 10 s: `GET /bigbluebutton/rtt-check`, then `userSetConnectionAlive` with its `X-Request-Id`.
 7. Subscribe to what the client shows (`user`, `chat`, …). Send one mutation per operation, with
    `$variables` only.
@@ -30,6 +31,8 @@ These matter most for a client built from the standards alone:
 - Authentication is a session token **plus** the `bbb-web` HTTP session cookie, unless the meeting
   sets `allowRequestsWithoutSession`.
 - Auth headers travel inside `connection_init`, not as HTTP headers.
+- Before joining, only subscriptions with six html5 operation names are answered; others are
+  dropped without an error.
 - Mutations bypass Hasura and are parsed with regular expressions.
 - A mutation's `true` means "sent", not "done".
 - Introspection is limited by the depth limit of 6.

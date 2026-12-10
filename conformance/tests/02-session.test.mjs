@@ -7,7 +7,9 @@ import { apiIndex, createMeeting, joinMeeting, endMeeting } from '../lib/api.mjs
 import { GqlClient } from '../lib/gql.mjs';
 
 const PUBLIC_CHAT = 'MAIN-PUBLIC-GROUP-CHAT';
-const USER_CURRENT = `subscription ConformanceUserCurrent {
+// Before the user has joined, the middleware forwards only subscriptions with an allowlisted
+// operation name (transport/websocket.md §2.5). This one must be called userCurrentSubscription.
+const USER_CURRENT = `subscription userCurrentSubscription {
   user_current { userId authToken joined guestStatus joinErrorCode loggedOut isModerator }
 }`;
 const JOIN = `mutation ConformanceUserJoin($authToken: String!, $clientType: String!, $clientIsMobile: Boolean!) {
@@ -20,12 +22,12 @@ async function connectAndJoin(user) {
   const c = new GqlClient(s.wsUrl, { cookie: user.cookie });
   const r = await c.connectAs(user.sessionToken);
   assert.equal(r.ok, true, `connection refused: ${JSON.stringify(r.error || r.closed)}`);
-  const cur = await c.waitFor(USER_CURRENT, (d) => d.user_current?.[0]?.authToken, { operationName: 'ConformanceUserCurrent' });
+  const cur = await c.waitFor(USER_CURRENT, (d) => d.user_current?.[0]?.authToken, { operationName: 'userCurrentSubscription' });
   const res = await c.request(JOIN, {
     authToken: cur.user_current[0].authToken, clientType: 'conformance', clientIsMobile: false,
   }, 'ConformanceUserJoin');
   assert.equal(res.errors, undefined, JSON.stringify(res.errors));
-  await c.waitFor(USER_CURRENT, (d) => d.user_current?.[0]?.joined === true, { operationName: 'ConformanceUserCurrent' });
+  await c.waitFor(USER_CURRENT, (d) => d.user_current?.[0]?.joined === true, { operationName: 'userCurrentSubscription' });
   return c;
 }
 
@@ -152,13 +154,24 @@ test('per-type introspection fits the depth limit', async (t) => {
   assert.ok(res.data.__type.fields.some((f) => f.name === 'userId'));
 });
 
-test('ending the meeting closes clients with an id "-1" error, then 4403', async (t) => {
+test('ending the meeting is signalled in data: meeting.ended and user_current.loggedOut', async (t) => {
   if (!requireSecret(t)) return;
-  if (!s.modClient) return t.skip('an earlier step failed');
+  if (!s.viewerClient) return t.skip('an earlier step failed');
+  // Subscribe before ending, so the change arrives as an update (transport/session.md §3.4).
+  const ended = s.viewerClient.waitFor(
+    'subscription getMeetingEndData { meeting { ended endedReasonCode endedBy } }',
+    (d) => d.meeting?.[0]?.ended === true,
+    { operationName: 'getMeetingEndData', timeoutMs: 20000 });
+  const loggedOut = s.viewerClient.waitFor(USER_CURRENT, (d) => d.user_current?.[0]?.loggedOut === true,
+    { operationName: 'userCurrentSubscription', timeoutMs: 20000 });
+  await new Promise((r) => setTimeout(r, 1000)); // let both deliver their first result
   const res = await s.modClient.request('mutation ConformanceEndMeeting { meetingEnd }', {}, 'ConformanceEndMeeting');
   assert.equal(res.errors, undefined, JSON.stringify(res.errors));
-  const closed = await s.viewerClient.waitClosed(20000);
-  assert.ok(s.viewerClient.terminalError?.messageId, 'no id "-1" error before the close');
-  assert.equal(closed.code, 4403);
+  const [m] = (await ended).meeting;
+  assert.ok(m.endedReasonCode, 'endedReasonCode missing');
+  assert.equal(m.endedBy, s.mod.userId);
+  await loggedOut;
+  // The socket is not closed by the server: the client is expected to leave.
+  assert.equal(s.viewerClient.closed, null, 'server closed the socket; contract says it stays open');
   s.meeting = null; // already ended
 });

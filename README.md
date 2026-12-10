@@ -10,7 +10,7 @@ BBB core.
 | `mutations/` | Catalogue of client mutations: arguments, role guards, validation, Akka messages |
 | `transport/` | Join and session-token flow, WebSocket protocol, `Patched_` JSON-patch opt-in |
 | `asyncapi/` | AsyncAPI description of the subscriptions |
-| `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev: 8 pass, 2 fail, 8 skipped. The session flow stops at the first subscription: the middleware forwards it to Hasura but returns no reply to this client, while html5 works. Under investigation; see `conformance/README.md`. |
+| `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev (build `7d27e7e206`): 17 pass, 1 fails because of a real difference in that older build. See `conformance/README.md`. |
 | `tools/` | Scripts that generate the above from the BBB source |
 
 Target: BigBlueButton `v4.0.x-develop` (4.0.7), source in `~/xdev/bigbluebutton`.
@@ -52,6 +52,11 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - **Authentication needs the `bbb-web` session cookie** as well as the session token, unless the
   meeting sets `allowRequestsWithoutSession`. Native and cross-origin clients must keep the cookies
   from `join`. See `transport/join.md`.
+- **Before joining, subscriptions are filtered by html5 operation names.** Only six names are
+  forwarded (e.g. `userCurrentSubscription`); others are dropped with no error, so a client must
+  reuse html5's names. See `transport/websocket.md`.
+- **A meeting ending does not close the socket.** It arrives as `meeting.ended` and
+  `user_current.loggedOut`. See `transport/session.md`.
 - **`join` always redirects to the html5 client**; there is no parameter to choose another client.
 - **The server's "not responding" limit comes from the html5 client settings.** See
   `transport/session.md`.

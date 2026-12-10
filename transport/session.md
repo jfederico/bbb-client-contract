@@ -8,8 +8,11 @@ What a client must do after `connection_ack` to appear in the meeting, stay ther
 
 Being connected is not the same as being in the meeting. After `connection_ack`:
 
-1. Subscribe to `user_current`. It carries, among others, `authToken`, `joined`, `guestStatus`,
-   `joinErrorCode`, `loggedOut` and the ejection reason.
+1. Subscribe to `user_current` **with the operation name `userCurrentSubscription`**. Before the
+   user has joined, the middleware drops subscriptions with other names, silently
+   ([websocket.md](websocket.md#before-the-user-has-joined-an-allowlist-of-operation-names)).
+   `user_current` carries, among others, `authToken`, `joined`, `guestStatus`, `joinErrorCode`,
+   `loggedOut` and the ejection reason.
 2. When `authToken` is set, `joined` is `false` and the guest status is `ALLOW`, call:
 
    ```graphql
@@ -75,8 +78,17 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
 - If the socket closes without it, the middleware tells Akka that the connection closed
   (`SendUserGraphqlConnectionClosedSysMsg` in `websrv/connhandler.go`). How long Akka keeps the user
   in the meeting after that is decided in `akka-bbb-apps` and is not yet documented here.
-- After the meeting ends or the user is removed, the server closes the socket with an `id: "-1"`
-  error message ([websocket.md](websocket.md#23-rejections)).
+- **When the meeting ends, the socket is not closed.** The end arrives as data: `meeting.ended`
+  becomes `true` (with `endedReasonCode`, `endedBy`, `endedAt`) and `user_current.loggedOut`
+  becomes `true`. The client then closes the socket itself. `getMeetingEndData` is allowlisted, so
+  this works even for a user who never joined. Checked in the source at `4d1de5aa8c` and
+  `7d27e7e206`: the middleware's `MeetingEndedEvtMsg` handler only clears caches
+  (`websrv/rediscli.go`).
+- The server closes a connection with an `id: "-1"` error itself only when Akka sends
+  `ForceUserGraphqlDisconnectionSysMsg`. At `4d1de5aa8c` that happens in one place: the user
+  connected with a new session token (`session_token_replaced`,
+  `RegisterUserSessionTokenReqMsgHdlr.scala`). How ejection reaches the client is not yet
+  documented here.
 
 ## 3.5 Media
 

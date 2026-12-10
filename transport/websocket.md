@@ -68,7 +68,8 @@ html5 client treats `id: "-1"` as "the server ended this session".
 | `joined_another_window_reason` | Sent to an **existing** connection when the same session connects from another window. | 4403 |
 | *(none)* | `connection_init` not received within 30 s. | 4408 (retryable) |
 
-Other `messageId`s can arrive from Akka when the user is removed or the meeting ends.
+Akka can also force a close with its own `messageId` (`session_token_replaced` at `4d1de5aa8c`). A meeting
+ending does **not** close the socket; see [session.md](session.md#34-leaving).
 
 > **Observed on the deployed build `7d27e7e206`:** a `connection_init` whose payload has no
 > `headers` object at all is closed with **1011** and no error message, instead of `param_missing`.
@@ -106,6 +107,24 @@ Plain `graphql-transport-ws`: `subscribe` with `query`, `variables` and `operati
 messages and a `complete`. Everything a client may read is described in [`../schema`](../schema).
 Each type is filtered by the session (meeting, user, role), so a client sees only what its user may
 see.
+
+### Before the user has joined: an allowlist of operation names
+
+Until the user has joined the meeting (§3.1 in [session.md](session.md#31-join-the-meeting)), the
+middleware forwards a subscription to Hasura **only if its operation name is one of these**
+(`bbb-graphql-middleware/config/Config.go`, `AllowedSubscriptionsForNotInMeetingUsers`):
+
+`getUserInfo`, `getMeetingEndData`, `PluginConfigurationQuery`, `getGuestLobbyInfo`,
+`userCurrentSubscription`, `Patched_userCurrentSubscription`
+
+Any other subscription is **dropped without an error or a reply**. The middleware keeps it, though,
+and sends it to Hasura once the user has joined, so a client may subscribe early and wait. Queries
+and mutations are not affected.
+
+So the subscription a client uses to get `authToken` and follow `joined` **must be named
+`userCurrentSubscription`** (or `Patched_userCurrentSubscription`). These are the html5 client's own
+operation names: the contract currently depends on them. A contract should name this
+allowlist explicitly, or replace it with a rule that does not depend on operation names.
 
 ### Optional: JSON-patch updates (`Patched_`)
 

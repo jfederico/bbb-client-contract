@@ -16,9 +16,9 @@ try {
   const r = await withTimeout(c.connectAs(mod.sessionToken), 15000, 'connect');
   step(`connect: ${JSON.stringify({ ok: r.ok, closed: r.closed, error: r.error })}`);
   if (r.ok) {
-    const sub = c.waitFor('subscription DebugUC { user_current { userId authToken joined guestStatus } }',
+    const sub = c.waitFor('subscription userCurrentSubscription { user_current { userId authToken joined guestStatus } }',
       (d) => { step(`user_current: ${JSON.stringify(d.user_current?.map((u) => ({ ...u, authToken: u.authToken ? 'set' : null })))}`); return d.user_current?.[0]?.authToken; },
-      { operationName: 'DebugUC', timeoutMs: 15000 });
+      { operationName: 'userCurrentSubscription', timeoutMs: 15000 });
     await sub;
     step(`messages so far: ${c.messages.map((m) => m.type).join(',')}`);
   }

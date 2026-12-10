@@ -41,36 +41,28 @@ moderator and a viewer, and end the meeting at the end.
 | File | Needs secret | Checks |
 | --- | :---: | --- |
 | `tests/01-transport.test.mjs` | no | API index JSON/XML, `graphql-transport-ws`, `param_missing`, unknown token, `rtt-check` |
-| `tests/02-session.test.mjs` | yes | `join` tokens and cookie, refusal without the cookie, `userJoinMeeting`, public chat round trip, moderator-only refusal, heartbeat, mutations bypassing Hasura, missing handler, depth limit, per-type introspection, meeting end |
+| `tests/02-session.test.mjs` | yes | `join` tokens and cookie, refusal without the cookie, `userJoinMeeting`, public chat round trip, moderator-only refusal, heartbeat, mutations bypassing Hasura, missing handler, depth limit, per-type introspection, meeting end signalled in data |
 
 ## Results on bbb40-xdev
 
 That server runs packages built from `7d27e7e206` (2026-10-14), older than the source the contract
-was written from (`4d1de5aa8c`). Last full run, with the secret: **8 passed, 2 failed, 8 skipped**.
+was written from (`4d1de5aa8c`). Last full run, with the secret: **17 passed, 1 failed**.
 
-| Test | Result |
-| --- | --- |
-| Transport (7 tests) | 6 pass. *Without a headers object at all* fails: that build closes with 1011 and no message. |
-| `join` tokens and cookie; refusal without the cookie | pass |
-| Connect, `userJoinMeeting`, become joined | **fails**: see below |
-| The 8 tests after it | skipped, because they need a joined user |
+The failure is *connection_init without a headers object at all*: that build closes with 1011 and
+no message, where `4d1de5aa8c` sends `param_missing` and 4403. It is a real difference between the
+two builds, so the test stays red on this server.
 
-### Open issue: no subscription data through the middleware
+### What the first runs taught
 
-With this suite's client, the middleware accepts the connection (`connection_ack`), counts every
-subscription and query it receives, and forwards them to Hasura, but **never sends a reply back**:
-no `next`, no `error`. What has been ruled out:
+Two things the contract had wrong or did not say, found with this suite and now documented:
 
-- **Hasura**: the same user, query and connection sent straight to Hasura (`127.0.0.1:8085`) gets
-  data at once.
-- **The message**: html5's exact `UsersCount` query, UUID ids, `extensions`, graphql-ws key order,
-  `__typename`, with and without `operationName`: no answer to any of them.
-- **Timing**: subscribing before `connection_ack` (as html5 does) or after it.
-- **Headers**: `Origin`, `X-ClientType: HTML5`, `pong` with the ping's payload.
+- **Before joining, subscriptions are filtered by operation name.** The middleware forwards only six
+  html5 operation names (`AllowedSubscriptionsForNotInMeetingUsers`) and drops every other
+  subscription silently, with no error. A `user_current` subscription named anything else never
+  answers. See `transport/websocket.md`, "Before the user has joined". Found with the middleware at
+  `TRACE` level: `Not sending to Hasura … because the user is not in meeting`.
+- **A meeting ending does not close the socket.** It arrives as `meeting.ended` and
+  `user_current.loggedOut`; the client closes. See `transport/session.md` §3.4.
 
-The html5 client works on the same server at the same time. The middleware logs nothing about it at
-`INFO`. The next step is a run with the middleware at `TRACE` level, which needs a change to its
-config on the server (`/etc/bigbluebutton/bbb-graphql-middleware.yml`) and a restart.
-
-`tools/debug-session.mjs` reproduces it in one step (creates a meeting, connects, waits for
-`user_current`, then ends the meeting and any leftover test meetings).
+`tools/debug-session.mjs` runs the first steps of a session one at a time and prints each, then ends
+its meeting and any leftover `conformance-*` meetings.
