@@ -1,0 +1,144 @@
+# 2. The GraphQL WebSocket
+
+Source: BigBlueButton `v4.0.x-develop` at `4d1de5aa8c`. Middleware code is in
+`bbb-graphql-middleware/internal`; its defaults are in `bbb-graphql-middleware/config/config.yml`.
+
+```
+client ──wss──▶ nginx /graphql ──▶ bbb-graphql-middleware (127.0.0.1:8378)
+                                      ├─ queries, subscriptions ─▶ Hasura (bbb_client role)
+                                      └─ mutations ─────────────▶ bbb-graphql-actions ─▶ Akka
+```
+
+## 2.1 Protocol
+
+- Endpoint: `graphqlWebsocketUrl` from the API index (default `wss://<host>/graphql`).
+- Sub-protocol: **`graphql-transport-ws`** (the protocol of the `graphql-ws` library). The middleware
+  offers no other (`websrv/connhandler.go`).
+- Send the cookies from the `join` response with the upgrade request ([join.md](join.md#12-the-session-cookie-is-part-of-the-token)).
+
+## 2.2 `connection_init`
+
+The first message must be `connection_init` with these four headers **inside the payload** (not as
+HTTP headers):
+
+```json
+{
+  "type": "connection_init",
+  "payload": {
+    "headers": {
+      "X-Session-Token": "<session token>",
+      "X-ClientSessionUUID": "<a UUID the client creates once per browser tab or app session>",
+      "X-ClientType": "HTML5",
+      "X-ClientIsMobile": "false"
+    }
+  }
+}
+```
+
+| Header | Rule |
+| --- | --- |
+| `X-Session-Token` | From `join`. Required. |
+| `X-ClientSessionUUID` | Required. Identifies one window of the session: a new connection with the same token and **another** UUID closes the older window's connections with `joined_another_window_reason`. Reconnections from the same window must reuse it. |
+| `X-ClientType` | Required, free text. html5 sends `HTML5`. Stored and reported by the server. |
+| `X-ClientIsMobile` | Required, the string `"true"` or `"false"`. |
+
+The middleware then asks `bbb-web` (`GET /bigbluebutton/connection/checkGraphqlAuthorization` with
+`x-session-token`, plus the forwarded cookies), up to 7 attempts 100 ms apart, and loads the
+user's session variables. It answers with `connection_ack` when all is well. It waits at most
+**30 s** for `connection_init`.
+
+## 2.3 Rejections
+
+A refused connection gets **one message, then a close**:
+
+```json
+{ "id": "-1", "type": "error", "payload": [ { "messageId": "<reason id>", "message": "<text>" } ] }
+```
+
+The message is sent first because Chromium-based browsers cannot read WebSocket close reasons. The
+html5 client treats `id: "-1"` as "the server ended this session".
+
+| `messageId` | When | Close code |
+| --- | --- | --- |
+| `param_missing` | One of the four headers is missing from `payload.headers`. | 4403 |
+| `too_many_connections` | The token already has `max_connections_per_session_token` connections (default **3**). | 4403 |
+| `check_authorization_error` | `bbb-web` refused the token (unknown token, or a valid token sent without its session cookie), or could not be reached. | 4403 |
+| `meeting_not_found` / `user_not_found` | `bbb-web` accepted the token but returned no meeting or user. | 4403 |
+| `connections_limit_exceeded` | The server is at `max_connections` (default 500). Sent right after the upgrade, before `connection_init`. | 1011 |
+| `joined_another_window_reason` | Sent to an **existing** connection when the same session connects from another window. | 4403 |
+| *(none)* | `connection_init` not received within 30 s. | 4408 (retryable) |
+
+Other `messageId`s can arrive from Akka when the user is removed or the meeting ends.
+
+> **Observed on the deployed build `7d27e7e206`:** a `connection_init` whose payload has no
+> `headers` object at all is closed with **1011** and no error message, instead of `param_missing`.
+> The current source handles it as `param_missing`. Clients should always send `payload.headers`.
+
+## 2.4 Limits
+
+Per connection, from `config.yml` (operators can change them):
+
+| Limit | Default | When exceeded |
+| --- | --- | --- |
+| Queries per minute | 200 | `Rate limit exceeded: Maximum 200 queries per minute allowed. …` |
+| Mutations per minute | 2000 | `Mutation failed (<op>): Rate limit exceeded …` |
+| Concurrent subscriptions | 150 | `Limit exceeded: Maximum 150 concurrent subscriptions allowed.` |
+| Query length | 5000 characters | `Query <op> is not valid with length N and the max allowed is 5000` |
+| Query depth | **6** | `Query <op> is not valid with depth N and the max allowed is 6` |
+| Braces and brackets in one query | 5000 (fixed, not configurable) | `Query <op> is not valid with N braces and brackets …` |
+| Variables length | 10,000 characters | error on that operation |
+| Mutation length | 10,000 characters | `Mutation failed (<op>): Length …` |
+| Idle time without any client message | 60 s | connection closed (1000, `idle timeout`) |
+| New connections, whole server | 100 per second | HTTP 429 before the upgrade |
+
+Each refusal is an `error` message for that operation id; the connection stays open.
+
+The depth limit also applies to introspection: the standard introspection query is deeper than 6
+and is refused. Ask for one type at a time instead (`__type(name: "user") { fields { name type {
+name kind ofType { name kind } } } }`).
+
+`subscriptions_allowed_list` and `subscriptions_denied_list` in `config.yml` can restrict
+subscriptions by operation name. Both are empty by default.
+
+## 2.5 Queries and subscriptions
+
+Plain `graphql-transport-ws`: `subscribe` with `query`, `variables` and `operationName`, then `next`
+messages and a `complete`. Everything a client may read is described in [`../schema`](../schema).
+Each type is filtered by the session (meeting, user, role), so a client sees only what its user may
+see.
+
+### Optional: JSON-patch updates (`Patched_`)
+
+If a subscription's **operation name starts with `Patched_`**, the middleware may send changes as a
+patch instead of the whole result (`hasura/conn/writer/writer.go`, `msgpatch/jsonpatch.go`):
+
+```json
+{ "id": "…", "type": "next",
+  "payload": { "data": { "patch": [ …RFC 6902 operations… ], "<rootField>": [] } } }
+```
+
+- Apply `patch` to the **previous full result of that subscription** for `<rootField>`. The empty
+  `<rootField>` array is only there so GraphQL clients do not reject the message.
+- The middleware sends a patch only when the result is large enough and the patch is clearly
+  smaller; otherwise it sends the full result. A client must handle both.
+- When nothing changed (e.g. after the middleware reconnects to Hasura), nothing is sent.
+- Operators can switch it off (`json_patch_disabled`). Clients that never use the prefix always get
+  full results.
+
+The html5 client implementation is in
+`bigbluebutton-html5/imports/ui/core/hooks/createUseSubscription.ts`.
+
+## 2.6 Mutations
+
+Mutations go over the same socket but **are not executed by Hasura**: the middleware sends them to
+`bbb-graphql-actions` (`gql_actions/client.go`). See [`../mutations`](../mutations) for the
+catalogue. Rules for a client:
+
+- **One mutation per operation.** The middleware takes the first `{ name` it finds.
+- **Pass every argument as a `$variable`.** Arguments are read with regular expressions; inline
+  values reach the handler as raw text, and objects or nested parentheses break.
+- The reply is `true` once the message is published for Akka, **not once it has taken effect**.
+  Watch the relevant subscription for the outcome.
+- Validation errors from the action service come back as an `error` message for that operation:
+  `<mutation>: <reason>`, e.g. `Permission Denied (not moderator).`
+- No selection set is needed; the result is a plain Boolean.
