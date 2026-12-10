@@ -1,0 +1,5981 @@
+{
+ "provenance": {
+  "source": "bigbluebutton",
+  "ref": "HEAD",
+  "describe": "v4.0.4-817-g4d1de5aa8c",
+  "commit": "4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc"
+ },
+ "role": "bbb_client",
+ "html5GqlDocuments": 179,
+ "inputTypes": {
+  "BreakoutRoom": [
+   {
+    "name": "captureNotesFilename",
+    "type": "String!"
+   },
+   {
+    "name": "captureSlidesFilename",
+    "type": "String!"
+   },
+   {
+    "name": "freeJoin",
+    "type": "Boolean!"
+   },
+   {
+    "name": "isDefaultName",
+    "type": "Boolean!"
+   },
+   {
+    "name": "name",
+    "type": "String!"
+   },
+   {
+    "name": "sequence",
+    "type": "Int!"
+   },
+   {
+    "name": "shortName",
+    "type": "String!"
+   },
+   {
+    "name": "users",
+    "type": "[String]!"
+   }
+  ],
+  "GuestUserApprovalStatus": [
+   {
+    "name": "guest",
+    "type": "String!"
+   },
+   {
+    "name": "status",
+    "type": "String!"
+   }
+  ],
+  "MediaGroupParticipant": [
+   {
+    "name": "userId",
+    "type": "String!"
+   },
+   {
+    "name": "sender",
+    "type": "Boolean!"
+   },
+   {
+    "name": "receiver",
+    "type": "Boolean!"
+   },
+   {
+    "name": "active",
+    "type": "Boolean!"
+   }
+  ],
+  "MediaGroupStateEntry": [
+   {
+    "name": "groupId",
+    "type": "String!"
+   },
+   {
+    "name": "mediaType",
+    "type": "String!"
+   },
+   {
+    "name": "sender",
+    "type": "Boolean!"
+   },
+   {
+    "name": "receiver",
+    "type": "Boolean!"
+   },
+   {
+    "name": "active",
+    "type": "Boolean!"
+   }
+  ]
+ },
+ "mutations": {
+  "allUsersClearEmoji": {
+   "area": "user",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": null,
+   "declaredInHasura": true
+  },
+  "allUsersClearReaction": {
+   "area": "user",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/allUsersClearReaction.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ClearAllUsersReactionCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "breakoutRoomCallModerator": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "breakoutRoomId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomCallModerator.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "BreakoutRoomCallModeratorReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [
+    "breakoutRoomId"
+   ],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "breakoutRoomId"
+   ]
+  },
+  "breakoutRoomCreate": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "record",
+     "type": "Boolean!"
+    },
+    {
+     "name": "captureNotes",
+     "type": "Boolean!"
+    },
+    {
+     "name": "captureSlides",
+     "type": "Boolean!"
+    },
+    {
+     "name": "durationInSeconds",
+     "type": "Int!"
+    },
+    {
+     "name": "sendInviteToModerators",
+     "type": "Boolean!"
+    },
+    {
+     "name": "inheritLockSettings",
+     "type": "Boolean!"
+    },
+    {
+     "name": "rooms",
+     "type": "[BreakoutRoom]!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomCreate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "record",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "captureNotes",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "captureSlides",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "durationInSeconds",
+     "type": "int",
+     "required": true
+    },
+    {
+     "name": "sendInviteToModerators",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "inheritLockSettings",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "rooms",
+     "type": "objectArray",
+     "required": true
+    },
+    {
+     "name": "captureNotesFilename",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "captureSlidesFilename",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "freeJoin",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "isDefaultName",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "sequence",
+     "type": "int",
+     "required": true
+    },
+    {
+     "name": "shortName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "users",
+     "type": "stringArray",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "It is required to set at least one room.",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "CreateBreakoutRoomsCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [
+    "captureNotesFilename",
+    "captureSlidesFilename",
+    "freeJoin",
+    "isDefaultName",
+    "name",
+    "sequence",
+    "shortName",
+    "users"
+   ],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "captureNotes",
+    "captureSlides",
+    "durationInSeconds",
+    "inheritLockSettings",
+    "record",
+    "rooms",
+    "sendInviteToModerators"
+   ]
+  },
+  "breakoutRoomEndAll": {
+   "area": "breakoutRoom",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomEndAll.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "EndAllBreakoutRoomsMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "breakoutRoomMoveUser": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "fromBreakoutRoomMeetingId",
+     "type": "String!"
+    },
+    {
+     "name": "toBreakoutRoomMeetingId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomMoveUser.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "fromBreakoutRoomMeetingId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "toBreakoutRoomMeetingId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserBreakoutReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "fromBreakoutRoomMeetingId",
+    "toBreakoutRoomMeetingId",
+    "userId"
+   ]
+  },
+  "breakoutRoomRequestJoinUrl": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "breakoutRoomMeetingId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomRequestJoinUrl.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "breakoutRoomMeetingId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "RequestBreakoutJoinURLReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "breakoutRoomMeetingId"
+   ]
+  },
+  "breakoutRoomSendMessageToAll": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "message",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomSendMessageToAll.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "message",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SendMessageToAllBreakoutRoomsReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "message"
+   ]
+  },
+  "breakoutRoomSetInviteDismissed": {
+   "area": "breakoutRoom",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomSetInviteDismissed.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetBreakoutRoomInviteDismissedReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "breakoutRoomSetTime": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "timeInSeconds",
+     "type": "Int!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomSetTime.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "timeInSeconds",
+     "type": "int",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UpdateBreakoutRoomsTimeReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "timeInSeconds"
+   ]
+  },
+  "breakoutRoomUnassignUser": {
+   "area": "breakoutRoom",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "breakoutRoomMeetingId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/breakoutRoomUnassignUser.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "breakoutRoomMeetingId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UnassignUserFromBreakoutReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "breakoutRoomMeetingId",
+    "userId"
+   ]
+  },
+  "cameraBroadcastStart": {
+   "area": "camera",
+   "args": [
+    {
+     "name": "stream",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/cameraBroadcastStart.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "stream",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "contentType",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "hasAudio",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "Field contentType is invalid (allowed ${allowedContentTypes.join(' or ')})",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "UserBroadcastCamStartMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "contentType",
+    "hasAudio"
+   ],
+   "html5SendsArgs": [
+    "contentType",
+    "stream"
+   ]
+  },
+  "cameraBroadcastStop": {
+   "area": "camera",
+   "args": [
+    {
+     "name": "stream",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/cameraBroadcastStop.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "stream",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserBroadcastCamStopMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "stream"
+   ]
+  },
+  "cameraSetShowAsContent": {
+   "area": "camera",
+   "args": [
+    {
+     "name": "streamId",
+     "type": "String!"
+    },
+    {
+     "name": "showAsContent",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/cameraSetShowAsContent.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "streamId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "showAsContent",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetCamShowAsContentReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "captionAddLocale": {
+   "area": "caption",
+   "args": [
+    {
+     "name": "locale",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/captionAddLocale.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "locale",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [
+    "throwErrorIfInvalidLocale"
+   ],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "AddCaptionLocalePubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "locale"
+   ]
+  },
+  "captionSubmitText": {
+   "area": "caption",
+   "args": [
+    {
+     "name": "transcriptId",
+     "type": "String!"
+    },
+    {
+     "name": "start",
+     "type": "Int!"
+    },
+    {
+     "name": "end",
+     "type": "Int!"
+    },
+    {
+     "name": "text",
+     "type": "String!"
+    },
+    {
+     "name": "transcript",
+     "type": "String!"
+    },
+    {
+     "name": "locale",
+     "type": "String!"
+    },
+    {
+     "name": "isFinal",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/captionSubmitText.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "transcriptId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "start",
+     "type": "int",
+     "required": true
+    },
+    {
+     "name": "end",
+     "type": "int",
+     "required": true
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "transcript",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "isFinal",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [
+    "throwErrorIfIntOutOfRange",
+    "throwErrorIfInvalidCaptionId",
+    "throwErrorIfInvalidLocale",
+    "throwErrorIfNonCanonicalLocale",
+    "throwErrorIfStringTooLong"
+   ],
+   "explicitErrors": [
+    {
+     "message": "Parameter `start` must not be greater than `end`",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "UpdateTranscriptPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "end",
+    "isFinal",
+    "locale",
+    "start",
+    "text",
+    "transcript",
+    "transcriptId"
+   ]
+  },
+  "captionSubmitTranscript": {
+   "area": "caption",
+   "args": [
+    {
+     "name": "transcriptId",
+     "type": "String!"
+    },
+    {
+     "name": "transcript",
+     "type": "String!"
+    },
+    {
+     "name": "locale",
+     "type": "String!"
+    },
+    {
+     "name": "captionType",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/captionSubmitTranscript.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "transcriptId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "transcript",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "captionType",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [
+    "throwErrorIfInvalidCaptionId",
+    "throwErrorIfInvalidLocale",
+    "throwErrorIfStringTooLong"
+   ],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "CaptionSubmitTranscriptPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "captionType",
+    "locale",
+    "transcript",
+    "transcriptId"
+   ]
+  },
+  "chatCreateWithUser": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatCreateWithUser.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "CreateGroupChatReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "userId"
+   ]
+  },
+  "chatDeleteMessage": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    },
+    {
+     "name": "messageId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatDeleteMessage.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "messageId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DeleteGroupChatMessageReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId",
+    "messageId"
+   ]
+  },
+  "chatDeleteMessageReaction": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    },
+    {
+     "name": "messageId",
+     "type": "String!"
+    },
+    {
+     "name": "reactionEmoji",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatDeleteMessageReaction.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "messageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "reactionEmoji",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DeleteGroupChatMessageReactionReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId",
+    "messageId",
+    "reactionEmoji"
+   ]
+  },
+  "chatEditMessage": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    },
+    {
+     "name": "messageId",
+     "type": "String!"
+    },
+    {
+     "name": "chatMessageInMarkdownFormat",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatEditMessage.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "messageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "chatMessageInMarkdownFormat",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "EditGroupChatMessageReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId",
+    "chatMessageInMarkdownFormat",
+    "messageId"
+   ]
+  },
+  "chatPublicClearHistory": {
+   "area": "chat",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatPublicClearHistory.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ClearPublicChatHistoryPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "chatRemove": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/chatRemove.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DestroyGroupChatReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "chatSendMessage": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    },
+    {
+     "name": "chatMessageInMarkdownFormat",
+     "type": "String!"
+    },
+    {
+     "name": "replyToMessageId",
+     "type": "String"
+    },
+    {
+     "name": "metadata",
+     "type": "json"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatSendMessage.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatMessageInMarkdownFormat",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "replyToMessageId",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "metadata",
+     "type": "json",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SendGroupChatMessageMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId",
+    "chatMessageInMarkdownFormat",
+    "metadata",
+    "replyToMessageId"
+   ]
+  },
+  "chatSendMessageReaction": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    },
+    {
+     "name": "messageId",
+     "type": "String!"
+    },
+    {
+     "name": "reactionEmoji",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatSendMessageReaction.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "messageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "reactionEmoji",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "Parameter 'reactionEmoji' contains an invalid Emoji",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "SendGroupChatMessageReactionReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId",
+    "messageId",
+    "reactionEmoji"
+   ]
+  },
+  "chatSetLastSeen": {
+   "area": "chat",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatSetLastSeen.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "lastSeenAt",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetGroupChatLastSeenReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "chatId",
+    "lastSeenAt"
+   ],
+   "html5SendsArgs": [
+    "chatId",
+    "lastSeenAt"
+   ]
+  },
+  "chatSetPinned": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String!"
+    },
+    {
+     "name": "messageId",
+     "type": "String!"
+    },
+    {
+     "name": "pinned",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatSetPinned.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "messageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pinned",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PinGroupChatMessageReqMsg",
+    "UnpinGroupChatMessageReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId",
+    "messageId",
+    "pinned"
+   ]
+  },
+  "chatSetTyping": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "chatId",
+     "type": "String"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatSetTyping.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserTypingPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "chatId"
+   ]
+  },
+  "chatSetVisible": {
+   "area": "chat",
+   "args": [
+    {
+     "name": "visible",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/chatSetVisible.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "chatId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "visible",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetGroupChatVisibleReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "chatId"
+   ],
+   "html5SendsArgs": [
+    "chatId",
+    "visible"
+   ]
+  },
+  "echoTestRunningAt": {
+   "area": "echo",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": null,
+   "declaredInHasura": true
+  },
+  "externalVideoStart": {
+   "area": "externalVideo",
+   "args": [
+    {
+     "name": "externalVideoUrl",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/externalVideoStart.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "externalVideoUrl",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "StartExternalVideoPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "externalVideoUrl"
+   ]
+  },
+  "externalVideoStop": {
+   "area": "externalVideo",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/externalVideoStop.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "StopExternalVideoPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "externalVideoUpdate": {
+   "area": "externalVideo",
+   "args": [
+    {
+     "name": "status",
+     "type": "String!"
+    },
+    {
+     "name": "rate",
+     "type": "Float!"
+    },
+    {
+     "name": "time",
+     "type": "Float!"
+    },
+    {
+     "name": "state",
+     "type": "Float!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/externalVideoUpdate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "status",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "rate",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "time",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "state",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UpdateExternalVideoPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "rate",
+    "state",
+    "status",
+    "time"
+   ]
+  },
+  "guestUsersSetLobbyMessage": {
+   "area": "guestUsers",
+   "args": [
+    {
+     "name": "message",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/guestUsersSetLobbyMessage.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "message",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetGuestLobbyMessageCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "message"
+   ]
+  },
+  "guestUsersSetLobbyMessagePrivate": {
+   "area": "guestUsers",
+   "args": [
+    {
+     "name": "guestId",
+     "type": "String!"
+    },
+    {
+     "name": "message",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/guestUsersSetLobbyMessagePrivate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "guestId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetPrivateGuestLobbyMessageCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "guestId",
+    "message"
+   ]
+  },
+  "guestUsersSetPolicy": {
+   "area": "guestUsers",
+   "args": [
+    {
+     "name": "guestPolicy",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/guestUsersSetPolicy.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "guestPolicy",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetGuestPolicyCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "guestPolicy"
+   ]
+  },
+  "guestUsersSubmitApprovalStatus": {
+   "area": "guestUsers",
+   "args": [
+    {
+     "name": "guests",
+     "type": "[GuestUserApprovalStatus]!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/guestUsersSubmitApprovalStatus.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "guests",
+     "type": "objectArray",
+     "required": true
+    },
+    {
+     "name": "guest",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "GuestsWaitingApprovedMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [
+    "guest",
+    "status"
+   ],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "guests"
+   ]
+  },
+  "mediaGroupCreate": {
+   "area": "mediaGroup",
+   "args": [
+    {
+     "name": "id",
+     "type": "String!"
+    },
+    {
+     "name": "mediaType",
+     "type": "String!"
+    },
+    {
+     "name": "locked",
+     "type": "Boolean"
+    },
+    {
+     "name": "record",
+     "type": "Boolean"
+    },
+    {
+     "name": "senders",
+     "type": "[MediaGroupParticipant]"
+    },
+    {
+     "name": "receivers",
+     "type": "[MediaGroupParticipant]"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": "Creates a new MediaGroup (or do nothing if there's one with the specified ID)",
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/mediaGroupCreate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "mediaType",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "locked",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "record",
+     "type": "boolean",
+     "required": false
+    },
+    {
+     "name": "senders",
+     "type": "objectArray",
+     "required": false
+    },
+    {
+     "name": "receivers",
+     "type": "objectArray",
+     "required": false
+    },
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "active",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "CreateMediaGroupReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [
+    "active",
+    "userId"
+   ],
+   "validatedButNotDeclared": []
+  },
+  "mediaGroupDestroy": {
+   "area": "mediaGroup",
+   "args": [
+    {
+     "name": "id",
+     "type": "String!"
+    },
+    {
+     "name": "mediaType",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": "Destroys a MediaGroup",
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/mediaGroupDestroy.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "id",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "mediaType",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DestroyMediaGroupReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "mediaGroupSetUserState": {
+   "area": "mediaGroup",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "entries",
+     "type": "[MediaGroupStateEntry!]!"
+    },
+    {
+     "name": "scope",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": "Sets a user's media group state",
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/mediaGroupSetUserState.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "entries",
+     "type": "json",
+     "required": true
+    },
+    {
+     "name": "scope",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "groupId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "mediaType",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "sender",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "receiver",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "active",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserMediaGroupStateReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [
+    "active",
+    "groupId",
+    "mediaType",
+    "receiver",
+    "sender"
+   ],
+   "validatedButNotDeclared": []
+  },
+  "meetingEnd": {
+   "area": "meeting",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingEnd.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "LogoutAndEndMeetingCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "meetingLayoutSetProps": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "layout",
+     "type": "String!"
+    },
+    {
+     "name": "syncWithPresenterLayout",
+     "type": "Boolean!"
+    },
+    {
+     "name": "presentationIsOpen",
+     "type": "Boolean!"
+    },
+    {
+     "name": "isResizing",
+     "type": "Boolean!"
+    },
+    {
+     "name": "cameraPosition",
+     "type": "String"
+    },
+    {
+     "name": "focusedCamera",
+     "type": "String!"
+    },
+    {
+     "name": "presentationVideoRate",
+     "type": "Float!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingLayoutSetProps.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "layout",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "syncWithPresenterLayout",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "presentationIsOpen",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "isResizing",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "cameraPosition",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "focusedCamera",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "presentationVideoRate",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "BroadcastLayoutMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "cameraPosition",
+    "focusedCamera",
+    "isResizing",
+    "layout",
+    "presentationIsOpen",
+    "presentationVideoRate",
+    "syncWithPresenterLayout"
+   ]
+  },
+  "meetingLayoutSetScreenshareAsContent": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "screenshareAsContent",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingLayoutSetScreenshareAsContent.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "screenshareAsContent",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetScreenshareAsContentReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "screenshareAsContent"
+   ]
+  },
+  "meetingLayoutSetSyncWithPresenterLayout": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "syncWithPresenterLayout",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingLayoutSetSyncWithPresenterLayout.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "syncWithPresenterLayout",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "BroadcastPushLayoutMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "syncWithPresenterLayout"
+   ]
+  },
+  "meetingLockSettingsSetProps": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "disableCam",
+     "type": "Boolean!"
+    },
+    {
+     "name": "disableMic",
+     "type": "Boolean!"
+    },
+    {
+     "name": "disablePrivChat",
+     "type": "Boolean!"
+    },
+    {
+     "name": "disablePubChat",
+     "type": "Boolean!"
+    },
+    {
+     "name": "disableNotes",
+     "type": "Boolean!"
+    },
+    {
+     "name": "hideUserList",
+     "type": "Boolean!"
+    },
+    {
+     "name": "lockOnJoin",
+     "type": "Boolean!"
+    },
+    {
+     "name": "lockOnJoinConfigurable",
+     "type": "Boolean!"
+    },
+    {
+     "name": "hideViewersCursor",
+     "type": "Boolean!"
+    },
+    {
+     "name": "hideViewersAnnotation",
+     "type": "Boolean!"
+    },
+    {
+     "name": "presenterPolicy",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingLockSettingsSetProps.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "disableCam",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "disableMic",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "disablePrivChat",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "disablePubChat",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "disableNotes",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "hideUserList",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "lockOnJoin",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "lockOnJoinConfigurable",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "hideViewersCursor",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "hideViewersAnnotation",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "presenterPolicy",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeLockSettingsInMeetingCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "disableCam",
+    "disableMic",
+    "disableNotes",
+    "disablePrivChat",
+    "disablePubChat",
+    "hideUserList",
+    "hideViewersAnnotation",
+    "hideViewersCursor",
+    "lockOnJoin",
+    "lockOnJoinConfigurable",
+    "presenterPolicy"
+   ]
+  },
+  "meetingRecordingSetStatus": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "recording",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingRecordingSetStatus.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "recording",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetRecordingStatusCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "recording"
+   ]
+  },
+  "meetingSetMuted": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "muted",
+     "type": "Boolean!"
+    },
+    {
+     "name": "exceptPresenter",
+     "type": "Boolean"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingSetMuted.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "muted",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "exceptPresenter",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "MuteAllExceptPresentersCmdMsg",
+    "MuteMeetingCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "exceptPresenter",
+    "muted"
+   ]
+  },
+  "meetingSetWebcamOnlyForModerator": {
+   "area": "meeting",
+   "args": [
+    {
+     "name": "webcamsOnlyForModerator",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/meetingSetWebcamOnlyForModerator.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "webcamsOnlyForModerator",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UpdateWebcamsOnlyForModeratorCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "webcamsOnlyForModerator"
+   ]
+  },
+  "pluginDataChannelDeleteEntry": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "pluginName",
+     "type": "String!"
+    },
+    {
+     "name": "channelName",
+     "type": "String!"
+    },
+    {
+     "name": "subChannelName",
+     "type": "String!"
+    },
+    {
+     "name": "entryId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginDataChannelDeleteEntry.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "channelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "subChannelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "entryId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginDataChannelDeleteEntryMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "channelName",
+    "entryId",
+    "pluginName",
+    "subChannelName"
+   ]
+  },
+  "pluginDataChannelPushEntry": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "pluginName",
+     "type": "String!"
+    },
+    {
+     "name": "subChannelName",
+     "type": "String!"
+    },
+    {
+     "name": "channelName",
+     "type": "String!"
+    },
+    {
+     "name": "payloadJson",
+     "type": "String!"
+    },
+    {
+     "name": "toRoles",
+     "type": "[String]!"
+    },
+    {
+     "name": "toUserIds",
+     "type": "[String]!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginDataChannelPushEntry.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "subChannelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "channelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "payloadJson",
+     "type": "json",
+     "required": true
+    },
+    {
+     "name": "toRoles",
+     "type": "stringArray",
+     "required": true
+    },
+    {
+     "name": "toUserIds",
+     "type": "stringArray",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginDataChannelPushEntryMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "channelName",
+    "payloadJson",
+    "pluginName",
+    "subChannelName",
+    "toRoles",
+    "toUserIds"
+   ]
+  },
+  "pluginDataChannelReplaceEntry": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "pluginName",
+     "type": "String!"
+    },
+    {
+     "name": "subChannelName",
+     "type": "String!"
+    },
+    {
+     "name": "channelName",
+     "type": "String!"
+    },
+    {
+     "name": "entryId",
+     "type": "String!"
+    },
+    {
+     "name": "payloadJson",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginDataChannelReplaceEntry.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "subChannelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "channelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "payloadJson",
+     "type": "json",
+     "required": true
+    },
+    {
+     "name": "entryId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginDataChannelReplaceEntryMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "channelName",
+    "entryId",
+    "payloadJson",
+    "pluginName",
+    "subChannelName"
+   ]
+  },
+  "pluginDataChannelReset": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "pluginName",
+     "type": "String!"
+    },
+    {
+     "name": "channelName",
+     "type": "String!"
+    },
+    {
+     "name": "subChannelName",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginDataChannelReset.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "channelName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "subChannelName",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginDataChannelResetMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "channelName",
+    "pluginName",
+    "subChannelName"
+   ]
+  },
+  "pluginLearningAnalyticsDashboardClearAllUsersData": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "cardTitle",
+     "type": "String!"
+    },
+    {
+     "name": "pluginName",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginLearningAnalyticsDashboardClearAllUsersData.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "cardTitle",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginLearningAnalyticsDashboardClearAllUsersDataMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "cardTitle",
+    "pluginName"
+   ]
+  },
+  "pluginLearningAnalyticsDashboardDeleteUserData": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "targetUserId",
+     "type": "String!"
+    },
+    {
+     "name": "userDataForLearningAnalyticsDashboard",
+     "type": "json!"
+    },
+    {
+     "name": "pluginName",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginLearningAnalyticsDashboardDeleteUserData.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "userDataForLearningAnalyticsDashboard",
+     "type": "json",
+     "required": true
+    },
+    {
+     "name": "targetUserId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "cardTitle",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "columnTitle",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginLearningAnalyticsDashboardDeleteUserDataMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "cardTitle",
+    "columnTitle"
+   ],
+   "html5SendsArgs": [
+    "pluginName",
+    "targetUserId",
+    "userDataForLearningAnalyticsDashboard"
+   ]
+  },
+  "pluginLearningAnalyticsDashboardUpsertUserData": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "targetUserId",
+     "type": "String!"
+    },
+    {
+     "name": "userDataForLearningAnalyticsDashboard",
+     "type": "json!"
+    },
+    {
+     "name": "pluginName",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginLearningAnalyticsDashboardUpsertUserData.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "userDataForLearningAnalyticsDashboard",
+     "type": "json",
+     "required": true
+    },
+    {
+     "name": "targetUserId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "cardTitle",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "columnTitle",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginLearningAnalyticsDashboardUpsertUserDataMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "cardTitle",
+    "columnTitle",
+    "value"
+   ],
+   "html5SendsArgs": [
+    "pluginName",
+    "targetUserId",
+    "userDataForLearningAnalyticsDashboard"
+   ]
+  },
+  "pluginPersistEvent": {
+   "area": "plugin",
+   "args": [
+    {
+     "name": "payloadJson",
+     "type": "json!"
+    },
+    {
+     "name": "eventName",
+     "type": "String!"
+    },
+    {
+     "name": "pluginName",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pluginPersistEvent.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pluginName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "eventName",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "payloadJson",
+     "type": "json",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PluginPersistEventMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "eventName",
+    "payloadJson",
+    "pluginName"
+   ]
+  },
+  "pollCancel": {
+   "area": "poll",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pollCancel.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "StopPollReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "pollCreate": {
+   "area": "poll",
+   "args": [
+    {
+     "name": "pollId",
+     "type": "String!"
+    },
+    {
+     "name": "pollType",
+     "type": "String!"
+    },
+    {
+     "name": "secretPoll",
+     "type": "Boolean!"
+    },
+    {
+     "name": "question",
+     "type": "String!"
+    },
+    {
+     "name": "multipleResponse",
+     "type": "Boolean!"
+    },
+    {
+     "name": "quiz",
+     "type": "Boolean!"
+    },
+    {
+     "name": "answers",
+     "type": "[String]"
+    },
+    {
+     "name": "correctAnswer",
+     "type": "String"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pollCreate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "pollId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pollType",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "secretPoll",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "question",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "multipleResponse",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "quiz",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "answers",
+     "type": "stringArray",
+     "required": false
+    },
+    {
+     "name": "correctAnswer",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "correctAnswer",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "Field `answers` is required for Custom polls",
+     "status": 400
+    },
+    {
+     "message": "Field `answers` should contain at least one answer",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "StartCustomPollReqMsg",
+    "StartPollReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "answers",
+    "correctAnswer",
+    "multipleResponse",
+    "pollId",
+    "pollType",
+    "question",
+    "quiz",
+    "secretPoll"
+   ]
+  },
+  "pollPublishResult": {
+   "area": "poll",
+   "args": [
+    {
+     "name": "pollId",
+     "type": "String!"
+    },
+    {
+     "name": "showAnswer",
+     "type": "Boolean"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pollPublishResult.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "pollId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "showAnswer",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ShowPollResultReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "pollId",
+    "showAnswer"
+   ]
+  },
+  "pollSubmitUserTypedVote": {
+   "area": "poll",
+   "args": [
+    {
+     "name": "pollId",
+     "type": "String!"
+    },
+    {
+     "name": "answer",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pollSubmitUserTypedVote.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pollId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "answer",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "RespondToTypedPollReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "answer",
+    "pollId"
+   ]
+  },
+  "pollSubmitUserVote": {
+   "area": "poll",
+   "args": [
+    {
+     "name": "pollId",
+     "type": "String!"
+    },
+    {
+     "name": "answerIds",
+     "type": "[Int]"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/pollSubmitUserVote.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pollId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "answerIds",
+     "type": "intArray",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "Parameter `answerIds` exceeds the maximum allowed limit of 100 options",
+     "status": 400
+    },
+    {
+     "message": "Parameter answerIds must contain only non-negative integers",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "RespondToPollReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "answerIds",
+    "pollId"
+   ]
+  },
+  "presAnnotationDelete": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "pageId",
+     "type": "String!"
+    },
+    {
+     "name": "annotationsIds",
+     "type": "[String]!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presAnnotationDelete.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "annotationsIds",
+     "type": "stringArray",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DeleteWhiteboardAnnotationsPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "annotationsIds",
+    "pageId"
+   ]
+  },
+  "presAnnotationDeleteAll": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "pageId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/presAnnotationDeleteAll.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DeleteWhiteboardAnnotationsPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "presAnnotationSubmit": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "pageId",
+     "type": "String!"
+    },
+    {
+     "name": "annotations",
+     "type": "json!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presAnnotationSubmit.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "annotations",
+     "type": "jsonArray",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SendWhiteboardAnnotationsPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "annotations",
+    "pageId"
+   ]
+  },
+  "presentationExport": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    },
+    {
+     "name": "fileStateType",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": "presentationExport",
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationExport.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "fileStateType",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "MakePresentationDownloadReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "fileStateType",
+    "presentationId"
+   ]
+  },
+  "presentationPublishCursor": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "whiteboardId",
+     "type": "String!"
+    },
+    {
+     "name": "xPercent",
+     "type": "Float!"
+    },
+    {
+     "name": "yPercent",
+     "type": "Float!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationPublishCursor.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "whiteboardId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "xPercent",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "yPercent",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SendCursorPositionPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "whiteboardId",
+    "xPercent",
+    "yPercent"
+   ]
+  },
+  "presentationRemove": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationRemove.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "RemovePresentationPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "presentationId"
+   ]
+  },
+  "presentationRequestUploadToken": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "podId",
+     "type": "String!"
+    },
+    {
+     "name": "filename",
+     "type": "String!"
+    },
+    {
+     "name": "uploadTemporaryId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationRequestUploadToken.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "podId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "filename",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "uploadTemporaryId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "Parameter filename exceeds maximum allowed length of 500 characters",
+     "status": 400
+    },
+    {
+     "message": "Parameter uploadTemporaryId exceeds maximum allowed length of 500 characters",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "PresentationUploadTokenReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "filename",
+    "podId",
+    "uploadTemporaryId"
+   ]
+  },
+  "presentationSetCurrent": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetCurrent.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetCurrentPresentationPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "presentationId"
+   ]
+  },
+  "presentationSetDownloadable": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    },
+    {
+     "name": "downloadable",
+     "type": "Boolean!"
+    },
+    {
+     "name": "fileStateType",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetDownloadable.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "downloadable",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "fileStateType",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetPresentationDownloadablePubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "downloadable",
+    "fileStateType",
+    "presentationId"
+   ]
+  },
+  "presentationSetFitToWidth": {
+   "area": "presentation",
+   "args": [],
+   "returns": null,
+   "kind": null,
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetFitToWidth.ts",
+   "declaredInHasura": false,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "fitToWidth",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetPresentationFitToWidthCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "fitToWidth",
+    "pageId"
+   ]
+  },
+  "presentationSetPage": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    },
+    {
+     "name": "pageId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetPage.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetCurrentPagePubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "pageId",
+    "presentationId"
+   ]
+  },
+  "presentationSetPageInfiniteWhiteboard": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "infiniteWhiteboard",
+     "type": "Boolean!"
+    },
+    {
+     "name": "pageId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetPageInfiniteWhiteboard.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "infiniteWhiteboard",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetPageInfiniteWhiteboardPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "infiniteWhiteboard",
+    "pageId"
+   ]
+  },
+  "presentationSetUploadCompletionNotified": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetUploadCompletionNotified.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetPresentationUploadCompletionNotifiedPubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "presentationId"
+   ]
+  },
+  "presentationSetZoom": {
+   "area": "presentation",
+   "args": [
+    {
+     "name": "presentationId",
+     "type": "String!"
+    },
+    {
+     "name": "pageId",
+     "type": "String!"
+    },
+    {
+     "name": "pageNum",
+     "type": "Int!"
+    },
+    {
+     "name": "xOffset",
+     "type": "Float!"
+    },
+    {
+     "name": "yOffset",
+     "type": "Float!"
+    },
+    {
+     "name": "widthRatio",
+     "type": "Float!"
+    },
+    {
+     "name": "heightRatio",
+     "type": "Float!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/presentationSetZoom.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "presentationId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pageId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pageNum",
+     "type": "int",
+     "required": true
+    },
+    {
+     "name": "xOffset",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "yOffset",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "widthRatio",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "heightRatio",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ResizeAndMovePagePubMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "heightRatio",
+    "pageId",
+    "pageNum",
+    "presentationId",
+    "widthRatio",
+    "xOffset",
+    "yOffset"
+   ]
+  },
+  "sharedNotesSetPinned": {
+   "area": "sharedNotes",
+   "args": [
+    {
+     "name": "sharedNotesExtId",
+     "type": "String!"
+    },
+    {
+     "name": "pinned",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/sharedNotesSetPinned.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter"
+   ],
+   "validatedInput": [
+    {
+     "name": "sharedNotesExtId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pinned",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "PadPinnedReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "pinned",
+    "sharedNotesExtId"
+   ]
+  },
+  "timerActivate": {
+   "area": "timer",
+   "args": [
+    {
+     "name": "stopwatch",
+     "type": "Boolean!"
+    },
+    {
+     "name": "running",
+     "type": "Boolean!"
+    },
+    {
+     "name": "time",
+     "type": "Int!"
+    },
+    {
+     "name": "track",
+     "type": "String"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerActivate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "stopwatch",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "running",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "time",
+     "type": "int",
+     "required": true
+    },
+    {
+     "name": "track",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ActivateTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "running",
+    "stopwatch",
+    "time"
+   ]
+  },
+  "timerDeactivate": {
+   "area": "timer",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerDeactivate.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DeactivateTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "timerReset": {
+   "area": "timer",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerReset.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ResetTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "timerSetSongTrack": {
+   "area": "timer",
+   "args": [
+    {
+     "name": "track",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerSetSongTrack.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "track",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetTrackReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "track"
+   ]
+  },
+  "timerSetTime": {
+   "area": "timer",
+   "args": [
+    {
+     "name": "time",
+     "type": "Int!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerSetTime.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "time",
+     "type": "int",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "time"
+   ]
+  },
+  "timerStart": {
+   "area": "timer",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerStart.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "StartTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "timerStop": {
+   "area": "timer",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerStop.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "StopTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "timerSwitchMode": {
+   "area": "timer",
+   "args": [
+    {
+     "name": "stopwatch",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/timerSwitchMode.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "stopwatch",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SwitchTimerReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "stopwatch"
+   ]
+  },
+  "userEjectCameras": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userEjectCameras.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "EjectUserCamerasCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "userId"
+   ]
+  },
+  "userEjectFromMeeting": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "banUser",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userEjectFromMeeting.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "banUser",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "EjectUserFromMeetingCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "banUser",
+    "userId"
+   ]
+  },
+  "userEjectFromVoice": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "banUser",
+     "type": "Boolean"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userEjectFromVoice.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "banUser",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "EjectUserFromVoiceCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "banUser",
+    "userId"
+   ]
+  },
+  "userJoinMeeting": {
+   "area": "user",
+   "args": [
+    {
+     "name": "authToken",
+     "type": "String!"
+    },
+    {
+     "name": "clientType",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userJoinMeeting.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "authToken",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "clientType",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "clientIsMobile",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserJoinMeetingReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "clientIsMobile"
+   ],
+   "html5SendsArgs": [
+    "authToken",
+    "clientIsMobile",
+    "clientType"
+   ]
+  },
+  "userLeaveMeeting": {
+   "area": "user",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userLeaveMeeting.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserLeaveReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "userSendActivitySign": {
+   "area": "user",
+   "args": [],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSendActivitySign.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserActivitySignCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "userSetAway": {
+   "area": "user",
+   "args": [
+    {
+     "name": "away",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetAway.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "away",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserAwayReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "away"
+   ]
+  },
+  "userSetCameraPinned": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "pinned",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetCameraPinned.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "pinned",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserPinStateReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "pinned",
+    "userId"
+   ]
+  },
+  "userSetCaptionLocale": {
+   "area": "user",
+   "args": [
+    {
+     "name": "locale",
+     "type": "String!"
+    },
+    {
+     "name": "provider",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetCaptionLocale.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "locale",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "provider",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [
+    "throwErrorIfInvalidLocale"
+   ],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserCaptionLocaleReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "locale",
+    "provider"
+   ]
+  },
+  "userSetClientSettings": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userClientSettingsJson",
+     "type": "json!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetClientSettings.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userClientSettingsJson",
+     "type": "json",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserClientSettingsReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "userClientSettingsJson"
+   ]
+  },
+  "userSetConnectionAlive": {
+   "area": "user",
+   "args": [
+    {
+     "name": "clientSessionUUID",
+     "type": "String!"
+    },
+    {
+     "name": "networkRttInMs",
+     "type": "Float!"
+    },
+    {
+     "name": "applicationRttInMs",
+     "type": "Float"
+    },
+    {
+     "name": "traceLog",
+     "type": "String"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetConnectionAlive.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "serverRequestId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "clientSessionUUID",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "networkRttInMs",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "applicationRttInMs",
+     "type": "number",
+     "required": false
+    },
+    {
+     "name": "traceLog",
+     "type": "string",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserConnectionAliveReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-sessiontoken",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [
+    "serverRequestId"
+   ],
+   "html5SendsArgs": [
+    "applicationRttInMs",
+    "clientSessionUUID",
+    "networkRttInMs",
+    "serverRequestId",
+    "traceLog"
+   ]
+  },
+  "userSetDeafened": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "deafened",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetDeafened.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "deafened",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "DeafenUserCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "deafened",
+    "userId"
+   ]
+  },
+  "userSetEchoTestRunning": {
+   "area": "user",
+   "args": [],
+   "returns": null,
+   "kind": null,
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetEchoTestRunning.ts",
+   "declaredInHasura": false,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserEchoTestRunningReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "userSetEmojiStatus": {
+   "area": "user",
+   "args": [
+    {
+     "name": "emoji",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": null,
+   "declaredInHasura": true
+  },
+  "userSetExitReason": {
+   "area": "user",
+   "args": [
+    {
+     "name": "exitReason",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetExitReason.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "exitReason",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserExitReasonCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "exitReason"
+   ]
+  },
+  "userSetListenOnlyInput": {
+   "area": "user",
+   "args": [
+    {
+     "name": "listenOnlyInputDevice",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetListenOnlyInput.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "listenOnlyInputDevice",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserListenOnlyInputCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "listenOnlyInputDevice"
+   ]
+  },
+  "userSetLocked": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "locked",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetLocked.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "locked",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "LockUserInMeetingCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "locked",
+    "userId"
+   ]
+  },
+  "userSetMuted": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String"
+    },
+    {
+     "name": "muted",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetMuted.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "muted",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "MuteUserCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "muted",
+    "userId"
+   ]
+  },
+  "userSetPresenter": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetPresenter.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "AssignPresenterReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "userId"
+   ]
+  },
+  "userSetPresenterRequest": {
+   "area": "user",
+   "args": [
+    {
+     "name": "requestedPresenter",
+     "type": "Boolean!"
+    },
+    {
+     "name": "userId",
+     "type": "String"
+    },
+    {
+     "name": "approved",
+     "type": "Boolean"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": "Set presenter request flag or answer a presenter request",
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetPresenterRequest.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "requestedPresenter",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "userId",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "approved",
+     "type": "boolean",
+     "required": false
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UserSetPresenterRequestReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "approved",
+    "requestedPresenter",
+    "userId"
+   ]
+  },
+  "userSetRaiseHand": {
+   "area": "user",
+   "args": [
+    {
+     "name": "raiseHand",
+     "type": "Boolean!"
+    },
+    {
+     "name": "userId",
+     "type": "String"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetRaiseHand.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": false
+    },
+    {
+     "name": "raiseHand",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserRaiseHandReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "raiseHand",
+    "userId"
+   ]
+  },
+  "userSetReactionEmoji": {
+   "area": "user",
+   "args": [
+    {
+     "name": "reactionEmoji",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetReactionEmoji.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "reactionEmoji",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [
+    {
+     "message": "Parameter 'reactionEmoji' contains an invalid Emoji",
+     "status": 400
+    }
+   ],
+   "akkaMessages": [
+    "ChangeUserReactionEmojiReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "reactionEmoji"
+   ]
+  },
+  "userSetRole": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "role",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetRole.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "role",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserRoleCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "role",
+    "userId"
+   ]
+  },
+  "userSetSpeechLocale": {
+   "area": "user",
+   "args": [
+    {
+     "name": "locale",
+     "type": "String!"
+    },
+    {
+     "name": "provider",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetSpeechLocale.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "locale",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "provider",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [
+    "throwErrorIfInvalidLocale"
+   ],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserSpeechLocaleReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "locale",
+    "provider"
+   ]
+  },
+  "userSetSpeechOptions": {
+   "area": "user",
+   "args": [
+    {
+     "name": "partialUtterances",
+     "type": "Boolean!"
+    },
+    {
+     "name": "minUtteranceLength",
+     "type": "Float!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetSpeechOptions.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserSpeechOptionsReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [
+    "minUtteranceLength",
+    "partialUtterances"
+   ],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "minUtteranceLength",
+    "partialUtterances"
+   ]
+  },
+  "userSetTalking": {
+   "area": "user",
+   "args": [
+    {
+     "name": "talking",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetTalking.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "talking",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserTalkingReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "talking"
+   ]
+  },
+  "userSetUserLockSettings": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String!"
+    },
+    {
+     "name": "disablePubChat",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetUserLockSettings.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "disablePubChat",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "ChangeUserLockSettingsInMeetingCmdMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "disablePubChat",
+    "userId"
+   ]
+  },
+  "userSetWhiteboardWriteAccess": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userIds",
+     "type": "[String]"
+    },
+    {
+     "name": "allUsers",
+     "type": "Boolean!"
+    },
+    {
+     "name": "whiteboardWriteAccess",
+     "type": "Boolean!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userSetWhiteboardWriteAccess.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "presenter or moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "userIds",
+     "type": "stringArray",
+     "required": false
+    },
+    {
+     "name": "allUsers",
+     "type": "boolean",
+     "required": true
+    },
+    {
+     "name": "whiteboardWriteAccess",
+     "type": "boolean",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "SetUserWhiteboardWriteAccessReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "allUsers",
+    "userIds",
+    "whiteboardWriteAccess"
+   ]
+  },
+  "userThirdPartyInfoResquest": {
+   "area": "user",
+   "args": [
+    {
+     "name": "externalUserId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": false,
+   "handler": "bbb-graphql-actions/src/actions/userThirdPartyInfoResquest.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "moderator"
+   ],
+   "validatedInput": [
+    {
+     "name": "externalUserId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "LookUpUserReqMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": []
+  },
+  "userTransferVoiceToMeeting": {
+   "area": "user",
+   "args": [
+    {
+     "name": "fromMeetingId",
+     "type": "String!"
+    },
+    {
+     "name": "toMeetingId",
+     "type": "String!"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userTransferVoiceToMeeting.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "fromMeetingId",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "toMeetingId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "TransferUserToMeetingRequestMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "fromMeetingId",
+    "toMeetingId"
+   ]
+  },
+  "userUnmuteRequestAnswer": {
+   "area": "user",
+   "args": [
+    {
+     "name": "userId",
+     "type": "String"
+    }
+   ],
+   "returns": "Boolean",
+   "kind": "synchronous",
+   "comment": null,
+   "html5Uses": true,
+   "handler": "bbb-graphql-actions/src/actions/userUnmuteRequestAnswer.ts",
+   "declaredInHasura": true,
+   "roleGuard": [
+    "any participant"
+   ],
+   "validatedInput": [
+    {
+     "name": "userId",
+     "type": "string",
+     "required": true
+    }
+   ],
+   "otherChecks": [],
+   "explicitErrors": [],
+   "akkaMessages": [
+    "UnmuteRequestAnswerEvtMsg"
+   ],
+   "sessionVariables": [
+    "x-hasura-meetingid",
+    "x-hasura-userid"
+   ],
+   "argsNotValidated": [],
+   "validatedNestedFields": [],
+   "validatedButNotDeclared": [],
+   "html5SendsArgs": [
+    "userId"
+   ]
+  }
+ },
+ "issues": [
+  "`allUsersClearEmoji` is declared in Hasura but has no handler in `bbb-graphql-actions/src/actions`: calling it returns an error.",
+  "`cameraBroadcastStart`: the handler requires `contentType`, missing from `actions.graphql`.",
+  "`cameraBroadcastStart`: html5 sends `contentType`, missing from `actions.graphql`.",
+  "`chatSetLastSeen`: the handler requires `chatId`, `lastSeenAt`, missing from `actions.graphql`.",
+  "`chatSetLastSeen`: html5 sends `chatId`, `lastSeenAt`, missing from `actions.graphql`.",
+  "`chatSetVisible`: the handler requires `chatId`, missing from `actions.graphql`.",
+  "`chatSetVisible`: html5 sends `chatId`, missing from `actions.graphql`.",
+  "`echoTestRunningAt` is declared in Hasura but has no handler in `bbb-graphql-actions/src/actions`: calling it returns an error.",
+  "`pluginLearningAnalyticsDashboardDeleteUserData`: the handler requires `cardTitle`, `columnTitle`, missing from `actions.graphql`.",
+  "`pluginLearningAnalyticsDashboardUpsertUserData`: the handler requires `cardTitle`, `columnTitle`, `value`, missing from `actions.graphql`.",
+  "`presentationSetFitToWidth`: the handler requires `pageId`, `fitToWidth`, missing from `actions.graphql`.",
+  "`presentationSetFitToWidth` has a handler but is not declared in Hasura. The middleware still forwards it, so it is callable.",
+  "`userJoinMeeting`: the handler requires `clientIsMobile`, missing from `actions.graphql`.",
+  "`userJoinMeeting`: html5 sends `clientIsMobile`, missing from `actions.graphql`.",
+  "`userSetConnectionAlive`: the handler requires `serverRequestId`, missing from `actions.graphql`.",
+  "`userSetConnectionAlive`: html5 sends `serverRequestId`, missing from `actions.graphql`.",
+  "`userSetEchoTestRunning` has a handler but is not declared in Hasura. The middleware still forwards it, so it is callable.",
+  "`userSetEmojiStatus` is declared in Hasura but has no handler in `bbb-graphql-actions/src/actions`: calling it returns an error."
+ ]
+}

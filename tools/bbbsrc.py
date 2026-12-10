@@ -1,0 +1,36 @@
+"""Read BigBlueButton source files at a git ref, without touching the working tree."""
+import re
+import subprocess
+
+
+class BBBSource:
+    def __init__(self, repo, ref="HEAD"):
+        self.repo = repo
+        self.ref = ref
+        self.commit = self._git("rev-parse", ref).strip()
+        self.describe = self._git("describe", "--tags", "--always", ref).strip()
+
+    def _git(self, *args):
+        return subprocess.run(["git", "-C", self.repo, *args],
+                              capture_output=True, text=True, check=True).stdout
+
+    def ls(self, path):
+        out = self._git("ls-tree", "-r", "--name-only", self.ref, "--", path)
+        return [p for p in out.splitlines() if p]
+
+    def show(self, path):
+        return self._git("show", f"{self.ref}:{path}")
+
+    def html5_gql_identifiers(self):
+        """Every identifier that appears inside a gql`...` document in the html5 client."""
+        docs = []
+        for p in self.ls("bigbluebutton-html5/imports"):
+            if re.search(r"\.(ts|tsx|js|jsx)$", p):
+                docs += re.findall(r"gql\s*`(.*?)`", self.show(p), re.S)
+        idents = set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", "\n".join(docs)))
+        self.html5_docs = docs
+        return idents, len(docs)
+
+    def provenance(self):
+        return {"source": "bigbluebutton", "ref": self.ref,
+                "describe": self.describe, "commit": self.commit}
