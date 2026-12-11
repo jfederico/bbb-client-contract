@@ -60,6 +60,7 @@ npm run test:proposals
 | `issue-7-join-client.test.mjs` | [jfederico/bigbluebutton#7](https://github.com/jfederico/bigbluebutton/issues/7): join names the client, from those the server allows (`allowedClientUrls`), with `client=<name>`; needs `allowedClientUrls=conformance=<server>/html5client/?client=conformance` (or `BBB_CONFORMANCE_CLIENT`) | 3 fail, 2 pass | 5 pass (branch `issue-7-join-client`, `1130421da1`) |
 | `issue-8-not-responding-limit.test.mjs` | [jfederico/bigbluebutton#8](https://github.com/jfederico/bigbluebutton/issues/8): the not-responding limit and RTT levels come from the server's settings (akka-apps `connectionStatus`), which html5 also gets; needs `connectionStatus { heartbeatIntervalMs = 4000, rttWarningMs = 300, rttDangerMs = 600, rttCriticalMs = 900 }` (or `BBB_CONFORMANCE_CONNECTION_STATUS`) | 3 fail | 3 pass (branch `issue-8-not-responding-limit`, `15f73bff2d`) |
 | `issue-13-create-client.test.mjs` | [jfederico/bigbluebutton#13](https://github.com/jfederico/bigbluebutton/issues/13): create names the meeting's client (`client=<name>`, from `allowedClientUrls`); a join that names none goes there; same server setting as #7 | 2 fail, 2 pass | 4 pass (branch `issue-13-create-client`, `69fee16d29`) |
+| `issue-15-server-owned-limits.test.mjs` | [jfederico/bigbluebutton#15](https://github.com/jfederico/bigbluebutton/issues/15): the limits akka-apps enforces come from its `serverOwnedClientSettings`, not html5's settings; needs `serverOwnedClientSettings { public.chat.max_message_length = 300, public.poll.maxCustom = 3 }` | 2 fail | 2 pass (branch `issue-15-server-owned-limits`, `c946fb29a6`) |
 
 ## Reading the live schema
 
@@ -82,7 +83,7 @@ difference between the two builds.
 
 Since 2026-12-10 its middleware is built from `v4.0.x-develop-loco-0.1` with
 [jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5) (the rest of the
-server is still `7d27e7e206`). With it: **19 passed**, and the proposal tests **3 passed**. With #6 as well (`issue-6-mutation-parsing`): **19 passed**, proposal tests **7 passed**. With bbb-web built from `7d27e7e206` plus #7 (`issue-7-join-client`): **19 passed**, proposal tests **12 passed**. With akka-apps also built from `7d27e7e206` plus #8 (`issue-8-not-responding-limit`): **19 passed**, proposal tests **15 passed**. With bbb-web also carrying #13 (`issue-13-create-client`): **19 passed**, proposal tests **19 passed**.
+server is still `7d27e7e206`). With it: **19 passed**, and the proposal tests **3 passed**. With #6 as well (`issue-6-mutation-parsing`): **19 passed**, proposal tests **7 passed**. With bbb-web built from `7d27e7e206` plus #7 (`issue-7-join-client`): **19 passed**, proposal tests **12 passed**. With akka-apps also built from `7d27e7e206` plus #8 (`issue-8-not-responding-limit`): **19 passed**, proposal tests **15 passed**. With bbb-web also carrying #13 (`issue-13-create-client`): **19 passed**, proposal tests **19 passed**. With akka-apps also carrying #15 (`issue-15-server-owned-limits`): **19 passed**, proposal tests **21 passed**.
 
 ### What the first runs taught
 
