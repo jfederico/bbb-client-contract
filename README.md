@@ -95,6 +95,7 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - **A meeting ending does not close the socket.** It arrives as `meeting.ended` and
   `user_current.loggedOut`. See `transport/session.md`.
 - **`join` always redirects to the html5 client**; there is no parameter to choose another client.
+  [jfederico/bigbluebutton#7](https://github.com/jfederico/bigbluebutton/issues/7) proposes `client=<name>`, from clients the server allows. See `transport/join.md` §1.1.
 - **The server's "not responding" limit comes from the html5 client settings.** See
   `transport/session.md`.
 - **Introspection is refused by the depth limit (6).** Per-type introspection queries fit.

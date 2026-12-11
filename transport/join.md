@@ -33,9 +33,18 @@ client receives depends on `redirect`:
 Template: `bigbluebutton-web/src/main/webapp/WEB-INF/freemarker/join-meeting.ftlx`.
 Controller: `ApiController.groovy`, `def join` (token created at the `Util.randomAlphanumeric(16)` line).
 
-**The redirect target is always `defaultHTML5ClientUrl`** (`bigbluebutton.properties`). There is no
-create or join parameter that picks another client. A different client has to call `join` with
-`redirect=false`, or be the page that `defaultHTML5ClientUrl` points to.
+**Upstream, the redirect target is always `defaultHTML5ClientUrl`** (`bigbluebutton.properties`).
+There is no create or join parameter that picks another client. A different client has to call
+`join` with `redirect=false`, or be the page that `defaultHTML5ClientUrl` points to.
+
+**Proposed: `client=<name>`** ([jfederico/bigbluebutton#7](https://github.com/jfederico/bigbluebutton/issues/7), merged into `v4.0.x-develop-loco-0.1` by [#11](https://github.com/jfederico/bigbluebutton/pull/11)).
+A new setting, `allowedClientUrls`, lists other clients as comma-separated `name=url` pairs (empty by
+default). A `join` with `client=<name>` gets that client's URL, in the redirect and in `<url>`, with
+the same query parameters (`sessionToken`, `waitLayout`), joined with `&` when the URL already has a
+query string. `client=html5`, or no `client`, is `defaultHTML5ClientUrl` as before. Any other name,
+or a URL, is refused with `invalidClient`, through the usual error redirect with `redirect=true`.
+Only listed names are accepted, so `join` cannot become an open redirect. `npm run test:proposals`
+checks this; the server must list a client for it (see `conformance/README.md`).
 
 ## 1.2 The session cookie is part of the token
 
