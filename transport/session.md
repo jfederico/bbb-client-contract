@@ -9,8 +9,9 @@ What a client must do after `connection_ack` to appear in the meeting, stay ther
 Being connected is not the same as being in the meeting. After `connection_ack`:
 
 1. Subscribe to `user_current` **with the operation name `userCurrentSubscription`**. Before the
-   user has joined, the middleware drops subscriptions with other names, silently
-   ([websocket.md](websocket.md#before-the-user-has-joined-an-allowlist-of-operation-names)).
+   user has joined, upstream BigBlueButton holds queries and subscriptions with other names, with no
+   reply ([websocket.md](websocket.md#before-the-user-has-joined-what-is-answered)). Under the
+   proposed root-field rule any name works for `user_current`.
    `user_current` carries, among others, `authToken`, `joined`, `guestStatus`, `joinErrorCode`,
    `loggedOut` and the ejection reason.
 2. When `authToken` is set, `joined` is `false` and the guest status is `ALLOW`, call:
@@ -80,8 +81,10 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
   in the meeting after that is decided in `akka-bbb-apps` and is not yet documented here.
 - **When the meeting ends, the socket is not closed.** The end arrives as data: `meeting.ended`
   becomes `true` (with `endedReasonCode`, `endedBy`, `endedAt`) and `user_current.loggedOut`
-  becomes `true`. The client then closes the socket itself. `getMeetingEndData` is allowlisted, so
-  this works even for a user who never joined. Checked in the source at `4d1de5aa8c` and
+  becomes `true`. The client then closes the socket itself. For a user who never joined,
+  `user_current.loggedOut` arrives under either pre-join rule. `meeting` itself is answered before
+  joining only by name, under an allowed name such as `getMeetingEndData`; html5's own
+  `getMeetingEndData` is a query on `user_current`. Checked in the source at `4d1de5aa8c` and
   `7d27e7e206`: the middleware's `MeetingEndedEvtMsg` handler only clears caches
   (`websrv/rediscli.go`).
 - The server closes a connection with an `id: "-1"` error itself only when Akka sends

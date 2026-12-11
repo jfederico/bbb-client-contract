@@ -71,19 +71,22 @@ node tools/introspect.mjs --build <commit of the server's packages>
 ## Results on bbb40-xdev
 
 That server runs packages built from `7d27e7e206` (2026-10-14), older than the source the contract
-was written from (`4d1de5aa8c`). Last full run, with the secret: **17 passed, 1 failed**.
+was written from (`4d1de5aa8c`). With those packages, the last full run (18 tests then) gave
+**17 passed, 1 failed**. The failure is *connection_init without a headers object at all*: that
+build closes with 1011 and no message, where `4d1de5aa8c` sends `param_missing` and 4403, a real
+difference between the two builds.
 
-The failure is *connection_init without a headers object at all*: that build closes with 1011 and
-no message, where `4d1de5aa8c` sends `param_missing` and 4403. It is a real difference between the
-two builds, so the test stays red on this server.
+Since 2026-12-10 its middleware is built from `v4.0.x-develop-loco-0.1` with
+[jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5) (the rest of the
+server is still `7d27e7e206`). With it: **19 passed**, and the proposal tests **3 passed**.
 
 ### What the first runs taught
 
 Two things the contract had wrong or did not say, found with this suite and now documented:
 
-- **Before joining, subscriptions are filtered by operation name.** The middleware forwards only six
-  html5 operation names (`AllowedSubscriptionsForNotInMeetingUsers`) and drops every other
-  subscription silently, with no error. A `user_current` subscription named anything else never
+- **Before joining, queries and subscriptions are filtered by operation name.** The middleware
+  forwards only six html5 operation names (`AllowedSubscriptionsForNotInMeetingUsers`) and holds
+  every other one silently, with no error, until the user joins. A `user_current` subscription named anything else never
   answers. See `transport/websocket.md`, "Before the user has joined". Found with the middleware at
   `TRACE` level: `Not sending to Hasura … because the user is not in meeting`.
 - **A meeting ending does not close the socket.** It arrives as `meeting.ended` and

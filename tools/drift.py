@@ -7,7 +7,7 @@
 
   drift.py report <bigbluebutton repo> <old ref> <new ref> [-o report.md] [--fail-on-change]
       What changed in the client API between two refs: types and fields, row filters, mutations and
-      their guards, the pre-join allowlist, rejection ids, close codes and limits. Either ref may be
+      their guards, the pre-join rule, rejection ids, close codes and limits. Either ref may be
       "contract", the commit the contract records. With --fail-on-change, exits 2 if anything did.
 
 Both read the source with git show, so the repository's working tree is never touched.
@@ -149,9 +149,15 @@ def compare(old, new):
     out["Mutations"] = lines
 
     lines = []
-    p0, p1 = a0["x-bbb-preJoinSubscriptions"]["operationNames"], a1["x-bbb-preJoinSubscriptions"]["operationNames"]
-    add, rem = added_removed(p0, p1)
-    lines += [f"pre-join subscription `{n}` allowed" for n in add] + [f"pre-join subscription `{n}` no longer allowed" for n in rem]
+    p0, p1 = a0["x-bbb-preJoin"], a1["x-bbb-preJoin"]
+    label = {"operationName": "operation name", "rootFields": "root field"}
+    if p0["rule"] != p1["rule"]:
+        lines.append(f"pre-join rule: by {label.get(p0['rule'], p0['rule'])} ({', '.join(p0['allowed'])}) → "
+                     f"by {label.get(p1['rule'], p1['rule'])} ({', '.join(p1['allowed'])})")
+    else:
+        what = label.get(p1["rule"], p1["rule"])
+        add, rem = added_removed(p0["allowed"], p1["allowed"])
+        lines += [f"pre-join {what} `{n}` allowed" for n in add] + [f"pre-join {what} `{n}` no longer allowed" for n in rem]
     j0 = {r["messageId"]: r["closeCode"] for r in a0["x-bbb-rejections"]}
     j1 = {r["messageId"]: r["closeCode"] for r in a1["x-bbb-rejections"]}
     add, rem = added_removed(j0, j1)

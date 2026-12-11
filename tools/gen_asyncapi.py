@@ -3,9 +3,10 @@
 
 The protocol's shape is written here once. What changes with the source is read from it at the
 given ref: the middleware's limits (config.yml), its rejection ids (rejectionReasons in
-connhandler.go, plus the window takeover), the close codes it uses, and the operation names
-allowed before joining (AllowedSubscriptionsForNotInMeetingUsers). Anything in the source that
-this file has no description for is reported as drift, so it cannot be missed silently.
+connhandler.go, plus the window takeover), the close codes it uses, and what is answered before
+joining: operation names (AllowedSubscriptionsForNotInMeetingUsers) in upstream BigBlueButton, root
+fields (AllowedRootFieldsBeforeJoining) where jfederico/bigbluebutton#5 is merged. Anything in the
+source that this file has no description for is reported as drift, so it cannot be missed silently.
 
 Usage: gen_asyncapi.py <bigbluebutton repo> [ref] [out dir]
 """
@@ -55,6 +56,19 @@ LIMITS = {
     "websocket_idle_timeout_seconds": ("Seconds without any client message", "close 1000 `idle timeout`"),
 }
 
+# How the middleware decides, before the user has joined, whether a query or subscription goes to
+# Hasura. Keyed by the rule; the list it reads is in config/Config.go. Mutations are never held.
+PRE_JOIN_RULES = {
+    "operationName": ("AllowedSubscriptionsForNotInMeetingUsers",
+                      "Until the user has joined, the middleware sends a query or subscription to Hasura only if its "
+                      "operation name is in `allowed`, whatever it selects. Any other gets no reply and is held until "
+                      "the user joins. Mutations are not affected."),
+    "rootFields": ("AllowedRootFieldsBeforeJoining",
+                   "Until the user has joined, the middleware sends a query or subscription to Hasura only if every "
+                   "field it selects at its root is in `allowed`, under any operation name. Any other gets no reply "
+                   "and is held until the user joins. Mutations are not affected."),
+}
+
 CLOSE_CODES = {
     1000: "Idle timeout (`idle timeout`), or a normal close.",
     1011: "Server error: `connections_limit_exceeded`, or Hasura refused the connection (`connection_error`).",
@@ -78,10 +92,13 @@ def source_facts(src):
                    | ({1000} if "StatusNormalClosure" in conn else set()))
     init_timeout = re.search(r"connectionInitTimeout\s*=\s*(\d+)\s*\*\s*time\.Second", conn)
     cfg_go = src.show(CONFIG_GO)
-    m = re.search(r"var AllowedSubscriptionsForNotInMeetingUsers = \[\]string\{(.*?)\}", cfg_go, re.S)
-    allow = re.findall(r'"([\w]+)"', m.group(1)) if m else []
+    prejoin = None
+    for rule, (var, _) in PRE_JOIN_RULES.items():
+        m = re.search(r"var " + var + r" = \[\]string\{(.*?)\}", cfg_go, re.S)
+        if m:
+            prejoin = {"rule": rule, "allowed": re.findall(r'"([\w]+)"', m.group(1))}
     cfg = yaml.safe_load(src.show(CONFIG_YML))["server"]
-    return {"reasons": reasons, "extra": extra, "codes": codes, "allow": allow, "config": cfg,
+    return {"reasons": reasons, "extra": extra, "codes": codes, "prejoin": prejoin, "config": cfg,
             "initTimeout": int(init_timeout.group(1)) if init_timeout else None}
 
 
@@ -97,8 +114,10 @@ def build(src, schema_dir, mutations_dir):
               if k not in LIMITS and k not in ("listen_host", "listen_port", "authorized_cross_origin",
                                                "json_patch_disabled", "subscriptions_allowed_list",
                                                "subscriptions_denied_list")]
-    if not f["allow"]:
-        drift.append("AllowedSubscriptionsForNotInMeetingUsers was not found")
+    prejoin = f["prejoin"] or {"rule": "unknown", "allowed": []}
+    by_name = prejoin["rule"] == "operationName"
+    if not f["prejoin"]:
+        drift.append("the pre-join rule was not found: neither " + " nor ".join(v for v, _ in PRE_JOIN_RULES.values()))
     if f["initTimeout"] is None:
         drift.append("connectionInitTimeout was not found")
 
@@ -201,8 +220,8 @@ def build(src, schema_dir, mutations_dir):
                 "title": "Run a query, subscription or mutation",
                 "description": (
                     "Queries and subscriptions go to Hasura; mutations go to bbb-graphql-actions and return `true` "
-                    "once published for Akka, not once applied. Until the user has joined, a subscription whose "
-                    "operation name is not in `x-bbb-preJoinSubscriptions` gets no reply at all; it is held and "
+                    "once published for Akka, not once applied. Until the user has joined, a query or "
+                    "subscription that `x-bbb-preJoin` does not allow gets no reply at all; it is held and "
                     "answered after joining."),
                 "messages": [{"$ref": "#/channels/graphql/messages/subscribe"}],
                 "reply": {"channel": {"$ref": "#/channels/graphql"},
@@ -327,8 +346,10 @@ def build(src, schema_dir, mutations_dir):
                     "payload": {"type": "object", "required": ["query"], "properties": {
                         "query": {"type": "string", "maxLength": cfg.get("max_query_length")},
                         "operationName": {"type": "string", "description":
-                            "Required in practice: before joining it decides whether the subscription is answered "
-                            "(`x-bbb-preJoinSubscriptions`), and a `Patched_` prefix asks for JSON-patch updates."},
+                            ("Required in practice: before joining it decides whether the operation is answered "
+                             "(`x-bbb-preJoin`), and a `Patched_` prefix asks for JSON-patch updates." if by_name else
+                             "A `Patched_` prefix asks for JSON-patch updates. Before joining, what is answered is "
+                             "decided by the root fields, not the name (`x-bbb-preJoin`).")},
                         "variables": {"type": "object"},
                         "extensions": {"type": "object"}}},
                 }),
@@ -363,17 +384,20 @@ def build(src, schema_dir, mutations_dir):
             {"messageId": i, "when": REJECTIONS[i][0], "closeCode": REJECTIONS[i][1]}
             for i in ids if i in REJECTIONS],
         "x-bbb-closeCodes": {str(c): CLOSE_CODES.get(c, "undescribed") for c in sorted(set(f["codes"]) | set(CLOSE_CODES))},
-        "x-bbb-preJoinSubscriptions": {
-            "description": "Until the user has joined, only subscriptions with these operation names are answered "
-                           "(AllowedSubscriptionsForNotInMeetingUsers). Others get no reply and are held.",
-            "operationNames": f["allow"]},
+        "x-bbb-preJoin": {
+            "rule": prejoin["rule"],
+            "description": PRE_JOIN_RULES[prejoin["rule"]][1] if prejoin["rule"] in PRE_JOIN_RULES else "Not found.",
+            "source": f"{CONFIG_GO}, " + PRE_JOIN_RULES.get(prejoin["rule"], ("?",))[0],
+            "allowed": prejoin["allowed"]},
         "x-bbb-limits": {k: {"default": cfg.get(k), "limits": LIMITS[k][0], "whenExceeded": LIMITS[k][1]}
                          for k in LIMITS if k in cfg},
         "x-bbb-session": {
             "join": "GET /bigbluebutton/api/join?…&redirect=false returns session_token and auth_token, and sets the "
                     "bbb-web session cookie. See ../transport/join.md.",
-            "joinMeeting": "After connection_ack, subscribe userCurrentSubscription, call userJoinMeeting with its "
-                           "authToken, then wait for user_current.joined. See ../transport/session.md.",
+            "joinMeeting": ("After connection_ack, subscribe to user_current "
+                            + ("as userCurrentSubscription, " if by_name else "(any operation name), ")
+                            + "call userJoinMeeting with its authToken, then wait for user_current.joined. "
+                            "See ../transport/session.md."),
             "heartbeat": "Every 10 s: GET /bigbluebutton/rtt-check, then the mutation userSetConnectionAlive with "
                          "its X-Request-Id. See ../transport/session.md.",
             "readableTypes": len(readable),
@@ -409,7 +433,10 @@ def write_readme(doc, drift, facts, path):
         f"- `x-bbb-rejections`: {len(doc['x-bbb-rejections'])} rejection ids, from `rejectionReasons` in "
         "`websrv/connhandler.go` and the window takeover.",
         f"- `x-bbb-closeCodes`: {', '.join(doc['x-bbb-closeCodes'])}.",
-        f"- `x-bbb-preJoinSubscriptions`: the {len(facts['allow'])} operation names answered before joining.",
+        "- `x-bbb-preJoin`: what is answered before joining: " + (
+            f"the {len(facts['prejoin']['allowed'])} operation names in `allowed`."
+            if facts["prejoin"] and facts["prejoin"]["rule"] == "operationName" else
+            "operations whose root fields are all in `allowed` (" + ", ".join(f"`{x}`" for x in (facts["prejoin"] or {}).get("allowed", [])) + ")."),
         f"- `x-bbb-limits`: {len(doc['x-bbb-limits'])} defaults from the middleware's `config.yml`. Operators can "
         "change them.",
         "- `x-bbb-session`: the HTTP steps around the socket (join, heartbeat), pointing to `../transport`.",
@@ -459,7 +486,7 @@ def main():
     out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, "asyncapi")
     doc, drift, facts = generate(BBBSource(repo, ref), out, os.path.join(here, "schema"), os.path.join(here, "mutations"))
     print(f"rejections={len(doc['x-bbb-rejections'])} closeCodes={list(doc['x-bbb-closeCodes'])} "
-          f"preJoin={len(facts['allow'])} limits={len(doc['x-bbb-limits'])} drift={len(drift)}")
+          f"preJoin={(facts['prejoin'] or {}).get('rule')}:{len((facts['prejoin'] or {}).get('allowed', []))} limits={len(doc['x-bbb-limits'])} drift={len(drift)}")
     for d in drift:
         print("  drift:", d)
 

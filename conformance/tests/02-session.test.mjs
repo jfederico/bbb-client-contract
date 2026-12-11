@@ -7,7 +7,7 @@ import { apiIndex, createMeeting, joinMeeting, endMeeting } from '../lib/api.mjs
 import { GqlClient } from '../lib/gql.mjs';
 
 const PUBLIC_CHAT = 'MAIN-PUBLIC-GROUP-CHAT';
-// Before the user has joined, the middleware forwards only subscriptions with an allowlisted
+// Before the user has joined, upstream BBB forwards only queries and subscriptions with an allowed
 // operation name (transport/websocket.md §2.5). This one must be called userCurrentSubscription.
 const USER_CURRENT = `subscription userCurrentSubscription {
   user_current { userId authToken joined guestStatus joinErrorCode loggedOut isModerator }

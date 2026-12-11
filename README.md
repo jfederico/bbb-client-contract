@@ -44,7 +44,7 @@ python3 tools/drift.py report ~/xdev/bigbluebutton contract upstream/v4.0.x-deve
 ```
 
 `report` lists changes to the client API between two refs: types, fields and row filters,
-mutations with their arguments, role guards and validation, the pre-join allowlist, rejection ids,
+mutations with their arguments, role guards and validation, the pre-join rule, rejection ids,
 close codes and limits. Either ref may be `contract`, the commit the contract records.
 
 CI runs the same steps through `tools/ci.sh`, on GitLab (`.gitlab-ci.yml`) and GitHub
@@ -68,8 +68,8 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 | `schema/` | Generated. 84 types, 725 fields, 87 relationships. 687 field types worked out statically and all 678 checked agree with a live server; 32 read from it; 6 `unknown` (a type that server does not have yet). Nullability from the live server. The html5 client uses 62 types. |
 | `mutations/` | Generated. 115 mutation names, 112 callable, 105 used by html5. Role guard, validated inputs and Akka message for each. |
 | `transport/` | Written from source: join and tokens, the WebSocket handshake, rejections, limits, `Patched_` updates, mutation rules, heartbeat and reconnection. Akka's handling of disconnects and the media contract are still open. |
-| `asyncapi/` | Generated. AsyncAPI 3.1: the `graphql-transport-ws` messages and their payloads, plus rejection ids, close codes, limits and the pre-join allowlist read from the middleware source (no drift). Valid with `@asyncapi/parser` 3.6; a recorded session on bbb40-xdev, 107 messages including JSON patches, matches every schema. |
-| `conformance/` | 18 tests, no dependencies (Node built-ins). On bbb40-xdev (build `7d27e7e206`): 17 pass, 1 fails because of a real difference in that older build. See `conformance/README.md`. |
+| `asyncapi/` | Generated. AsyncAPI 3.1: the `graphql-transport-ws` messages and their payloads, plus rejection ids, close codes, limits and the pre-join rule read from the middleware source (no drift). Valid with `@asyncapi/parser` 3.6; a recorded session on bbb40-xdev, 107 messages including JSON patches, matches every schema. |
+| `conformance/` | 19 tests, plus proposal tests, no dependencies (Node built-ins). On bbb40-xdev, with the issue-1 middleware: 19 pass; with the stock `7d27e7e206` build, 1 failed because of a real difference in that older build. See `conformance/README.md`. |
 | CI | `check` and `drift` run locally through `tools/ci.sh` from a fresh clone (about 20 s each). No pipeline has run on GitLab or GitHub yet. On 2026-12-10, `v4.0.x-develop` had moved to `124b8344c5` with no change to the client API. |
 
 ### Findings so far
@@ -87,9 +87,10 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
 - **Authentication needs the `bbb-web` session cookie** as well as the session token, unless the
   meeting sets `allowRequestsWithoutSession`. Native and cross-origin clients must keep the cookies
   from `join`. See `transport/join.md`.
-- **Before joining, subscriptions are filtered by html5 operation names.** Only six names are
-  forwarded (e.g. `userCurrentSubscription`); others are dropped with no error, so a client must
-  reuse html5's names. See `transport/websocket.md`.
+- **Before joining, queries and subscriptions are filtered by html5 operation names.** Only six
+  names are forwarded (e.g. `userCurrentSubscription`); others get no reply until the user joins, so
+  a client must reuse html5's names. [jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5) proposes deciding by root field instead. See
+  `transport/websocket.md`.
 - **A meeting ending does not close the socket.** It arrives as `meeting.ended` and
   `user_current.loggedOut`. See `transport/session.md`.
 - **`join` always redirects to the html5 client**; there is no parameter to choose another client.

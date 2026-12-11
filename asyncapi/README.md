@@ -17,7 +17,7 @@ What plain AsyncAPI has no field for is under `x-bbb-*`, read from the source ea
 
 - `x-bbb-rejections`: 7 rejection ids, from `rejectionReasons` in `websrv/connhandler.go` and the window takeover.
 - `x-bbb-closeCodes`: 1000, 1011, 4403, 4408.
-- `x-bbb-preJoinSubscriptions`: the 6 operation names answered before joining.
+- `x-bbb-preJoin`: what is answered before joining: the 6 operation names in `allowed`.
 - `x-bbb-limits`: 11 defaults from the middleware's `config.yml`. Operators can change them.
 - `x-bbb-session`: the HTTP steps around the socket (join, heartbeat), pointing to `../transport`.
 

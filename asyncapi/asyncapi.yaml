@@ -96,8 +96,8 @@ operations:
       $ref: '#/channels/graphql'
     title: Run a query, subscription or mutation
     description: Queries and subscriptions go to Hasura; mutations go to bbb-graphql-actions and return `true` once
-      published for Akka, not once applied. Until the user has joined, a subscription whose operation name is not
-      in `x-bbb-preJoinSubscriptions` gets no reply at all; it is held and answered after joining.
+      published for Akka, not once applied. Until the user has joined, a query or subscription that `x-bbb-preJoin`
+      does not allow gets no reply at all; it is held and answered after joining.
     messages:
     - $ref: '#/channels/graphql/messages/subscribe'
     reply:
@@ -353,8 +353,8 @@ components:
               maxLength: 5000
             operationName:
               type: string
-              description: 'Required in practice: before joining it decides whether the subscription is answered
-                (`x-bbb-preJoinSubscriptions`), and a `Patched_` prefix asks for JSON-patch updates.'
+              description: 'Required in practice: before joining it decides whether the operation is answered (`x-bbb-preJoin`),
+                and a `Patched_` prefix asks for JSON-patch updates.'
             variables:
               type: object
             extensions:
@@ -481,10 +481,13 @@ x-bbb-closeCodes:
   '1011': 'Server error: `connections_limit_exceeded`, or Hasura refused the connection (`connection_error`).'
   '4403': 'Forbidden: follows an `id: "-1"` error that says why. Do not reconnect with the same session.'
   '4408': No `connection_init` within the time allowed. Reconnecting is fine.
-x-bbb-preJoinSubscriptions:
-  description: Until the user has joined, only subscriptions with these operation names are answered (AllowedSubscriptionsForNotInMeetingUsers).
-    Others get no reply and are held.
-  operationNames:
+x-bbb-preJoin:
+  rule: operationName
+  description: Until the user has joined, the middleware sends a query or subscription to Hasura only if its operation
+    name is in `allowed`, whatever it selects. Any other gets no reply and is held until the user joins. Mutations
+    are not affected.
+  source: bbb-graphql-middleware/config/Config.go, AllowedSubscriptionsForNotInMeetingUsers
+  allowed:
   - getUserInfo
   - getMeetingEndData
   - PluginConfigurationQuery
@@ -539,8 +542,8 @@ x-bbb-limits:
 x-bbb-session:
   join: GET /bigbluebutton/api/join?…&redirect=false returns session_token and auth_token, and sets the bbb-web
     session cookie. See ../transport/join.md.
-  joinMeeting: After connection_ack, subscribe userCurrentSubscription, call userJoinMeeting with its authToken,
-    then wait for user_current.joined. See ../transport/session.md.
+  joinMeeting: After connection_ack, subscribe to user_current as userCurrentSubscription, call userJoinMeeting
+    with its authToken, then wait for user_current.joined. See ../transport/session.md.
   heartbeat: 'Every 10 s: GET /bigbluebutton/rtt-check, then the mutation userSetConnectionAlive with its X-Request-Id.
     See ../transport/session.md.'
   readableTypes: 84

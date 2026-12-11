@@ -108,23 +108,33 @@ messages and a `complete`. Everything a client may read is described in [`../sch
 Each type is filtered by the session (meeting, user, role), so a client sees only what its user may
 see.
 
-### Before the user has joined: an allowlist of operation names
+### Before the user has joined: what is answered
 
 Until the user has joined the meeting (§3.1 in [session.md](session.md#31-join-the-meeting)), the
-middleware forwards a subscription to Hasura **only if its operation name is one of these**
+middleware holds back **queries and subscriptions** it does not allow. In `graphql-transport-ws` both
+arrive as `subscribe` messages, so the rule covers queries too. Mutations are not affected.
+
+**Upstream BigBlueButton, at the commit this contract records: by operation name.** The middleware
+sends a query or subscription to Hasura only if its operation name is one of these
 (`bbb-graphql-middleware/config/Config.go`, `AllowedSubscriptionsForNotInMeetingUsers`):
 
 `getUserInfo`, `getMeetingEndData`, `PluginConfigurationQuery`, `getGuestLobbyInfo`,
 `userCurrentSubscription`, `Patched_userCurrentSubscription`
 
-Any other subscription is **dropped without an error or a reply**. The middleware keeps it, though,
-and sends it to Hasura once the user has joined, so a client may subscribe early and wait. Queries
-and mutations are not affected.
+It does not look at what the operation selects. Any other operation gets **no error and no reply**.
+The middleware keeps it, though, and sends it to Hasura once the user has joined, so a client may
+subscribe early and wait.
 
 So the subscription a client uses to get `authToken` and follow `joined` **must be named
 `userCurrentSubscription`** (or `Patched_userCurrentSubscription`). These are the html5 client's own
-operation names: the contract currently depends on them. A contract should name this
-allowlist explicitly, or replace it with a rule that does not depend on operation names.
+operation names: the contract depends on them.
+
+**Proposed: by root field** ([jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5), merged into `v4.0.x-develop-loco-0.1` by [#9](https://github.com/jfederico/bigbluebutton/pull/9)). A query or
+subscription is sent before joining when every field it selects at its root is `user_current`,
+`plugin` or `__typename` (`AllowedRootFieldsBeforeJoining`), under any operation name. Those are the
+fields html5 reads before joining: its six operations above select nothing else at their root.
+Anything else is held as above. `npm run test:proposals` checks this rule, and `x-bbb-preJoin` in
+[`../asyncapi`](../asyncapi) says which rule the recorded commit has.
 
 ### Optional: JSON-patch updates (`Patched_`)
 
