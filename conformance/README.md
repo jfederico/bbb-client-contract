@@ -56,6 +56,7 @@ npm run test:proposals
 | File | Proposal | Stock BBB | With the change |
 | --- | --- | --- | --- |
 | `issue-1-prejoin-root-fields.test.mjs` | [jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5): before joining, decide by root fields, not operation names | 2 fail, 1 skipped | 3 pass (branch `issue-1-prejoin-root-fields`, `aedfde0908`) |
+| `issue-6-mutation-parsing.test.mjs` | [jfederico/bigbluebutton#6](https://github.com/jfederico/bigbluebutton/issues/6): read mutations with the GraphQL parser (inline literals, operationName, aliases, one mutation per operation) | 4 fail | 4 pass (branch `issue-6-mutation-parsing`, `4e007e8157`) |
 
 ## Reading the live schema
 
@@ -78,7 +79,7 @@ difference between the two builds.
 
 Since 2026-12-10 its middleware is built from `v4.0.x-develop-loco-0.1` with
 [jfederico/bigbluebutton#5](https://github.com/jfederico/bigbluebutton/issues/5) (the rest of the
-server is still `7d27e7e206`). With it: **19 passed**, and the proposal tests **3 passed**.
+server is still `7d27e7e206`). With it: **19 passed**, and the proposal tests **3 passed**. With #6 as well (`issue-6-mutation-parsing`): **19 passed**, proposal tests **7 passed**.
 
 ### What the first runs taught
 
