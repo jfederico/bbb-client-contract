@@ -33,7 +33,8 @@ These matter most for a client built from the standards alone:
 - Auth headers travel inside `connection_init`, not as HTTP headers.
 - Before joining, only queries and subscriptions with six html5 operation names are answered;
   others get no reply until the user joins. A proposed change decides by root field instead.
-- Mutations bypass Hasura and are parsed with regular expressions.
+- Mutations bypass Hasura and, upstream, are parsed with regular expressions. A proposed change
+  reads them with a GraphQL parser.
 - A mutation's `true` means "sent", not "done".
 - Introspection is limited by the depth limit of 6.
 - Rejections arrive as an `id: "-1"` error message before close code 4403.

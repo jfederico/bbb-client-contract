@@ -80,6 +80,7 @@ Generated from `v4.0.x-develop` at `4d1de5aa8c`.
   mutations. See `mutations/README.md`.
 - **Mutations are parsed with regular expressions.** Send one mutation per operation and pass
   arguments as `$variables` only. A client written to the GraphQL spec alone can break on this.
+  [jfederico/bigbluebutton#6](https://github.com/jfederico/bigbluebutton/issues/6) proposes a GraphQL parser instead. See `transport/websocket.md` §2.6.
 - **A mutation's `true` means "published", not "applied".** Outcomes arrive through subscriptions.
 - **3 declared mutations have no handler** (`allUsersClearEmoji`, `echoTestRunningAt`,
   `userSetEmojiStatus`). **2 handlers are not declared** but are callable

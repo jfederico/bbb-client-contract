@@ -163,11 +163,21 @@ Mutations go over the same socket but **are not executed by Hasura**: the middle
 `bbb-graphql-actions` (`gql_actions/client.go`). See [`../mutations`](../mutations) for the
 catalogue. Rules for a client:
 
-- **One mutation per operation.** The middleware takes the first `{ name` it finds.
-- **Pass every argument as a `$variable`.** Arguments are read with regular expressions; inline
-  values reach the handler as raw text, and objects or nested parentheses break.
+- **One mutation per operation.** Upstream, the middleware takes the first `{ name` it finds and
+  runs only that.
+- **Pass every argument as a `$variable`.** Upstream, arguments are read with regular expressions:
+  inline values reach the handler as raw text, objects or nested parentheses break, an alias is
+  taken for the mutation's name, and `operationName` is ignored.
 - The reply is `true` once the message is published for Akka, **not once it has taken effect**.
   Watch the relevant subscription for the outcome.
 - Validation errors from the action service come back as an `error` message for that operation:
   `<mutation>: <reason>`, e.g. `Permission Denied (not moderator).`
 - No selection set is needed; the result is a plain Boolean.
+
+**Proposed: a GraphQL parser** ([jfederico/bigbluebutton#6](https://github.com/jfederico/bigbluebutton/issues/6), merged into `v4.0.x-develop-loco-0.1` by [#10](https://github.com/jfederico/bigbluebutton/pull/10)). The
+middleware reads the mutation from the parsed document: the operation `operationName` chooses,
+fragments, aliases (the result is under the alias), `@skip`/`@include`, and arguments as literals of
+their types or as variables with their defaults. An operation with more than one mutation is refused
+and none runs; so is an `operationName` that names no operation in the document. A `null` literal
+does not parse (graphql-go v0.8.1). `npm run test:proposals` checks this, and `parsing` in
+[`../mutations/catalogue.json`](../mutations/catalogue.json) says which the recorded commit has.

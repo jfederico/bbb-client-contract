@@ -26,6 +26,21 @@ GQL = "bbb-graphql-server/metadata/actions.graphql"
 YAML = "bbb-graphql-server/metadata/actions.yaml"
 ACTIONS = "bbb-graphql-actions/src/actions"
 ROLE = "bbb_client"
+MW_ACTIONS = "bbb-graphql-middleware/internal/gql_actions"
+
+# How the middleware reads a mutation's name and arguments, by the function that does it.
+PARSING = {
+    "regularExpressions": ("func parseGraphQLMutation(",
+                           "The middleware reads mutations with regular expressions, not a GraphQL parser: **send "
+                           "one mutation per operation and pass every argument as a `$variable`.** Inline literals "
+                           "reach the handler as raw text, and object values break. " + "[jfederico/bigbluebutton#6](https://github.com/jfederico/bigbluebutton/issues/6)" + " proposes a GraphQL "
+                           "parser."),
+    "graphqlParser": ("func resolveMutation(",
+                      "The middleware reads mutations with a GraphQL parser: the operation `operationName` chooses, "
+                      "fragments, aliases, `@skip`/`@include`, and arguments as literals of their types or as "
+                      "`$variables` with their defaults. **One mutation per operation**: an operation with more "
+                      "than one is refused and none runs. A `null` literal does not parse (graphql-go v0.8.1)."),
+}
 
 GUARDS = {
     "throwErrorIfNotModerator": "moderator",
@@ -71,6 +86,15 @@ def parse_handler(ts):
     return {"roleGuard": guards or ["any participant"], "validatedInput": validated,
             "otherChecks": other_checks, "explicitErrors": [{"message": e, "status": int(s)} for e, s in errors],
             "akkaMessages": events, "sessionVariables": session_vars}
+
+
+def mutation_parsing(src):
+    """How the middleware reads mutations at this ref: a key of PARSING, or "unknown"."""
+    code = "".join(src.show(p) for p in src.ls(MW_ACTIONS) if p.endswith(".go") and not p.endswith("_test.go"))
+    for name, (marker, _) in PARSING.items():
+        if marker in code:
+            return name
+    return "unknown"
 
 
 def build(src):
@@ -131,7 +155,7 @@ def build(src):
         elif name not in muts:
             issues.append(f"`{name}` has permissions in actions.yaml but no definition in actions.graphql.")
         catalogue[name] = entry
-    return {"provenance": src.provenance(), "role": ROLE, "html5GqlDocuments": ndocs,
+    return {"provenance": src.provenance(), "role": ROLE, "parsing": mutation_parsing(src), "html5GqlDocuments": ndocs,
             "inputTypes": inputs, "mutations": catalogue, "issues": issues}
 
 
@@ -181,9 +205,8 @@ def write_readme(cat, path):
         "path.** The action service checks the caller's role and the input, then publishes a message for Akka "
         "(`to-akka-apps-redis-channel`). So the handlers' input validation is the real argument contract, and "
         "`actions.graphql` is documentation that has drifted from it (see *Issues found*).",
-        "- The middleware reads mutations with regular expressions, not a GraphQL parser: **send one mutation per "
-        "operation and pass every argument as a `$variable`.** Inline literals reach the handler as raw text, and "
-        "object values break.",
+        "- " + PARSING.get(cat["parsing"], (None, "How the middleware reads mutations was not recognised at this "
+                                                  "ref."))[1],
         "- Per connection: at most 2000 mutations a minute and 10,000 characters per mutation (middleware "
         "`config.yml` defaults). Over the limit, the middleware answers `Mutation failed (<operation>): ...`.",
         "- **A mutation returns `true` once the message is published, not once it has taken effect.** Akka may still "

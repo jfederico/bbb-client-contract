@@ -134,6 +134,10 @@ def compare(old, new):
     add, rem = added_removed(mu0, mu1)
     lines += [f"`{m}` added ({gen_mutations.fmt_args(mu1[m]['args'])})" for m in add]
     lines += [f"`{m}` removed" for m in rem]
+    label = {"regularExpressions": "regular expressions", "graphqlParser": "a GraphQL parser"}
+    if m0.get("parsing") != m1.get("parsing"):
+        lines.append(f"mutations read with {label.get(m0.get('parsing'), m0.get('parsing'))} → "
+                     f"with {label.get(m1.get('parsing'), m1.get('parsing'))}")
     for name in sorted(set(mu0) & set(mu1)):
         x, y = mu0[name], mu1[name]
         if x["args"] != y["args"]:

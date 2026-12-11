@@ -5,6 +5,7 @@
   "commit": "4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc"
  },
  "role": "bbb_client",
+ "parsing": "regularExpressions",
  "html5GqlDocuments": 179,
  "inputTypes": {
   "BreakoutRoom": [
