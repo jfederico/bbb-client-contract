@@ -24,7 +24,7 @@ Things a client built from the GraphQL and WebSocket specs alone runs into today
 - **Mutations are read with regular expressions,** not a GraphQL parser. One mutation per operation, arguments as `$variables` only. A spec-correct document with inline literals or two mutations behaves differently.
 - **`join` always sends the user to html5.** There is no way to name another client.
 - **Limits and behaviours come from html5's settings.** The server enforces a chat message length, a poll's option count, when a user is "not responding", and more, from the html5 client's `settings.yml`. Changing html5's settings changes the server; another client cannot know them except by reading html5's.
-- **Some checks exist only in html5.** html5 hides a control; the server does not refuse the request. Four were found (see *Permission gaps*).
+- **Some feature switches exist only in html5.** html5 hides a control when a setting turns it off; the server does not refuse the request.
 - **The API changes inside a release line.** Between two 4.0 builds, the contract's drift report found 20 changes, including a new required argument that breaks a client that does not send it.
 
 Each of these is small. Together they make any client other than html5 a fork.
@@ -66,17 +66,6 @@ Each is a separate issue and pull request on a fork (`jfederico/bigbluebutton`, 
 
 With the settings changes, clients read the server's values from the meeting's client settings, where html5 already reads them. The values stay overridable per server in `bbb-apps-akka.conf`, and per meeting through `create`'s `clientSettingsOverride` where bbb-web allows it.
 
-### Permission gaps
-
-An audit for checks that only html5 enforces found four. All four are in today's `v4.0.x-develop`, unchanged from the code Phase 2 started from, and none had been reported upstream as of 2026-12-11.
-
-| Gap | Issue | PR |
-| --- | --- | --- |
-| Custom polls ignore the disabled `polls` and `quizzes` features | [#17](https://github.com/jfederico/bigbluebutton/issues/17) | [#23](https://github.com/jfederico/bigbluebutton/pull/23) |
-| The speech locale can be set while live transcription is disabled | [#18](https://github.com/jfederico/bigbluebutton/issues/18) | [#24](https://github.com/jfederico/bigbluebutton/pull/24) |
-| Any participant can answer another user's unmute request | [#19](https://github.com/jfederico/bigbluebutton/issues/19) | [#25](https://github.com/jfederico/bigbluebutton/pull/25) |
-| Breakout "call moderator" has no server-side cooldown | [#20](https://github.com/jfederico/bigbluebutton/issues/20) | in progress |
-
 Not yet filed: feature switches that only html5 obeys (`public.chat.enabled`, `public.poll.enabled`, ...), which the server would enforce.
 
 ## Plan
@@ -92,5 +81,4 @@ Not yet filed: feature switches that only html5 obeys (`public.chat.enabled`, `p
 1. **Where should the contract live?** In the BigBlueButton repository, next to the code it describes, or as its own repository that BigBlueButton's CI checks.
 2. **Versioning.** How a release names the contract version it implements, and how long a deprecated field or mutation stays.
 3. **The server changes.** Which are welcome as they are, which need another shape, and which should stay outside BigBlueButton.
-4. **Permission gaps.** Whether #19 and #20, where one participant can affect others, go through the security policy rather than public issues.
-5. **CI.** Whether the conformance suite can run in BigBlueButton's own pipeline, against the server it already installs for its end-to-end tests.
+4. **CI.** Whether the conformance suite can run in BigBlueButton's own pipeline, against the server it already installs for its end-to-end tests.
