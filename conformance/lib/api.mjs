@@ -32,6 +32,7 @@ export async function apiCall(call, params = {}) {
     messageKey: xmlField(body, 'messageKey'),
     field: (name) => xmlField(body, name),
     cookies: res.headers.getSetCookie(),
+    location: res.headers.get("location"),
   };
 }
 
