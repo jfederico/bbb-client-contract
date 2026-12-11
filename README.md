@@ -4,6 +4,8 @@ Phase 0 of decoupling the BigBlueButton client from the server: describe the
 client API that BigBlueButton 4.0 exposes today, and test it, without changing
 BBB core.
 
+The proposal behind it, for upstream: [RFC.md](RFC.md) (draft).
+
 | Folder | Contents |
 | --- | --- |
 | `schema/` | GraphQL schema for the `bbb_client` role, with what the html5 client uses |
