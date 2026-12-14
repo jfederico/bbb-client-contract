@@ -72,9 +72,17 @@ Not yet filed: feature switches that only html5 obeys (`public.chat.enabled`, `p
 
 1. **Describe what exists** (done): the contract and the conformance suite, with no server change.
 2. **The small server changes** (above). Each is offered upstream on its own; one that is not taken stays a carried patch.
-3. **An adapter and a first separate client.** A gateway that implements the contract on an unmodified server, and a client of its own, in the same meeting as html5.
+3. **An adapter and a first separate client.** A gateway that implements the contract on an unmodified server, and a client of its own, in the same meeting as html5 (done, see Status).
 4. **A stable contract upstream.** BigBlueButton keeps the contract and runs the conformance suite in its CI; html5 moves to the contract too, which shows it is complete. Breaking changes go through a deprecation window. A release can then say which contract version it implements.
 5. **Feature sub-contracts,** for the parts that change fastest: shared notes, media (LiveKit), then the whiteboard format.
+
+### Status (2026-12-14)
+
+- **The server changes, alone:** the stock html5 client on a server with all of them (build `fe70a200a4`): conformance 19/19, proposal tests 31/31.
+- **The adapter and a first client, on an unmodified server** (develop `5765cf7259`): the adapter passes conformance 19/19 and all 31 proposal tests. A separate client, built only on the contract, shares a meeting with html5: join, chat, reactions, raise hand, audio and video both ways.
+- **Both together:** the server changes rebased on develop `5765cf7259`, with the adapter and the client in front. Conformance 19/19 and proposal tests 31/31, directly and through the adapter; the client and html5 work in the same meeting.
+
+One overlap showed up when both run: the server checks `join`'s `client` against its own `allowedClientUrls`, and the adapter passes `client` through, so each client the adapter allows must be listed on the server too. On a server with the changes, the server's list should decide, and the adapter only sends the user to the client's page. The proposal tests name a single client, so they did not catch it; a test with a second client name will.
 
 ## Questions for upstream
 
