@@ -1,8 +1,8 @@
 {
  "provenance": {
   "source": "bigbluebutton",
-  "describe": "v4.0.4-817-g4d1de5aa8c",
-  "commit": "4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc"
+  "describe": "v4.0.7-232-g5765cf7259",
+  "commit": "5765cf7259cd35ea66623c967fe8cacd1a3239f0"
  },
  "role": "bbb_client",
  "html5GqlDocuments": 179,
@@ -3180,7 +3180,9 @@
      "name": "requireUserConsentBeforeUnmuting",
      "column": "requireUserConsentBeforeUnmuting",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -5079,43 +5081,57 @@
      "name": "isCurrentPage",
      "column": "isCurrentPage",
      "sqlType": "boolean",
-     "type": "Boolean"
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
     },
     {
      "name": "num",
      "column": "num",
      "sqlType": "integer",
-     "type": "Int"
+     "type": "Int",
+     "liveType": "Int",
+     "nonNull": false
     },
     {
      "name": "pageId",
      "column": "pageId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "presentationId",
      "column": "presentationId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "speakerNotes",
      "column": "speakerNotes",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     },
     {
      "name": "speakerNotesJson",
      "column": "speakerNotesJson",
      "sqlType": "jsonb",
-     "type": "jsonb"
+     "type": "jsonb",
+     "liveType": "jsonb",
+     "nonNull": false
     },
     {
      "name": "slideTitle",
      "column": "slideTitle",
      "sqlType": "TEXT",
-     "type": "String"
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
     }
    ],
    "relationships": [],
@@ -5327,7 +5343,9 @@
      "name": "uploadUserId",
      "column": "uploadUserId",
      "sqlType": "varchar(100)",
-     "type": "String"
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
     },
     {
      "name": "firstPageThumbnailUrl",
@@ -6109,12 +6127,12 @@
     {
      "name": "voice",
      "kind": "object",
-     "target": "user_voice"
+     "target": "user_list_voice"
     },
     {
      "name": "cameras",
      "kind": "array",
-     "target": "user_camera"
+     "target": "user_list_camera"
     }
    ],
    "rowFilter": {
@@ -7763,6 +7781,332 @@
     ]
    }
   },
+  "user_list_camera": {
+   "sqlView": "v_user_list_camera",
+   "fields": [
+    {
+     "name": "contentType",
+     "column": "contentType",
+     "sqlType": "varchar(50)",
+     "type": "String"
+    },
+    {
+     "name": "hasAudio",
+     "column": "hasAudio",
+     "sqlType": "boolean",
+     "type": "Boolean"
+    },
+    {
+     "name": "meetingId",
+     "column": "meetingId",
+     "sqlType": "varchar(100)",
+     "type": "String"
+    },
+    {
+     "name": "showAsContent",
+     "column": "showAsContent",
+     "sqlType": "boolean",
+     "type": "Boolean"
+    },
+    {
+     "name": "streamId",
+     "column": "streamId",
+     "sqlType": "varchar(150)",
+     "type": "String"
+    },
+    {
+     "name": "userId",
+     "column": "userId",
+     "sqlType": "varchar(50)",
+     "type": "String"
+    }
+   ],
+   "relationships": [
+    {
+     "name": "user",
+     "kind": "object",
+     "target": "user_ref"
+    },
+    {
+     "name": "voice",
+     "kind": "object",
+     "target": "user_list_voice"
+    }
+   ],
+   "rowFilter": {
+    "_and": [
+     {
+      "meetingId": {
+       "_eq": "X-Hasura-MeetingId"
+      }
+     },
+     {
+      "_or": [
+       {
+        "user": {
+         "isModerator": {
+          "_eq": true
+         }
+        }
+       },
+       {
+        "meetingId": {
+         "_eq": "X-Hasura-NotLockedInMeeting"
+        }
+       },
+       {
+        "_exists": {
+         "_table": {
+          "name": "v_meeting_lockSettings",
+          "schema": "public"
+         },
+         "_where": {
+          "_and": [
+           {
+            "meetingId": {
+             "_eq": "X-Hasura-MeetingId"
+            }
+           },
+           {
+            "webcamsOnlyForModerator": {
+             "_eq": false
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "limit": null,
+   "allowAggregations": true,
+   "queryRootFields": [],
+   "subscriptionRootFields": [],
+   "comment": null,
+   "html5": {
+    "used": true,
+    "via": "user.cameras",
+    "fieldsReferenced": [
+     "contentType",
+     "hasAudio",
+     "meetingId",
+     "streamId",
+     "userId"
+    ]
+   }
+  },
+  "user_list_voice": {
+   "sqlView": "v_user_list_voice",
+   "fields": [
+    {
+     "name": "callerNum",
+     "column": "callerNum",
+     "sqlType": "text",
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
+    },
+    {
+     "name": "callingWith",
+     "column": "callingWith",
+     "sqlType": "varchar(100)",
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
+    },
+    {
+     "name": "endTime",
+     "column": "endTime",
+     "sqlType": "bigint",
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
+    },
+    {
+     "name": "floor",
+     "column": "floor",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "joined",
+     "column": "joined",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "lastFloorTime",
+     "column": "lastFloorTime",
+     "sqlType": "varchar(25)",
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
+    },
+    {
+     "name": "listenOnly",
+     "column": "listenOnly",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "muted",
+     "column": "muted",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "listenOnlyInputDevice",
+     "column": "listenOnlyInputDevice",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "deafened",
+     "column": "deafened",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "spoke",
+     "column": "spoke",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "startTime",
+     "column": "startTime",
+     "sqlType": "bigint",
+     "type": "bigint",
+     "liveType": "bigint",
+     "nonNull": false
+    },
+    {
+     "name": "talking",
+     "column": "talking",
+     "sqlType": "boolean",
+     "type": "Boolean",
+     "liveType": "Boolean",
+     "nonNull": false
+    },
+    {
+     "name": "userId",
+     "column": "userId",
+     "sqlType": "varchar(50)",
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
+    },
+    {
+     "name": "voiceConf",
+     "column": "voiceConf",
+     "sqlType": "varchar(100)",
+     "type": "String",
+     "liveType": "String",
+     "nonNull": false
+    },
+    {
+     "name": "voiceUserId",
+     "column": "voiceUserId",
+     "sqlType": "varchar(100)",
+     "type": "String",
+     "liveType": "String!",
+     "nonNull": true
+    }
+   ],
+   "relationships": [
+    {
+     "name": "user",
+     "kind": "object",
+     "target": "user_ref"
+    }
+   ],
+   "rowFilter": {
+    "_and": [
+     {
+      "meetingId": {
+       "_eq": "X-Hasura-MeetingId"
+      }
+     },
+     {
+      "_or": [
+       {
+        "user": {
+         "isModerator": {
+          "_eq": true
+         }
+        }
+       },
+       {
+        "meetingId": {
+         "_eq": "X-Hasura-NotLockedInMeeting"
+        }
+       },
+       {
+        "_exists": {
+         "_table": {
+          "name": "v_meeting_lockSettings",
+          "schema": "public"
+         },
+         "_where": {
+          "_and": [
+           {
+            "meetingId": {
+             "_eq": "X-Hasura-MeetingId"
+            }
+           },
+           {
+            "hideUserList": {
+             "_eq": false
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "limit": null,
+   "allowAggregations": false,
+   "queryRootFields": [],
+   "subscriptionRootFields": [],
+   "comment": null,
+   "html5": {
+    "used": true,
+    "via": "user.voice",
+    "fieldsReferenced": [
+     "deafened",
+     "floor",
+     "joined",
+     "lastFloorTime",
+     "listenOnly",
+     "listenOnlyInputDevice",
+     "muted",
+     "spoke",
+     "talking",
+     "userId",
+     "voiceConf",
+     "voiceUserId"
+    ]
+   }
+  },
   "user_livekit_room": {
    "sqlView": "v_user_livekit_room",
    "fields": [
@@ -9091,7 +9435,7 @@
    "comment": null,
    "html5": {
     "used": true,
-    "via": "user.voice",
+    "via": "user_camera.voice",
     "fieldsReferenced": [
      "deafened",
      "floor",
@@ -9511,10 +9855,10 @@
   }
  },
  "liveCheck": {
-  "capturedAt": "2026-12-10",
-  "serverBuild": "7d27e7e206",
+  "capturedAt": "2026-12-14",
+  "serverBuild": "5765cf7259",
   "rolesDiffer": false,
-  "agree": 678,
+  "agree": 703,
   "filled": [
    "breakoutRoom_user_summary.totalOfIsUserCurrentlyInRoom",
    "breakoutRoom_user_summary.totalOfShowInvitation",
@@ -9550,14 +9894,11 @@
    "user_welcomeMsgs.welcomeMsgForModerators"
   ],
   "mismatch": [],
-  "notServed": [
-   "meeting_usersPolicies.requireUserConsentBeforeUnmuting",
-   "pres_presentation.uploadUserId"
-  ],
+  "notServed": [],
   "servedOnly": [],
   "typesNotServed": [
    "breakoutRoom_lastJoinedRoom",
-   "pres_page_speakerNotes"
+   "user_list_camera"
   ]
  }
 }

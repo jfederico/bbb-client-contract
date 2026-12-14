@@ -1,8 +1,8 @@
 {
  "provenance": {
   "source": "bigbluebutton",
-  "describe": "v4.0.4-817-g4d1de5aa8c",
-  "commit": "4d1de5aa8cfbe48cef86aa8d248ed4e9faf632bc"
+  "describe": "v4.0.7-232-g5765cf7259",
+  "commit": "5765cf7259cd35ea66623c967fe8cacd1a3239f0"
  },
  "role": "bbb_client",
  "parsing": "regularExpressions",
@@ -3651,7 +3651,12 @@
     }
    ],
    "otherChecks": [],
-   "explicitErrors": [],
+   "explicitErrors": [
+    {
+     "message": "Field fileStateType is invalid (allowed ${allowedFileStateTypes.join(', ')})",
+     "status": 400
+    }
+   ],
    "akkaMessages": [
     "MakePresentationDownloadReqMsg"
    ],
@@ -3919,7 +3924,12 @@
     }
    ],
    "otherChecks": [],
-   "explicitErrors": [],
+   "explicitErrors": [
+    {
+     "message": "Field fileStateType is invalid (allowed ${allowedFileStateTypes.join(' or ')})",
+     "status": 400
+    }
+   ],
    "akkaMessages": [
     "SetPresentationDownloadablePubMsg"
    ],

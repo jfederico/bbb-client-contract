@@ -1,7 +1,7 @@
 {
  "note": "Written by conformance/tools/introspect.mjs from a live server. Merged by tools/gen_schema.py.",
- "capturedAt": "2026-12-10",
- "serverBuild": "7d27e7e206",
+ "capturedAt": "2026-12-14",
+ "serverBuild": "5765cf7259",
  "apiVersion": "2.0",
  "roots": {
   "queryType": {
@@ -67,6 +67,7 @@
    "pres_page_aggregate": "pres_page_aggregate!",
    "pres_page_curr": "[…!]!",
    "pres_page_cursor": "[…!]!",
+   "pres_page_speakerNotes": "[…!]!",
    "pres_presentation": "[…!]!",
    "pres_presentation_uploadToken": "[…!]!",
    "screenshare": "[…!]!",
@@ -194,6 +195,8 @@
    "pres_page_curr_stream": "[…!]!",
    "pres_page_cursor": "[…!]!",
    "pres_page_cursor_stream": "[…!]!",
+   "pres_page_speakerNotes": "[…!]!",
+   "pres_page_speakerNotes_stream": "[…!]!",
    "pres_page_stream": "[…!]!",
    "pres_presentation": "[…!]!",
    "pres_presentation_stream": "[…!]!",
@@ -268,6 +271,7 @@
    "breakoutRoomSendMessageToAll": "Boolean!",
    "breakoutRoomSetInviteDismissed": "Boolean!",
    "breakoutRoomSetTime": "Boolean!",
+   "breakoutRoomUnassignUser": "Boolean!",
    "cameraBroadcastStart": "Boolean!",
    "cameraBroadcastStop": "Boolean!",
    "cameraSetShowAsContent": "Boolean!",
@@ -727,6 +731,7 @@
    "moderatorsCanMuteAudio": "Boolean",
    "moderatorsCanUnmuteAudio": "Boolean",
    "multiUserWhiteboardEnabled": "Boolean",
+   "requireUserConsentBeforeUnmuting": "Boolean",
    "userCameraCap": "Int",
    "webcamsOnlyForModerator": "Boolean"
   },
@@ -913,7 +918,15 @@
    "xPercent": "numeric",
    "yPercent": "numeric"
   },
-  "pres_page_speakerNotes": null,
+  "pres_page_speakerNotes": {
+   "isCurrentPage": "Boolean",
+   "num": "Int",
+   "pageId": "String!",
+   "presentationId": "String!",
+   "slideTitle": "String",
+   "speakerNotes": "String",
+   "speakerNotesJson": "jsonb"
+  },
   "pres_presentation": {
    "createdAt": "timestamptz",
    "current": "Boolean",
@@ -939,7 +952,8 @@
    "uploadErrorDetailsJson": "jsonb",
    "uploadErrorMsgKey": "String",
    "uploadInProgress": "Boolean",
-   "uploadTemporaryId": "String!"
+   "uploadTemporaryId": "String!",
+   "uploadUserId": "String!"
   },
   "pres_presentation_uploadToken": {
    "presentationId": "String!",
@@ -984,7 +998,7 @@
    "banned": "Boolean",
    "bot": "Boolean",
    "cameras": "[…!]!",
-   "cameras_aggregate": "user_camera_aggregate!",
+   "cameras_aggregate": "user_list_camera_aggregate!",
    "captionLocale": "String",
    "clientType": "String",
    "color": "String",
@@ -1027,7 +1041,7 @@
    "speechLocale": "String",
    "userId": "String!",
    "userLockSettings": "user_lockSettings",
-   "voice": "user_voice",
+   "voice": "user_list_voice",
    "whiteboardWriteAccess": "Boolean"
   },
   "user_breakoutRoom_lastAssignedRoom": {
@@ -1345,6 +1359,25 @@
    "name": "String",
    "presenter": "Boolean",
    "userId": "String!"
+  },
+  "user_list_voice": {
+   "callerNum": "String",
+   "callingWith": "String",
+   "deafened": "Boolean",
+   "endTime": "bigint",
+   "floor": "Boolean",
+   "joined": "Boolean",
+   "lastFloorTime": "String",
+   "listenOnly": "Boolean",
+   "listenOnlyInputDevice": "Boolean",
+   "muted": "Boolean",
+   "spoke": "Boolean",
+   "startTime": "bigint",
+   "talking": "Boolean",
+   "user": "user_ref",
+   "userId": "String!",
+   "voiceConf": "String",
+   "voiceUserId": "String!"
   }
  },
  "viewer": {
@@ -1400,6 +1433,7 @@
    "pres_page_aggregate": "pres_page_aggregate!",
    "pres_page_curr": "[…!]!",
    "pres_page_cursor": "[…!]!",
+   "pres_page_speakerNotes": "[…!]!",
    "pres_presentation": "[…!]!",
    "pres_presentation_uploadToken": "[…!]!",
    "screenshare": "[…!]!",
@@ -1527,6 +1561,8 @@
    "pres_page_curr_stream": "[…!]!",
    "pres_page_cursor": "[…!]!",
    "pres_page_cursor_stream": "[…!]!",
+   "pres_page_speakerNotes": "[…!]!",
+   "pres_page_speakerNotes_stream": "[…!]!",
    "pres_page_stream": "[…!]!",
    "pres_presentation": "[…!]!",
    "pres_presentation_stream": "[…!]!",
@@ -1601,6 +1637,7 @@
    "breakoutRoomSendMessageToAll": "Boolean!",
    "breakoutRoomSetInviteDismissed": "Boolean!",
    "breakoutRoomSetTime": "Boolean!",
+   "breakoutRoomUnassignUser": "Boolean!",
    "cameraBroadcastStart": "Boolean!",
    "cameraBroadcastStop": "Boolean!",
    "cameraSetShowAsContent": "Boolean!",
@@ -2060,6 +2097,7 @@
    "moderatorsCanMuteAudio": "Boolean",
    "moderatorsCanUnmuteAudio": "Boolean",
    "multiUserWhiteboardEnabled": "Boolean",
+   "requireUserConsentBeforeUnmuting": "Boolean",
    "userCameraCap": "Int",
    "webcamsOnlyForModerator": "Boolean"
   },
@@ -2246,7 +2284,15 @@
    "xPercent": "numeric",
    "yPercent": "numeric"
   },
-  "pres_page_speakerNotes": null,
+  "pres_page_speakerNotes": {
+   "isCurrentPage": "Boolean",
+   "num": "Int",
+   "pageId": "String!",
+   "presentationId": "String!",
+   "slideTitle": "String",
+   "speakerNotes": "String",
+   "speakerNotesJson": "jsonb"
+  },
   "pres_presentation": {
    "createdAt": "timestamptz",
    "current": "Boolean",
@@ -2272,7 +2318,8 @@
    "uploadErrorDetailsJson": "jsonb",
    "uploadErrorMsgKey": "String",
    "uploadInProgress": "Boolean",
-   "uploadTemporaryId": "String!"
+   "uploadTemporaryId": "String!",
+   "uploadUserId": "String!"
   },
   "pres_presentation_uploadToken": {
    "presentationId": "String!",
@@ -2317,7 +2364,7 @@
    "banned": "Boolean",
    "bot": "Boolean",
    "cameras": "[…!]!",
-   "cameras_aggregate": "user_camera_aggregate!",
+   "cameras_aggregate": "user_list_camera_aggregate!",
    "captionLocale": "String",
    "clientType": "String",
    "color": "String",
@@ -2360,7 +2407,7 @@
    "speechLocale": "String",
    "userId": "String!",
    "userLockSettings": "user_lockSettings",
-   "voice": "user_voice",
+   "voice": "user_list_voice",
    "whiteboardWriteAccess": "Boolean"
   },
   "user_breakoutRoom_lastAssignedRoom": {
@@ -2678,6 +2725,25 @@
    "name": "String",
    "presenter": "Boolean",
    "userId": "String!"
+  },
+  "user_list_voice": {
+   "callerNum": "String",
+   "callingWith": "String",
+   "deafened": "Boolean",
+   "endTime": "bigint",
+   "floor": "Boolean",
+   "joined": "Boolean",
+   "lastFloorTime": "String",
+   "listenOnly": "Boolean",
+   "listenOnlyInputDevice": "Boolean",
+   "muted": "Boolean",
+   "spoke": "Boolean",
+   "startTime": "bigint",
+   "talking": "Boolean",
+   "user": "user_ref",
+   "userId": "String!",
+   "voiceConf": "String",
+   "voiceUserId": "String!"
   }
  }
 }
