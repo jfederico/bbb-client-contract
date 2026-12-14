@@ -5,6 +5,9 @@
 // The server must allow a client for the test. By default the test expects
 //   allowedClientUrls=conformance=<server>/html5client/?client=conformance
 // in /etc/bigbluebutton/bbb-web.properties; set BBB_CONFORMANCE_CLIENT=<name>=<url> to use another.
+// BBB_CONFORMANCE_CLIENT_2=<name>=<url> names a second allowed client, which checks that each
+// name gets its own URL, and that every layer in front of the server (an adapter, a proxy) allows
+// the same names as the server. Without it that test is skipped.
 // Run with `npm run test:proposals`. Needs the API secret.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,11 +16,14 @@ import { apiCall, createMeeting, joinMeeting, endMeeting } from '../../lib/api.m
 
 const origin = new URL(config.apiBase || 'http://localhost').origin;
 const DEFAULT_CLIENT = `${origin}/html5client/`;
-const [CLIENT_NAME, CLIENT_URL] = (() => {
-  const spec = process.env.BBB_CONFORMANCE_CLIENT || `conformance=${origin}/html5client/?client=conformance`;
+const clientSpec = (spec) => {
+  if (!spec) return [];
   const i = spec.indexOf('=');
   return [spec.slice(0, i), spec.slice(i + 1)];
-})();
+};
+const [CLIENT_NAME, CLIENT_URL] = clientSpec(
+  process.env.BBB_CONFORMANCE_CLIENT || `conformance=${origin}/html5client/?client=conformance`);
+const [CLIENT2_NAME, CLIENT2_URL] = clientSpec(process.env.BBB_CONFORMANCE_CLIENT_2);
 // The join response is XML: its url escapes & as &amp;.
 const xmlText = (v) => (v || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const withToken = (url, token) => `${url}${url.includes('?') ? '&' : '?'}sessionToken=${token}`;
@@ -48,6 +54,14 @@ test('a join naming an allowed client gets that client URL, with the same query 
   if (!requireSecret(t)) return;
   const u = await joinMeeting(s.meeting.meetingID, { fullName: 'Allowed client', client: CLIENT_NAME });
   assert.equal(xmlText(u.url), withToken(CLIENT_URL, u.sessionToken));
+});
+
+test('a second allowed client gets its own URL, not the first one\'s', async (t) => {
+  if (!requireSecret(t)) return;
+  if (!CLIENT2_NAME) return t.skip('set BBB_CONFORMANCE_CLIENT_2=<name>=<url> to check a second client');
+  assert.notEqual(CLIENT2_NAME, CLIENT_NAME, 'BBB_CONFORMANCE_CLIENT_2 must name another client');
+  const u = await joinMeeting(s.meeting.meetingID, { fullName: 'Second client', client: CLIENT2_NAME });
+  assert.equal(xmlText(u.url), withToken(CLIENT2_URL, u.sessionToken));
 });
 
 test('with redirect=true, the join redirects to the allowed client', async (t) => {
