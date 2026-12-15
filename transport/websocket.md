@@ -157,6 +157,34 @@ patch instead of the whole result (`hasura/conn/writer/writer.go`, `msgpatch/jso
 The html5 client implementation is in
 `bigbluebutton-html5/imports/ui/core/hooks/createUseSubscription.ts`.
 
+### Subscriptions the middleware answers itself
+
+Four subscriptions never reach Hasura: chat messages, notifications, whiteboard cursors and voice
+activity. bbb-graphql-middleware builds their rows from Redis events itself
+(`internal/streaming_server/`). Their names, rows and events are generated in `../streams/`.
+
+- **They are chosen by the operation name of the `subscribe` message, exactly:**
+  `getChatMessageStream`, `getNotificationStream`, `getCursorCoordinatesStream`,
+  `getUserVoiceStateStream`. A client has to use these names. Under any other name, including the
+  same name with `Patched_`, the subscription goes to Hasura, which has no such root field (for
+  example `chat_message_stream`) and refuses it.
+- **Every row has every field in `../streams/`,** whatever the document selects. The document's
+  arguments are not read: html5's `cursor` and `batch_size` change nothing. `createdAt` and
+  `voiceActivityAt` are the middleware's clock when it sends the row (UTC, milliseconds).
+- **One `next` per event,** with the row in a one-element array under the root field.
+- **No history.** A subscription receives events from the moment it starts. Cursors and voice
+  activity first get the latest known state of each user; on a connection that is not in the meeting
+  yet, that waits until it is. Earlier chat messages are read with the `chat_message_public` and
+  `chat_message_private` queries.
+- **Who receives a row is decided at each event**, never at subscribe time, which is never refused.
+  A connection must be in the event's meeting. Then:
+  - **chat:** a public message goes to everyone, a private one only to that chat's participants;
+  - **notifications:** to everyone, to one user, or to a role (moderators or presenters);
+  - **cursors:** if the event hides viewers' cursors from locked viewers, not to a locked viewer;
+  - **voice activity:** subject to the meeting's `hideUserList` lock, by the rule Hasura applies to
+    `user`.
+- `complete` with the subscription's `id` stops it, as for any subscription.
+
 ## 2.6 Mutations
 
 Mutations go over the same socket but **are not executed by Hasura**: the middleware sends them to

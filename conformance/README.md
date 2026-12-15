@@ -42,6 +42,8 @@ moderator and a viewer, and end the meeting at the end.
 | --- | :---: | --- |
 | `tests/01-transport.test.mjs` | no | API index JSON/XML, `graphql-transport-ws`, `param_missing`, unknown token, `rtt-check` |
 | `tests/02-session.test.mjs` | yes | `join` tokens and cookie, refusal without the cookie, `userJoinMeeting`, public chat round trip, moderator-only refusal, heartbeat, mutations bypassing Hasura, missing handler, depth limit, per-type introspection, meeting end signalled in data |
+| `tests/03-prejoin.test.mjs` | yes | before joining, what the middleware does not allow is held without a reply and answered once the user joins |
+| `tests/04-streams.test.mjs` | yes | the chat message stream the middleware answers itself: whole rows whatever the document selects, as `streams/` lists them; refused by Hasura under a `Patched_` name |
 
 ## Proposal tests
 

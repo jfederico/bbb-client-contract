@@ -39,4 +39,6 @@ These matter most for a client built from the standards alone:
 - Introspection is limited by the depth limit of 6.
 - Rejections arrive as an `id: "-1"` error message before close code 4403.
 - `Patched_` subscriptions may receive RFC 6902 patches instead of results.
+- Four subscriptions are answered by the middleware itself, chosen by operation name, never with
+  `Patched_` (`../streams/`).
 - The "not responding" limit comes from the html5 client's settings.

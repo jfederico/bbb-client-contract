@@ -216,8 +216,10 @@ class Parser:
 # ------------------------------------------------------------------------------------- checker
 
 class Checker:
-    def __init__(self, schema, catalogue, middleware_streams=()):
+    def __init__(self, schema, catalogue, middleware_streams=(), streams=None):
         self.middleware_streams = set(middleware_streams)
+        self.streams = {s["operation"]: s for s in (streams or {}).get("streams", [])}
+        self.stream_types = (streams or {}).get("types", {})
         self.served_by_middleware = []      # (file, operation, roots)
         self.types = schema["types"]
         self.mutations = catalogue["mutations"]
@@ -260,7 +262,10 @@ class Checker:
             if d["name"] in self.middleware_streams:
                 roots = [f["name"] for f in self.expand(d["sel"])]
                 self.served_by_middleware.append((file, d["name"], roots))
+                self.check_stream(d)
                 continue
+            if (d["name"] or "").startswith("Patched_") and d["name"][8:] in self.middleware_streams:
+                self.gap("Middleware stream under a Patched_ name", f"`{d['name']}` goes to Hasura, not the stream")
             if d["kind"] == "mutation":
                 self.check_mutation(d)
             else:
@@ -427,6 +432,30 @@ class Checker:
             elif k not in self.fields_of(t):
                 self.gap("Column not in the contract", f"{where} order_by `{k}` (type `{t}`)")
 
+    def check_stream(self, d):
+        spec = self.streams.get(d["name"])
+        if spec is None:
+            self.gap("Middleware stream not in the contract", f"`{d['name']}`")
+            return
+        for f in self.expand(d["sel"]):
+            if f["name"] != spec["root"]:
+                self.gap("Middleware stream root differs", f"`{f['name']}`, the middleware sends `{spec['root']}`")
+                continue
+            if f["args"]:
+                self.grammar["arguments on a middleware stream (not read)"] += 1
+            self.check_stream_selection(spec["typename"], f["sel"], f["name"])
+
+    def check_stream_selection(self, tn, sel, path):
+        fields = self.stream_types.get(tn, {})
+        for f in self.expand(sel or []):
+            if f["name"] == "__typename":
+                continue
+            v = fields.get(f["name"], "missing")
+            if v == "missing":
+                self.gap("Field the middleware stream does not send", f"`{path}.{f['name']}`")
+            elif isinstance(v, dict):
+                self.check_stream_selection(v["object"], f["sel"], f"{path}.{f['name']}")
+
     def check_mutation(self, d):
         fields = list(self.expand(d["sel"]))
         if len(fields) > 1:
@@ -486,7 +515,8 @@ def generate(src, out_dir, contract_root=HERE):
     block = re.search(r"StreamingSubscriptionsManagedByMiddleware = \[\]string\{(.*?)\}", config, re.S)
     consts = dict(re.findall(r'(Op\w+)\s*=\s*"([^"]+)"', config))
     streams = [consts[c] for c in re.findall(r"Op\w+", block.group(1))] if block else []
-    chk = Checker(schema, catalogue, streams)
+    spath = os.path.join(contract_root, "streams", "streams.json")
+    chk = Checker(schema, catalogue, streams, json.load(open(spath)) if os.path.exists(spath) else None)
     docs = extract(src)
     parsed, dynamic, failed = [], [], []
     for file, text, dyn in docs:
@@ -590,9 +620,8 @@ def render(r, prov):
     if r["servedByMiddleware"]:
         L += ["", "## Subscriptions the middleware answers itself", "",
               "bbb-graphql-middleware serves these from its own Redis events, chosen by the operation name "
-              f"(`StreamingSubscriptionsManagedByMiddleware` in `{MW_CONFIG}`). A client must use html5's operation name "
-              "and gets the fields the middleware builds, which need not match a contract type. The contract does not "
-              "describe them yet.", "",
+              f"(`StreamingSubscriptionsManagedByMiddleware` in `{MW_CONFIG}`): a client must use these names. They "
+              "are described in `streams/`, and html5's documents for them are checked against it above.", "",
               "| Operation | Root | File |", "| --- | --- | --- |"]
         L += [f"| `{x['operation']}` | {', '.join(f'`{y}`' for y in x['roots'])} | "
               f"`{x['file'].replace('bigbluebutton-html5/imports/', '')}` |" for x in r["servedByMiddleware"]]

@@ -27,6 +27,7 @@ from bbbsrc import BBBSource  # noqa: E402
 import gap_html5  # noqa: E402
 import gen_asyncapi  # noqa: E402
 import gen_mutations  # noqa: E402
+import gen_streams  # noqa: E402
 import gen_schema  # noqa: E402
 
 HERE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -34,6 +35,7 @@ GENERATED = {
     "schema": ["client-schema.json", "client-schema.graphql", "README.md"],
     "mutations": ["catalogue.json", "mutations.graphql", "README.md"],
     "asyncapi": ["asyncapi.yaml", "README.md"],
+    "streams": ["streams.json", "streams.graphql", "README.md"],
     "html5": ["gaps.json", "README.md"],
 }
 
@@ -48,6 +50,7 @@ def generate_all(src, root, live_from=None):
     gen_schema.generate(src, schema_dir, live=live)
     gen_mutations.generate(src, mut_dir)
     gen_asyncapi.generate(src, os.path.join(root, "asyncapi"), schema_dir, mut_dir)
+    gen_streams.generate(src, os.path.join(root, "streams"))
     gap_html5.generate(src, os.path.join(root, "html5"), contract_root=root)
 
 
@@ -56,6 +59,7 @@ def recorded_commit():
     for part, f in (("schema", "client-schema.json"), ("mutations", "catalogue.json")):
         commits[part] = json.load(open(os.path.join(HERE, part, f)))["provenance"]["commit"]
     commits["asyncapi"] = yaml.safe_load(open(os.path.join(HERE, "asyncapi", "asyncapi.yaml")))["x-bbb-source"]["commit"]
+    commits["streams"] = json.load(open(os.path.join(HERE, "streams", "streams.json")))["provenance"]["commit"]
     commits["html5"] = json.load(open(os.path.join(HERE, "html5", "gaps.json")))["provenance"]["commit"]
     return commits
 

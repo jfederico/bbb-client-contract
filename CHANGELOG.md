@@ -7,6 +7,12 @@ How versions are numbered, and how long a deprecated part keeps working: `VERSIO
 - **html5 gap report** (`html5/`, `tools/gap_html5.py`): every GraphQL operation html5 sends,
   parsed and checked against the contract; regenerated and checked by `drift.py` with the rest.
   No change to the client API.
+- **Middleware streams** (`streams/`, `tools/gen_streams.py`, `transport/websocket.md`): the 4
+  subscriptions bbb-graphql-middleware answers itself, generated from its source: operation
+  names, the rows it sends, the Redis events behind them, and who receives each row. They were
+  already part of the API; the contract now describes them. Conformance: 21 tests (from 19), with
+  `04-streams`: the chat stream sends whole rows whatever the document selects, and is refused
+  under a `Patched_` name.
 
 ## 0.1.1 — 2026-12-15
 

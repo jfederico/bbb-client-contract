@@ -53,7 +53,7 @@ Every GraphQL document in `bigbluebutton-html5/imports` is parsed and checked ag
 
 ## Subscriptions the middleware answers itself
 
-bbb-graphql-middleware serves these from its own Redis events, chosen by the operation name (`StreamingSubscriptionsManagedByMiddleware` in `bbb-graphql-middleware/config/Config.go`). A client must use html5's operation name and gets the fields the middleware builds, which need not match a contract type. The contract does not describe them yet.
+bbb-graphql-middleware serves these from its own Redis events, chosen by the operation name (`StreamingSubscriptionsManagedByMiddleware` in `bbb-graphql-middleware/config/Config.go`): a client must use these names. They are described in `streams/`, and html5's documents for them are checked against it above.
 
 | Operation | Root | File |
 | --- | --- | --- |
@@ -71,6 +71,7 @@ The contract lists types and fields, but not the query language over them: Hasur
 | `_aggregate` | 6 |
 | `_stream` | 2 |
 | `aggregate count` | 7 |
+| `arguments on a middleware stream (not read)` | 4 |
 | `batch_size` | 2 |
 | `cursor` | 2 |
 | `limit` | 9 |
