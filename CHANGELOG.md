@@ -1,0 +1,23 @@
+# Changelog
+
+How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
+
+## 0.1.0 — 2026-12-15
+
+The first version: the client API of BigBlueButton `v4.0.x-develop` at `5765cf7259`
+(`v4.0.7-232-g5765cf7259`), as it is, with no server change.
+
+- **Schema:** 86 types readable by the `bbb_client` role, 747 fields, 90 relationships; 64 types
+  used by html5.
+- **Mutations:** 115, each with its arguments, role guard, validation and Akka message.
+- **Transport:** join and tokens, the WebSocket handshake, rejections and close codes, limits,
+  `Patched_` updates, mutation rules, heartbeat, reconnecting and leaving.
+- **AsyncAPI** 3.1 description of the client WebSocket.
+- **Conformance:** 19 tests, passing on stock `v4.0.x-develop` packages of 2026-12-14, and on a server
+  with the proposed changes built on `5765cf7259` (the fork's `v4.0.x-develop-loco-0.2`).
+- **Proposal tests:** 32, for the 10 proposed server changes. They fail on a stock server by
+  design and pass with the changes.
+
+Not covered yet: media (LiveKit rooms, track naming, voice), the whiteboard format, shared notes.
+
+Deprecated: nothing.

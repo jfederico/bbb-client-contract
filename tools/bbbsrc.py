@@ -1,6 +1,13 @@
 """Read BigBlueButton source files at a git ref, without touching the working tree."""
+import os
 import re
 import subprocess
+
+
+def contract_version():
+    """The contract version, from VERSION at the repository root (semantic versioning)."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "VERSION")) as fh:
+        return fh.read().strip()
 
 
 class BBBSource:
@@ -34,4 +41,5 @@ class BBBSource:
     def provenance(self):
         # Not the ref name as typed ("HEAD", a branch): only what identifies the source, so that
         # regenerating from the same commit gives the same files.
-        return {"source": "bigbluebutton", "describe": self.describe, "commit": self.commit}
+        return {"contractVersion": contract_version(), "source": "bigbluebutton",
+                "describe": self.describe, "commit": self.commit}

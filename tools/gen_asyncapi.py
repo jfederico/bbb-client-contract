@@ -141,7 +141,7 @@ def build(src, schema_dir, mutations_dir):
         "id": "urn:bigbluebutton:client-websocket",
         "info": {
             "title": "BigBlueButton client WebSocket",
-            "version": f"0.1.0+{p['commit'][:10]}",
+            "version": f"{p['contractVersion']}+{p['commit'][:10]}",
             "description": (
                 "The GraphQL WebSocket a BigBlueButton 4.0 client uses for everything but media: "
                 "`graphql-transport-ws` through `bbb-graphql-middleware`. This document describes the **server**: "
