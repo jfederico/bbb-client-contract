@@ -2,6 +2,12 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **html5 gap report** (`html5/`, `tools/gap_html5.py`): every GraphQL operation html5 sends,
+  parsed and checked against the contract; regenerated and checked by `drift.py` with the rest.
+  No change to the client API.
+
 ## 0.1.1 — 2026-12-15
 
 The same client API as 0.1.0 (BigBlueButton `v4.0.x-develop` at `5765cf7259`); tests and

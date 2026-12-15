@@ -1,0 +1,172 @@
+{
+ "provenance": {
+  "contractVersion": "0.1.1",
+  "source": "bigbluebutton",
+  "describe": "v4.0.7-232-g5765cf7259",
+  "commit": "5765cf7259cd35ea66623c967fe8cacd1a3239f0"
+ },
+ "documents": 179,
+ "operations": {
+  "mutation": 106,
+  "query": 17,
+  "subscription": 53
+ },
+ "dynamic": [
+  [
+   "bigbluebutton-html5/imports/ui/components/plugins-engine/data-consumption/domain/shared/custom-query/hook-manager.tsx",
+   "plugin"
+  ],
+  [
+   "bigbluebutton-html5/imports/ui/components/plugins-engine/data-consumption/domain/shared/custom-subscription/hook-manager.tsx",
+   "plugin"
+  ],
+  [
+   "bigbluebutton-html5/imports/ui/core/hooks/createUseSubscription.ts",
+   "patched"
+  ]
+ ],
+ "servedByMiddleware": [
+  {
+   "file": "bigbluebutton-html5/imports/ui/components/chat/chat-graphql/alert/queries.ts",
+   "operation": "getChatMessageStream",
+   "roots": [
+    "chat_message_stream"
+   ]
+  },
+  {
+   "file": "bigbluebutton-html5/imports/ui/components/notifications/queries.ts",
+   "operation": "getNotificationStream",
+   "roots": [
+    "notification_stream"
+   ]
+  },
+  {
+   "file": "bigbluebutton-html5/imports/ui/components/whiteboard/queries.ts",
+   "operation": "getCursorCoordinatesStream",
+   "roots": [
+    "pres_page_cursor_stream"
+   ]
+  },
+  {
+   "file": "bigbluebutton-html5/imports/ui/core/graphql/queries/voiceActivity.ts",
+   "operation": "getUserVoiceStateStream",
+   "roots": [
+    "user_voice_activity_stream"
+   ]
+  }
+ ],
+ "middlewareStreams": [
+  "getCursorCoordinatesStream",
+  "getNotificationStream",
+  "getChatMessageStream",
+  "getUserVoiceStateStream"
+ ],
+ "unparsed": [],
+ "operationsWithGaps": 9,
+ "operationsTotal": 176,
+ "gaps": {
+  "Argument sent as a literal, not a variable": [
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/notes/mutations.ts",
+    "operation": "pinNotes",
+    "detail": "`sharedNotesSetPinned(sharedNotesExtId: notes)`, an enum value where the argument is a string"
+   }
+  ],
+  "Argument the handler reads, missing from actions.graphql": [
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/chat/chat-graphql/chat-header/queries.ts",
+    "operation": "UpdateChatVisible",
+    "detail": "`chatSetVisible(chatId:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/chat/chat-graphql/chat-message-list/queries.ts",
+    "operation": "UpdateChatLastSeen",
+    "detail": "`chatSetLastSeen(chatId:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/chat/chat-graphql/chat-message-list/queries.ts",
+    "operation": "UpdateChatLastSeen",
+    "detail": "`chatSetLastSeen(lastSeenAt:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/connection-status/mutations.jsx",
+    "operation": "UpdateConnectionAliveAt",
+    "detail": "`userSetConnectionAlive(serverRequestId:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/join-handler/presenceManager/queries.ts",
+    "operation": "UserJoin",
+    "detail": "`userJoinMeeting(clientIsMobile:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/presentation/mutations.jsx",
+    "operation": "presentationSetFitToWidth",
+    "detail": "`presentationSetFitToWidth(fitToWidth:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/presentation/mutations.jsx",
+    "operation": "presentationSetFitToWidth",
+    "detail": "`presentationSetFitToWidth(pageId:)`, listed in `mutations/README.md`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/video-provider/mutations.ts",
+    "operation": "CameraBroadcastStart",
+    "detail": "`cameraBroadcastStart(contentType:)`, listed in `mutations/README.md`"
+   }
+  ],
+  "Nullable variable for a required argument": [
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/chat/chat-graphql/chat-header/queries.ts",
+    "operation": "UpdateChatVisible",
+    "detail": "`chatSetVisible(visible:)` sends `Boolean`, declared `Boolean!`"
+   }
+  ],
+  "Variable type differs from the declared argument": [
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/plugins-engine/data-channel/mutations.ts",
+    "operation": "PluginDataChannelPushEntry",
+    "detail": "`pluginDataChannelPushEntry(payloadJson:)` sends `json!`, declared `String!`"
+   },
+   {
+    "file": "bigbluebutton-html5/imports/ui/components/plugins-engine/data-channel/mutations.ts",
+    "operation": "PluginDataChannelReplaceEntry",
+    "detail": "`pluginDataChannelReplaceEntry(payloadJson:)` sends `json!`, declared `String!`"
+   }
+  ]
+ },
+ "queryGrammar": {
+  "_aggregate": 6,
+  "_stream": 2,
+  "aggregate count": 7,
+  "batch_size": 2,
+  "cursor": 2,
+  "limit": 9,
+  "limit as a variable": 4,
+  "offset": 3,
+  "offset as a variable": 3,
+  "order_by": 34,
+  "path on a json column": 2,
+  "relationship _aggregate": 1,
+  "table query": 60,
+  "where": 33,
+  "where _eq": 38,
+  "where _in": 2,
+  "where _is_null": 4,
+  "where _neq": 1,
+  "where as a variable": 2,
+  "where on an aggregate": 2,
+  "where through a relationship": 5
+ },
+ "variableTypesNotInContract": {
+  "user_bool_exp": [
+   "UserListSubscription",
+   "UsersCount"
+  ]
+ },
+ "crossCheck": {
+  "typesScanOnly": [],
+  "typesParseOnly": [],
+  "mutationsScanOnly": [],
+  "mutationsParseOnly": []
+ }
+}

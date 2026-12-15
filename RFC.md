@@ -76,6 +76,10 @@ Not yet filed: feature switches that only html5 obeys (`public.chat.enabled`, `p
 4. **A stable contract upstream.** BigBlueButton keeps the contract and runs the conformance suite in its CI; html5 moves to the contract too, which shows it is complete. Breaking changes go through a deprecation window. A release can then say which contract version it implements.
 5. **Feature sub-contracts,** for the parts that change fastest: shared notes, media (LiveKit), then the whiteboard format.
 
+### Status (2026-12-15)
+
+- **How far html5 is from the contract** (`html5/`): of html5's 176 operations, 167 match the contract as it is. The rest are small: arguments the handlers read but `actions.graphql` does not declare, one literal and three variable types. Two larger pieces are missing from the contract: the 4 subscriptions bbb-graphql-middleware answers itself by html5's operation names (chat messages, notifications, cursors, voice activity), and the Hasura query language every query uses.
+
 ### Status (2026-12-14)
 
 - **The server changes, alone:** the stock html5 client on a server with all of them (build `fe70a200a4`): conformance 19/19, proposal tests 31/31.
