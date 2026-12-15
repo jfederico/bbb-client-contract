@@ -15,7 +15,7 @@ The proposal behind it, for upstream: [RFC.md](RFC.md) (draft).
 | `conformance/` | Conformance test suite, run against a BBB 4.0.x server, and the live-schema reader |
 | `tools/` | Scripts that generate the above from the BBB source, the drift check and the CI steps |
 
-**Version 0.1.0** (`VERSION`), for BigBlueButton `v4.0.x-develop` at `5765cf7259`. What changed in
+**Version 0.1.1** (`VERSION`), for BigBlueButton `v4.0.x-develop` at `5765cf7259`. What changed in
 each version: `CHANGELOG.md`; how versions are numbered and how long a deprecated part keeps
 working: `VERSIONING.md`. Source in `~/xdev/bigbluebutton`.
 
@@ -65,7 +65,7 @@ The schedule itself is set in the CI settings (GitLab: CI/CD > Schedules); GitHu
 
 ## Status
 
-Version 0.1.0, generated from `v4.0.x-develop` at `5765cf7259`.
+Version 0.1.1, generated from `v4.0.x-develop` at `5765cf7259`.
 
 | Part | State |
 | --- | --- |
@@ -73,7 +73,7 @@ Version 0.1.0, generated from `v4.0.x-develop` at `5765cf7259`.
 | `mutations/` | Generated. 115 mutation names, 112 callable, 105 used by html5. Role guard, validated inputs and Akka message for each. |
 | `transport/` | Written from source: join and tokens, the WebSocket handshake, rejections, limits, `Patched_` updates, mutation rules, heartbeat and reconnection. Akka's handling of disconnects and the media contract are still open. |
 | `asyncapi/` | Generated. AsyncAPI 3.1: the `graphql-transport-ws` messages and their payloads, plus rejection ids, close codes, limits and the pre-join rule read from the middleware source (no drift). Valid with `@asyncapi/parser` 3.6; a recorded session on bbb40-xdev, 107 messages including JSON patches, matches every schema. |
-| `conformance/` | 19 tests, plus 32 proposal tests, no dependencies (Node built-ins). On 2026-12-14: 19/19 on stock `v4.0.x-develop` packages; 19/19 and 32/32 on the same commit with the proposed changes (`v4.0.x-develop-loco-0.2`), directly and through `bbb-client-adapter`. See `conformance/README.md`. |
+| `conformance/` | 19 tests, plus 36 proposal tests, no dependencies (Node built-ins). On 2026-12-14: 19/19 on stock `v4.0.x-develop` packages; 19/19 and 36/36 on the same commit with the proposed changes (`v4.0.x-develop-loco-0.2` with #20, 2026-12-15), directly and through `bbb-client-adapter`. See `conformance/README.md`. |
 | CI | `check` and `drift` run locally through `tools/ci.sh` from a fresh clone (about 20 s each). No pipeline has run on GitLab or GitHub yet. On 2026-12-10, `v4.0.x-develop` had moved to `124b8344c5` with no change to the client API. |
 
 ### Findings so far

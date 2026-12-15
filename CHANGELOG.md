@@ -2,6 +2,20 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## 0.1.1 — 2026-12-15
+
+The same client API as 0.1.0 (BigBlueButton `v4.0.x-develop` at `5765cf7259`); tests and
+findings only.
+
+- **Proposal tests:** 36 (from 32). New, `issue-20`: a user assigned to a breakout room calls the
+  moderator at most once per cooldown (jfederico/bigbluebutton#20). On a stock server, the
+  second call within the cooldown posts again.
+- **Finding:** akka-apps refuses a `breakoutRoomCreate` room without `allPages` and `presId`,
+  which the declared `BreakoutRoom` input lacks, and the mutation still answers `true` (see
+  `README.md`).
+
+Deprecated: nothing.
+
 ## 0.1.0 — 2026-12-15
 
 The first version: the client API of BigBlueButton `v4.0.x-develop` at `5765cf7259`
@@ -15,7 +29,8 @@ The first version: the client API of BigBlueButton `v4.0.x-develop` at `5765cf72
 - **AsyncAPI** 3.1 description of the client WebSocket.
 - **Conformance:** 19 tests, passing on stock `v4.0.x-develop` packages of 2026-12-14, and on a server
   with the proposed changes built on `5765cf7259` (the fork's `v4.0.x-develop-loco-0.2`).
-- **Proposal tests:** 32, for the 10 proposed server changes. They fail on a stock server by
+- **Proposal tests:** 32, for the 10 proposed server changes, including an optional second allowed
+  client in `issue-7` (`BBB_CONFORMANCE_CLIENT_2`). They fail on a stock server by
   design and pass with the changes.
 
 Not covered yet: media (LiveKit rooms, track naming, voice), the whiteboard format, shared notes.
