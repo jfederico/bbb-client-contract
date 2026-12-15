@@ -158,12 +158,7 @@
   "where on an aggregate": 2,
   "where through a relationship": 5
  },
- "variableTypesNotInContract": {
-  "user_bool_exp": [
-   "UserListSubscription",
-   "UsersCount"
-  ]
- },
+ "variableTypesNotInContract": {},
  "crossCheck": {
   "typesScanOnly": [],
   "typesParseOnly": [],

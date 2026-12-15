@@ -1,0 +1,1746 @@
+{
+ "provenance": {
+  "contractVersion": "0.1.2",
+  "source": "bigbluebutton",
+  "describe": "v4.0.7-232-g5765cf7259",
+  "commit": "5765cf7259cd35ea66623c967fe8cacd1a3239f0"
+ },
+ "liveCapture": {
+  "capturedAt": "2026-12-15",
+  "serverBuild": "v4.0.x-develop-loco-0.2 c981c88b5d (Hasura from 5765cf7259)"
+ },
+ "rules": {
+  "tableArgs": {
+   "where": "{t}_bool_exp",
+   "order_by": "[{t}_order_by!]",
+   "limit": "Int",
+   "offset": "Int",
+   "distinct_on": "[{t}_select_column!]"
+  },
+  "streamArgs": {
+   "batch_size": "Int!",
+   "cursor": "[{t}_stream_cursor_input]!",
+   "where": "{t}_bool_exp"
+  },
+  "logic": {
+   "_and": "[{t}_bool_exp!]",
+   "_or": "[{t}_bool_exp!]",
+   "_not": "{t}_bool_exp"
+  },
+  "comparison": {
+   "Boolean": [
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "Int": [
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "String": [
+    "_eq",
+    "_gt",
+    "_gte",
+    "_ilike",
+    "_in",
+    "_iregex",
+    "_is_null",
+    "_like",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nilike",
+    "_nin",
+    "_niregex",
+    "_nlike",
+    "_nregex",
+    "_nsimilar",
+    "_regex",
+    "_similar"
+   ],
+   "bigint": [
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "jsonb": [
+    "_cast",
+    "_contained_in",
+    "_contains",
+    "_eq",
+    "_gt",
+    "_gte",
+    "_has_key",
+    "_has_keys_all",
+    "_has_keys_any",
+    "_in",
+    "_is_null",
+    "_jsonb_path_exists",
+    "_jsonb_path_match",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "numeric": [
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "timestamptz": [
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "Int_array": [
+    "_contained_in",
+    "_contains",
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ],
+   "String_array": [
+    "_contained_in",
+    "_contains",
+    "_eq",
+    "_gt",
+    "_gte",
+    "_in",
+    "_is_null",
+    "_lt",
+    "_lte",
+    "_neq",
+    "_nin"
+   ]
+  },
+  "orderBy": [
+   "asc",
+   "asc_nulls_first",
+   "asc_nulls_last",
+   "desc",
+   "desc_nulls_first",
+   "desc_nulls_last"
+  ],
+  "cursorOrdering": [
+   "ASC",
+   "DESC"
+  ],
+  "aggregateFunctions": [
+   "avg",
+   "count",
+   "max",
+   "min",
+   "stddev",
+   "stddev_pop",
+   "stddev_samp",
+   "sum",
+   "var_pop",
+   "var_samp",
+   "variance"
+  ],
+  "countArgs": {
+   "columns": "[\u2026!]",
+   "distinct": "Boolean"
+  },
+  "relationshipAggregateFilter": {
+   "bool_exp": {
+    "bool_and": "user_list_camera_aggregate_bool_exp_bool_and",
+    "bool_or": "user_list_camera_aggregate_bool_exp_bool_or",
+    "count": "user_list_camera_aggregate_bool_exp_count"
+   },
+   "order_by": {
+    "count": "order_by",
+    "max": "user_list_camera_max_order_by",
+    "min": "user_list_camera_min_order_by"
+   },
+   "count": {
+    "arguments": "[user_list_camera_select_column!]",
+    "distinct": "Boolean",
+    "filter": "user_list_camera_bool_exp",
+    "predicate": "Int_comparison_exp!"
+   }
+  }
+ },
+ "types": {
+  "breakoutRoom": {
+   "served": true,
+   "queryRoots": [
+    "breakoutRoom",
+    "breakoutRoom_aggregate"
+   ],
+   "subscriptionRoots": [
+    "breakoutRoom",
+    "breakoutRoom_aggregate",
+    "breakoutRoom_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 17,
+    "relationships": 3
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "durationInSeconds",
+    "sequence"
+   ]
+  },
+  "breakoutRoom_assignedUser": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 8,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "breakoutRoom_commonProperties": {
+   "served": true,
+   "queryRoots": [
+    "breakoutRoom_commonProperties"
+   ],
+   "subscriptionRoots": [
+    "breakoutRoom_commonProperties",
+    "breakoutRoom_commonProperties_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "durationInSeconds"
+   ]
+  },
+  "breakoutRoom_createdLatest": {
+   "served": true,
+   "queryRoots": [
+    "breakoutRoom_createdLatest"
+   ],
+   "subscriptionRoots": [
+    "breakoutRoom_createdLatest",
+    "breakoutRoom_createdLatest_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 13,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "durationInSeconds",
+    "sequence"
+   ]
+  },
+  "breakoutRoom_lastJoinedRoom": {
+   "served": false
+  },
+  "breakoutRoom_participant": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 2
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "breakoutRoom_user": {
+   "served": true,
+   "queryRoots": [
+    "breakoutRoom_user"
+   ],
+   "subscriptionRoots": [
+    "breakoutRoom_user",
+    "breakoutRoom_user_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 5,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "breakoutRoom_user_activity": {
+   "served": true,
+   "queryRoots": [
+    "breakoutRoom_user_activity",
+    "breakoutRoom_user_activity_aggregate"
+   ],
+   "subscriptionRoots": [
+    "breakoutRoom_user_activity",
+    "breakoutRoom_user_activity_aggregate",
+    "breakoutRoom_user_activity_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "count"
+   ]
+  },
+  "breakoutRoom_user_summary": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "totalOfBreakoutRooms",
+    "totalOfIsUserCurrentlyInRoom",
+    "totalOfJoinURL",
+    "totalOfShowInvitation"
+   ]
+  },
+  "breakoutroom_activity": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "total"
+   ]
+  },
+  "caption": {
+   "served": true,
+   "queryRoots": [
+    "caption",
+    "caption_aggregate"
+   ],
+   "subscriptionRoots": [
+    "caption",
+    "caption_aggregate",
+    "caption_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "caption_activeLocales": {
+   "served": true,
+   "queryRoots": [
+    "caption_activeLocales"
+   ],
+   "subscriptionRoots": [
+    "caption_activeLocales",
+    "caption_activeLocales_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "caption_history": {
+   "served": true,
+   "queryRoots": [
+    "caption_history",
+    "caption_history_aggregate"
+   ],
+   "subscriptionRoots": [
+    "caption_history",
+    "caption_history_aggregate",
+    "caption_history_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "chat": {
+   "served": true,
+   "queryRoots": [
+    "chat"
+   ],
+   "subscriptionRoots": [
+    "chat",
+    "chat_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 13,
+    "relationships": 2
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "totalMessages",
+    "totalUnread"
+   ]
+  },
+  "chat_message_private": {
+   "served": true,
+   "queryRoots": [
+    "chat_message_private"
+   ],
+   "subscriptionRoots": [
+    "chat_message_private",
+    "chat_message_private_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 16,
+    "relationships": 4
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "messageSequence"
+   ]
+  },
+  "chat_message_public": {
+   "served": true,
+   "queryRoots": [
+    "chat_message_public"
+   ],
+   "subscriptionRoots": [
+    "chat_message_public",
+    "chat_message_public_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 15,
+    "relationships": 4
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "messageSequence"
+   ]
+  },
+  "chat_message_reaction": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "chat_user": {
+   "served": true,
+   "queryRoots": [
+    "chat_user"
+   ],
+   "subscriptionRoots": [
+    "chat_user",
+    "chat_user_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 5,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "current_time": {
+   "served": true,
+   "queryRoots": [
+    "current_time"
+   ],
+   "subscriptionRoots": [
+    "current_time",
+    "current_time_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "currentTimeMillis"
+   ]
+  },
+  "externalVideo": {
+   "served": true,
+   "queryRoots": [
+    "externalVideo"
+   ],
+   "subscriptionRoots": [
+    "externalVideo",
+    "externalVideo_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 8,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "playerCurrentTime",
+    "playerPlaybackRate"
+   ]
+  },
+  "layout": {
+   "served": true,
+   "queryRoots": [
+    "layout"
+   ],
+   "subscriptionRoots": [
+    "layout",
+    "layout_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 10,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "cameraDockAspectRatio"
+   ]
+  },
+  "mediaGroup": {
+   "served": true,
+   "queryRoots": [
+    "mediaGroup"
+   ],
+   "subscriptionRoots": [
+    "mediaGroup",
+    "mediaGroup_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 5,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting": {
+   "served": true,
+   "queryRoots": [
+    "meeting"
+   ],
+   "subscriptionRoots": [
+    "meeting",
+    "meeting_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 30,
+    "relationships": 16
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "createdTime",
+    "durationInSeconds",
+    "endWhenNoModeratorDelayInMinutes",
+    "maxPinnedCameras",
+    "meetingCameraCap"
+   ]
+  },
+  "meeting_breakoutPolicies": {
+   "served": true,
+   "queryRoots": [
+    "meeting_breakoutPolicies"
+   ],
+   "subscriptionRoots": [
+    "meeting_breakoutPolicies",
+    "meeting_breakoutPolicies_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 10,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "sequence"
+   ]
+  },
+  "meeting_clientPluginSettings": {
+   "served": true,
+   "queryRoots": [
+    "meeting_clientPluginSettings"
+   ],
+   "subscriptionRoots": [
+    "meeting_clientPluginSettings",
+    "meeting_clientPluginSettings_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting_clientSettings": {
+   "served": true,
+   "queryRoots": [
+    "meeting_clientSettings"
+   ],
+   "subscriptionRoots": [
+    "meeting_clientSettings",
+    "meeting_clientSettings_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 1,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting_componentFlags": {
+   "served": true,
+   "queryRoots": [
+    "meeting_componentFlags"
+   ],
+   "subscriptionRoots": [
+    "meeting_componentFlags",
+    "meeting_componentFlags_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 12,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting_group": {
+   "served": true,
+   "queryRoots": [
+    "meeting_group"
+   ],
+   "subscriptionRoots": [
+    "meeting_group",
+    "meeting_group_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "groupIndex"
+   ]
+  },
+  "meeting_learningDashboard": {
+   "served": true,
+   "queryRoots": [
+    "meeting_learningDashboard"
+   ],
+   "subscriptionRoots": [
+    "meeting_learningDashboard",
+    "meeting_learningDashboard_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 1,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting_lockSettings": {
+   "served": true,
+   "queryRoots": [
+    "meeting_lockSettings"
+   ],
+   "subscriptionRoots": [
+    "meeting_lockSettings",
+    "meeting_lockSettings_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 13,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting_recording": {
+   "served": true,
+   "queryRoots": [
+    "meeting_recording"
+   ],
+   "subscriptionRoots": [
+    "meeting_recording",
+    "meeting_recording_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "previousRecordedTimeInSeconds"
+   ]
+  },
+  "meeting_recordingPolicies": {
+   "served": true,
+   "queryRoots": [
+    "meeting_recordingPolicies"
+   ],
+   "subscriptionRoots": [
+    "meeting_recordingPolicies",
+    "meeting_recordingPolicies_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "meeting_usersPolicies": {
+   "served": true,
+   "queryRoots": [
+    "meeting_usersPolicies"
+   ],
+   "subscriptionRoots": [
+    "meeting_usersPolicies",
+    "meeting_usersPolicies_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 15,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "maxUserConcurrentAccesses",
+    "maxUsers",
+    "userCameraCap"
+   ]
+  },
+  "meeting_voiceSettings": {
+   "served": true,
+   "queryRoots": [
+    "meeting_voiceSettings"
+   ],
+   "subscriptionRoots": [
+    "meeting_voiceSettings",
+    "meeting_voiceSettings_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "notification": {
+   "served": true,
+   "queryRoots": [
+    "notification"
+   ],
+   "subscriptionRoots": [
+    "notification",
+    "notification_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 8,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "plugin": {
+   "served": true,
+   "queryRoots": [
+    "plugin"
+   ],
+   "subscriptionRoots": [
+    "plugin",
+    "plugin_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "pluginDataChannelEntry_private": {
+   "served": true,
+   "queryRoots": [
+    "pluginDataChannelEntry_private"
+   ],
+   "subscriptionRoots": [
+    "pluginDataChannelEntry_private",
+    "pluginDataChannelEntry_private_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 9,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "pluginDataChannelEntry_public": {
+   "served": true,
+   "queryRoots": [
+    "pluginDataChannelEntry_public"
+   ],
+   "subscriptionRoots": [
+    "pluginDataChannelEntry_public",
+    "pluginDataChannelEntry_public_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 9,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "poll": {
+   "served": true,
+   "queryRoots": [
+    "poll",
+    "poll_aggregate"
+   ],
+   "subscriptionRoots": [
+    "poll",
+    "poll_aggregate",
+    "poll_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 13,
+    "relationships": 4
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "numResponders"
+   ]
+  },
+  "pollUserCurrent": {
+   "served": true,
+   "queryRoots": [
+    "pollUserCurrent"
+   ],
+   "subscriptionRoots": [
+    "pollUserCurrent",
+    "pollUserCurrent_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 1,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "poll_option": {
+   "served": true,
+   "queryRoots": [
+    "poll_option",
+    "poll_option_aggregate"
+   ],
+   "subscriptionRoots": [
+    "poll_option",
+    "poll_option_aggregate",
+    "poll_option_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 0
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "optionId"
+   ]
+  },
+  "poll_response": {
+   "served": true,
+   "queryRoots": [
+    "poll_response",
+    "poll_response_aggregate"
+   ],
+   "subscriptionRoots": [
+    "poll_response",
+    "poll_response_aggregate",
+    "poll_response_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 8,
+    "relationships": 0
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "optionId",
+    "optionResponsesCount",
+    "pollResponsesCount"
+   ]
+  },
+  "poll_user": {
+   "served": true,
+   "queryRoots": [
+    "poll_user",
+    "poll_user_aggregate"
+   ],
+   "subscriptionRoots": [
+    "poll_user",
+    "poll_user_aggregate",
+    "poll_user_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "optionIds"
+   ]
+  },
+  "pres_annotation_curr": {
+   "served": true,
+   "queryRoots": [
+    "pres_annotation_curr"
+   ],
+   "subscriptionRoots": [
+    "pres_annotation_curr",
+    "pres_annotation_curr_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "pres_annotation_history_curr": {
+   "served": true,
+   "queryRoots": [
+    "pres_annotation_history_curr"
+   ],
+   "subscriptionRoots": [
+    "pres_annotation_history_curr",
+    "pres_annotation_history_curr_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "pres_page": {
+   "served": true,
+   "queryRoots": [
+    "pres_page",
+    "pres_page_aggregate"
+   ],
+   "subscriptionRoots": [
+    "pres_page",
+    "pres_page_aggregate",
+    "pres_page_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 21,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "height",
+    "heightRatio",
+    "num",
+    "scaledHeight",
+    "scaledViewBoxHeight",
+    "scaledViewBoxWidth",
+    "scaledWidth",
+    "viewBoxHeight",
+    "viewBoxWidth",
+    "width",
+    "widthRatio",
+    "xOffset",
+    "yOffset"
+   ]
+  },
+  "pres_page_curr": {
+   "served": true,
+   "queryRoots": [
+    "pres_page_curr"
+   ],
+   "subscriptionRoots": [
+    "pres_page_curr",
+    "pres_page_curr_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 30,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "height",
+    "heightRatio",
+    "num",
+    "scaledHeight",
+    "scaledViewBoxHeight",
+    "scaledViewBoxWidth",
+    "scaledWidth",
+    "totalPages",
+    "viewBoxHeight",
+    "viewBoxWidth",
+    "width",
+    "widthRatio",
+    "xOffset",
+    "yOffset"
+   ]
+  },
+  "pres_page_cursor": {
+   "served": true,
+   "queryRoots": [
+    "pres_page_cursor"
+   ],
+   "subscriptionRoots": [
+    "pres_page_cursor",
+    "pres_page_cursor_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 8,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "xPercent",
+    "yPercent"
+   ]
+  },
+  "pres_page_speakerNotes": {
+   "served": true,
+   "queryRoots": [
+    "pres_page_speakerNotes"
+   ],
+   "subscriptionRoots": [
+    "pres_page_speakerNotes",
+    "pres_page_speakerNotes_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "num"
+   ]
+  },
+  "pres_presentation": {
+   "served": true,
+   "queryRoots": [
+    "pres_presentation"
+   ],
+   "subscriptionRoots": [
+    "pres_presentation",
+    "pres_presentation_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 24,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "exportToChatCurrentPage",
+    "totalPages",
+    "totalPagesUploaded"
+   ]
+  },
+  "pres_presentation_uploadToken": {
+   "served": true,
+   "queryRoots": [
+    "pres_presentation_uploadToken"
+   ],
+   "subscriptionRoots": [
+    "pres_presentation_uploadToken",
+    "pres_presentation_uploadToken_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "screenshare": {
+   "served": true,
+   "queryRoots": [
+    "screenshare"
+   ],
+   "subscriptionRoots": [
+    "screenshare",
+    "screenshare_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 10,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "vidHeight",
+    "vidWidth"
+   ]
+  },
+  "sharedNotes": {
+   "served": true,
+   "queryRoots": [
+    "sharedNotes"
+   ],
+   "subscriptionRoots": [
+    "sharedNotes",
+    "sharedNotes_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "timer": {
+   "served": true,
+   "queryRoots": [
+    "timer"
+   ],
+   "subscriptionRoots": [
+    "timer",
+    "timer_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 8,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "accumulated",
+    "startedAt",
+    "time"
+   ]
+  },
+  "user": {
+   "served": true,
+   "queryRoots": [
+    "user",
+    "user_aggregate"
+   ],
+   "subscriptionRoots": [
+    "user",
+    "user_aggregate",
+    "user_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 44,
+    "relationships": 7
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "registeredOn"
+   ]
+  },
+  "user_breakoutRoom_lastAssignedRoom": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "sequence"
+   ]
+  },
+  "user_breakoutRoom_lastJoinedRoom": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "sequence"
+   ]
+  },
+  "user_camera": {
+   "served": true,
+   "queryRoots": [
+    "user_camera",
+    "user_camera_aggregate"
+   ],
+   "subscriptionRoots": [
+    "user_camera",
+    "user_camera_aggregate",
+    "user_camera_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 2
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "user_clientSettings": {
+   "served": true,
+   "queryRoots": [
+    "user_clientSettings"
+   ],
+   "subscriptionRoots": [
+    "user_clientSettings",
+    "user_clientSettings_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_connectionStatus": {
+   "served": true,
+   "queryRoots": [
+    "user_connectionStatus"
+   ],
+   "subscriptionRoots": [
+    "user_connectionStatus",
+    "user_connectionStatus_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 10,
+    "relationships": 2
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "applicationRttInMs",
+    "networkRttInMs"
+   ]
+  },
+  "user_connectionStatusHistory": {
+   "served": true,
+   "queryRoots": [
+    "user_connectionStatusHistory"
+   ],
+   "subscriptionRoots": [
+    "user_connectionStatusHistory",
+    "user_connectionStatusHistory_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "networkRttInMs"
+   ]
+  },
+  "user_connectionStatusReport": {
+   "served": true,
+   "queryRoots": [
+    "user_connectionStatusReport"
+   ],
+   "subscriptionRoots": [
+    "user_connectionStatusReport",
+    "user_connectionStatusReport_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_current": {
+   "served": true,
+   "queryRoots": [
+    "user_current"
+   ],
+   "subscriptionRoots": [
+    "user_current",
+    "user_current_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 53,
+    "relationships": 17
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "inactivityWarningTimeoutSecs",
+    "registeredOn"
+   ]
+  },
+  "user_current_breakoutRoom_lastAssignedRoom": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "sequence"
+   ]
+  },
+  "user_current_breakoutRoom_lastJoinedRoom": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "sequence"
+   ]
+  },
+  "user_current_camera": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 5,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_guest": {
+   "served": true,
+   "queryRoots": [
+    "user_guest",
+    "user_guest_aggregate"
+   ],
+   "subscriptionRoots": [
+    "user_guest",
+    "user_guest_aggregate",
+    "user_guest_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 1
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "positionInWaitingQueue"
+   ]
+  },
+  "user_list_camera": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 6,
+    "relationships": 2
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "user_list_voice": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 16,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "endTime",
+    "startTime"
+   ]
+  },
+  "user_livekit_room": {
+   "served": true,
+   "queryRoots": [
+    "user_livekit_room"
+   ],
+   "subscriptionRoots": [
+    "user_livekit_room",
+    "user_livekit_room_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_lockSettings": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 1,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_mediaGroup": {
+   "served": true,
+   "queryRoots": [
+    "user_mediaGroup",
+    "user_mediaGroup_aggregate"
+   ],
+   "subscriptionRoots": [
+    "user_mediaGroup",
+    "user_mediaGroup_aggregate",
+    "user_mediaGroup_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 2
+   },
+   "aggregate": true,
+   "numericColumns": []
+  },
+  "user_metadata": {
+   "served": true,
+   "queryRoots": [
+    "user_metadata"
+   ],
+   "subscriptionRoots": [
+    "user_metadata",
+    "user_metadata_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_presenceLog": {
+   "served": true,
+   "queryRoots": [
+    "user_presenceLog"
+   ],
+   "subscriptionRoots": [
+    "user_presenceLog",
+    "user_presenceLog_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_reaction": {
+   "served": true,
+   "queryRoots": [
+    "user_reaction"
+   ],
+   "subscriptionRoots": [
+    "user_reaction",
+    "user_reaction_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_ref": {
+   "served": true,
+   "queryRoots": [],
+   "subscriptionRoots": [],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 35,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "registeredOn"
+   ]
+  },
+  "user_session": {
+   "served": true,
+   "queryRoots": [
+    "user_session",
+    "user_session_aggregate"
+   ],
+   "subscriptionRoots": [
+    "user_session",
+    "user_session_aggregate",
+    "user_session_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": true,
+   "numericColumns": [
+    "connectionsAlive"
+   ]
+  },
+  "user_session_current": {
+   "served": true,
+   "queryRoots": [
+    "user_session_current"
+   ],
+   "subscriptionRoots": [
+    "user_session_current",
+    "user_session_current_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_transcriptionError": {
+   "served": true,
+   "queryRoots": [
+    "user_transcriptionError"
+   ],
+   "subscriptionRoots": [
+    "user_transcriptionError",
+    "user_transcriptionError_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 3,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_typing_private": {
+   "served": true,
+   "queryRoots": [
+    "user_typing_private"
+   ],
+   "subscriptionRoots": [
+    "user_typing_private",
+    "user_typing_private_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_typing_public": {
+   "served": true,
+   "queryRoots": [
+    "user_typing_public"
+   ],
+   "subscriptionRoots": [
+    "user_typing_public",
+    "user_typing_public_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_voice": {
+   "served": true,
+   "queryRoots": [
+    "user_voice"
+   ],
+   "subscriptionRoots": [
+    "user_voice",
+    "user_voice_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 16,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "endTime",
+    "startTime"
+   ]
+  },
+  "user_voice_activity": {
+   "served": true,
+   "queryRoots": [
+    "user_voice_activity"
+   ],
+   "subscriptionRoots": [
+    "user_voice_activity",
+    "user_voice_activity_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 7,
+    "relationships": 1
+   },
+   "aggregate": false,
+   "numericColumns": [
+    "endTime",
+    "startTime"
+   ]
+  },
+  "user_welcomeMsgs": {
+   "served": true,
+   "queryRoots": [
+    "user_welcomeMsgs"
+   ],
+   "subscriptionRoots": [
+    "user_welcomeMsgs",
+    "user_welcomeMsgs_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 2,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_whiteboardCursorAccess": {
+   "served": true,
+   "queryRoots": [
+    "user_whiteboardCursorAccess"
+   ],
+   "subscriptionRoots": [
+    "user_whiteboardCursorAccess",
+    "user_whiteboardCursorAccess_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 5,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  },
+  "user_whiteboardWriteAccess": {
+   "served": true,
+   "queryRoots": [
+    "user_whiteboardWriteAccess"
+   ],
+   "subscriptionRoots": [
+    "user_whiteboardWriteAccess",
+    "user_whiteboardWriteAccess_stream"
+   ],
+   "rowLimit": null,
+   "filterSort": {
+    "columns": 4,
+    "relationships": 0
+   },
+   "aggregate": false,
+   "numericColumns": []
+  }
+ },
+ "differences": {},
+ "rootArgDifferences": []
+}

@@ -1,0 +1,4284 @@
+{
+ "note": "Written by conformance/tools/introspect-grammar.mjs from a live server. Read by tools/gen_query.py.",
+ "capturedAt": "2026-12-15",
+ "serverBuild": "v4.0.x-develop-loco-0.2 c981c88b5d (Hasura from 5765cf7259)",
+ "sample": "user",
+ "comparison": {
+  "Boolean": {
+   "_eq": "Boolean",
+   "_gt": "Boolean",
+   "_gte": "Boolean",
+   "_in": "[Boolean!]",
+   "_is_null": "Boolean",
+   "_lt": "Boolean",
+   "_lte": "Boolean",
+   "_neq": "Boolean",
+   "_nin": "[Boolean!]"
+  },
+  "Int": {
+   "_eq": "Int",
+   "_gt": "Int",
+   "_gte": "Int",
+   "_in": "[Int!]",
+   "_is_null": "Boolean",
+   "_lt": "Int",
+   "_lte": "Int",
+   "_neq": "Int",
+   "_nin": "[Int!]"
+  },
+  "String": {
+   "_eq": "String",
+   "_gt": "String",
+   "_gte": "String",
+   "_ilike": "String",
+   "_in": "[String!]",
+   "_iregex": "String",
+   "_is_null": "Boolean",
+   "_like": "String",
+   "_lt": "String",
+   "_lte": "String",
+   "_neq": "String",
+   "_nilike": "String",
+   "_nin": "[String!]",
+   "_niregex": "String",
+   "_nlike": "String",
+   "_nregex": "String",
+   "_nsimilar": "String",
+   "_regex": "String",
+   "_similar": "String"
+  },
+  "bigint": {
+   "_eq": "bigint",
+   "_gt": "bigint",
+   "_gte": "bigint",
+   "_in": "[bigint!]",
+   "_is_null": "Boolean",
+   "_lt": "bigint",
+   "_lte": "bigint",
+   "_neq": "bigint",
+   "_nin": "[bigint!]"
+  },
+  "jsonb": {
+   "_cast": "jsonb_cast_exp",
+   "_contained_in": "jsonb",
+   "_contains": "jsonb",
+   "_eq": "jsonb",
+   "_gt": "jsonb",
+   "_gte": "jsonb",
+   "_has_key": "String",
+   "_has_keys_all": "[String!]",
+   "_has_keys_any": "[String!]",
+   "_in": "[jsonb!]",
+   "_is_null": "Boolean",
+   "_jsonb_path_exists": "String",
+   "_jsonb_path_match": "String",
+   "_lt": "jsonb",
+   "_lte": "jsonb",
+   "_neq": "jsonb",
+   "_nin": "[jsonb!]"
+  },
+  "numeric": {
+   "_eq": "numeric",
+   "_gt": "numeric",
+   "_gte": "numeric",
+   "_in": "[numeric!]",
+   "_is_null": "Boolean",
+   "_lt": "numeric",
+   "_lte": "numeric",
+   "_neq": "numeric",
+   "_nin": "[numeric!]"
+  },
+  "timestamptz": {
+   "_eq": "timestamptz",
+   "_gt": "timestamptz",
+   "_gte": "timestamptz",
+   "_in": "[timestamptz!]",
+   "_is_null": "Boolean",
+   "_lt": "timestamptz",
+   "_lte": "timestamptz",
+   "_neq": "timestamptz",
+   "_nin": "[timestamptz!]"
+  },
+  "Int_array": {
+   "_contained_in": "[Int!]",
+   "_contains": "[Int!]",
+   "_eq": "[Int!]",
+   "_gt": "[Int!]",
+   "_gte": "[Int!]",
+   "_in": "[[…]!]",
+   "_is_null": "Boolean",
+   "_lt": "[Int!]",
+   "_lte": "[Int!]",
+   "_neq": "[Int!]",
+   "_nin": "[[…]!]"
+  },
+  "String_array": {
+   "_contained_in": "[String!]",
+   "_contains": "[String!]",
+   "_eq": "[String!]",
+   "_gt": "[String!]",
+   "_gte": "[String!]",
+   "_in": "[[…]!]",
+   "_is_null": "Boolean",
+   "_lt": "[String!]",
+   "_lte": "[String!]",
+   "_neq": "[String!]",
+   "_nin": "[[…]!]"
+  }
+ },
+ "enums": {
+  "order_by": [
+   "asc",
+   "asc_nulls_first",
+   "asc_nulls_last",
+   "desc",
+   "desc_nulls_first",
+   "desc_nulls_last"
+  ],
+  "cursor_ordering": [
+   "ASC",
+   "DESC"
+  ]
+ },
+ "rootArgs": {
+  "query": {
+   "user": {
+    "distinct_on": "[…!]",
+    "limit": "Int",
+    "offset": "Int",
+    "order_by": "[…!]",
+    "where": "user_bool_exp"
+   },
+   "user_aggregate": {
+    "distinct_on": "[…!]",
+    "limit": "Int",
+    "offset": "Int",
+    "order_by": "[…!]",
+    "where": "user_bool_exp"
+   }
+  },
+  "subscription": {
+   "user": {
+    "distinct_on": "[…!]",
+    "limit": "Int",
+    "offset": "Int",
+    "order_by": "[…!]",
+    "where": "user_bool_exp"
+   },
+   "user_aggregate": {
+    "distinct_on": "[…!]",
+    "limit": "Int",
+    "offset": "Int",
+    "order_by": "[…!]",
+    "where": "user_bool_exp"
+   },
+   "user_stream": {
+    "batch_size": "Int!",
+    "cursor": "[…]!",
+    "where": "user_bool_exp"
+   }
+  }
+ },
+ "aggregate": {
+  "avg": {},
+  "count": {
+   "columns": "[…!]",
+   "distinct": "Boolean"
+  },
+  "max": {},
+  "min": {},
+  "stddev": {},
+  "stddev_pop": {},
+  "stddev_samp": {},
+  "sum": {},
+  "var_pop": {},
+  "var_samp": {},
+  "variance": {}
+ },
+ "stream": {
+  "cursor": {
+   "initial_value": "user_stream_cursor_value_input!",
+   "ordering": "cursor_ordering"
+  }
+ },
+ "relAggregate": {
+  "user_list_camera": {
+   "bool_exp": {
+    "bool_and": "user_list_camera_aggregate_bool_exp_bool_and",
+    "bool_or": "user_list_camera_aggregate_bool_exp_bool_or",
+    "count": "user_list_camera_aggregate_bool_exp_count"
+   },
+   "order_by": {
+    "count": "order_by",
+    "max": "user_list_camera_max_order_by",
+    "min": "user_list_camera_min_order_by"
+   },
+   "count": {
+    "arguments": "[user_list_camera_select_column!]",
+    "distinct": "Boolean",
+    "filter": "user_list_camera_bool_exp",
+    "predicate": "Int_comparison_exp!"
+   }
+  }
+ },
+ "types": {
+  "breakoutRoom": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_bool_exp!]",
+    "_not": "breakoutRoom_bool_exp",
+    "_or": "[breakoutRoom_bool_exp!]",
+    "activities": "breakoutroom_activity_bool_exp",
+    "assignedAt": "timestamptz_comparison_exp",
+    "assignedUsers": "breakoutRoom_assignedUser_bool_exp",
+    "assignedUsers_aggregate": "breakoutRoom_assignedUser_aggregate_bool_exp",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "durationInSeconds": "Int_comparison_exp",
+    "endedAt": "timestamptz_comparison_exp",
+    "freeJoin": "Boolean_comparison_exp",
+    "hasJoined": "Boolean_comparison_exp",
+    "inviteDismissedAt": "timestamptz_comparison_exp",
+    "isDefaultName": "Boolean_comparison_exp",
+    "isLastAssignedRoom": "Boolean_comparison_exp",
+    "isUserCurrentlyInRoom": "Boolean_comparison_exp",
+    "joinURL": "String_comparison_exp",
+    "name": "String_comparison_exp",
+    "participants": "breakoutRoom_participant_bool_exp",
+    "participants_aggregate": "breakoutRoom_participant_aggregate_bool_exp",
+    "sendInvitationToModerators": "Boolean_comparison_exp",
+    "sequence": "numeric_comparison_exp",
+    "shortName": "String_comparison_exp",
+    "showInvitation": "Boolean_comparison_exp",
+    "startedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "activities_aggregate": "breakoutroom_activity_aggregate_order_by",
+    "assignedAt": "order_by",
+    "assignedUsers_aggregate": "breakoutRoom_assignedUser_aggregate_order_by",
+    "breakoutRoomMeetingId": "order_by",
+    "durationInSeconds": "order_by",
+    "endedAt": "order_by",
+    "freeJoin": "order_by",
+    "hasJoined": "order_by",
+    "inviteDismissedAt": "order_by",
+    "isDefaultName": "order_by",
+    "isLastAssignedRoom": "order_by",
+    "isUserCurrentlyInRoom": "order_by",
+    "joinURL": "order_by",
+    "name": "order_by",
+    "participants_aggregate": "breakoutRoom_participant_aggregate_order_by",
+    "sendInvitationToModerators": "order_by",
+    "sequence": "order_by",
+    "shortName": "order_by",
+    "showInvitation": "order_by",
+    "startedAt": "order_by"
+   },
+   "select_column": [
+    "assignedAt",
+    "breakoutRoomMeetingId",
+    "durationInSeconds",
+    "endedAt",
+    "freeJoin",
+    "hasJoined",
+    "inviteDismissedAt",
+    "isDefaultName",
+    "isLastAssignedRoom",
+    "isUserCurrentlyInRoom",
+    "joinURL",
+    "name",
+    "sendInvitationToModerators",
+    "sequence",
+    "shortName",
+    "showInvitation",
+    "startedAt"
+   ],
+   "stream_cursor_value": {
+    "assignedAt": "timestamptz",
+    "breakoutRoomMeetingId": "String",
+    "durationInSeconds": "Int",
+    "endedAt": "timestamptz",
+    "freeJoin": "Boolean",
+    "hasJoined": "Boolean",
+    "inviteDismissedAt": "timestamptz",
+    "isDefaultName": "Boolean",
+    "isLastAssignedRoom": "Boolean",
+    "isUserCurrentlyInRoom": "Boolean",
+    "joinURL": "String",
+    "name": "String",
+    "sendInvitationToModerators": "Boolean",
+    "sequence": "numeric",
+    "shortName": "String",
+    "showInvitation": "Boolean",
+    "startedAt": "timestamptz"
+   }
+  },
+  "breakoutRoom_assignedUser": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_assignedUser_bool_exp!]",
+    "_not": "breakoutRoom_assignedUser_bool_exp",
+    "_or": "[breakoutRoom_assignedUser_bool_exp!]",
+    "assignedAt": "timestamptz_comparison_exp",
+    "hasJoined": "Boolean_comparison_exp",
+    "inviteDismissedAt": "timestamptz_comparison_exp",
+    "isLastAssignedRoom": "Boolean_comparison_exp",
+    "isLastJoinedRoom": "Boolean_comparison_exp",
+    "isUserCurrentlyInRoom": "Boolean_comparison_exp",
+    "joinedAt": "timestamptz_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "assignedAt": "order_by",
+    "hasJoined": "order_by",
+    "inviteDismissedAt": "order_by",
+    "isLastAssignedRoom": "order_by",
+    "isLastJoinedRoom": "order_by",
+    "isUserCurrentlyInRoom": "order_by",
+    "joinedAt": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "assignedAt",
+    "hasJoined",
+    "inviteDismissedAt",
+    "isLastAssignedRoom",
+    "isLastJoinedRoom",
+    "isUserCurrentlyInRoom",
+    "joinedAt",
+    "userId"
+   ],
+   "stream_cursor_value": null
+  },
+  "breakoutRoom_commonProperties": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_commonProperties_bool_exp!]",
+    "_not": "breakoutRoom_commonProperties_bool_exp",
+    "_or": "[breakoutRoom_commonProperties_bool_exp!]",
+    "captureNotes": "Boolean_comparison_exp",
+    "captureSlides": "Boolean_comparison_exp",
+    "durationInSeconds": "Int_comparison_exp",
+    "freeJoin": "Boolean_comparison_exp",
+    "sendInvitationToModerators": "Boolean_comparison_exp",
+    "startedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "captureNotes": "order_by",
+    "captureSlides": "order_by",
+    "durationInSeconds": "order_by",
+    "freeJoin": "order_by",
+    "sendInvitationToModerators": "order_by",
+    "startedAt": "order_by"
+   },
+   "select_column": [
+    "captureNotes",
+    "captureSlides",
+    "durationInSeconds",
+    "freeJoin",
+    "sendInvitationToModerators",
+    "startedAt"
+   ],
+   "stream_cursor_value": {
+    "captureNotes": "Boolean",
+    "captureSlides": "Boolean",
+    "durationInSeconds": "Int",
+    "freeJoin": "Boolean",
+    "sendInvitationToModerators": "Boolean",
+    "startedAt": "timestamptz"
+   }
+  },
+  "breakoutRoom_createdLatest": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_createdLatest_bool_exp!]",
+    "_not": "breakoutRoom_createdLatest_bool_exp",
+    "_or": "[breakoutRoom_createdLatest_bool_exp!]",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "captureNotes": "Boolean_comparison_exp",
+    "captureSlides": "Boolean_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "durationInSeconds": "Int_comparison_exp",
+    "endedAt": "timestamptz_comparison_exp",
+    "freeJoin": "Boolean_comparison_exp",
+    "isDefaultName": "Boolean_comparison_exp",
+    "name": "String_comparison_exp",
+    "sendInvitationToModerators": "Boolean_comparison_exp",
+    "sequence": "numeric_comparison_exp",
+    "shortName": "String_comparison_exp",
+    "startedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "breakoutRoomMeetingId": "order_by",
+    "captureNotes": "order_by",
+    "captureSlides": "order_by",
+    "createdAt": "order_by",
+    "durationInSeconds": "order_by",
+    "endedAt": "order_by",
+    "freeJoin": "order_by",
+    "isDefaultName": "order_by",
+    "name": "order_by",
+    "sendInvitationToModerators": "order_by",
+    "sequence": "order_by",
+    "shortName": "order_by",
+    "startedAt": "order_by"
+   },
+   "select_column": [
+    "breakoutRoomMeetingId",
+    "captureNotes",
+    "captureSlides",
+    "createdAt",
+    "durationInSeconds",
+    "endedAt",
+    "freeJoin",
+    "isDefaultName",
+    "name",
+    "sendInvitationToModerators",
+    "sequence",
+    "shortName",
+    "startedAt"
+   ],
+   "stream_cursor_value": {
+    "breakoutRoomMeetingId": "String",
+    "captureNotes": "Boolean",
+    "captureSlides": "Boolean",
+    "createdAt": "timestamptz",
+    "durationInSeconds": "Int",
+    "endedAt": "timestamptz",
+    "freeJoin": "Boolean",
+    "isDefaultName": "Boolean",
+    "name": "String",
+    "sendInvitationToModerators": "Boolean",
+    "sequence": "numeric",
+    "shortName": "String",
+    "startedAt": "timestamptz"
+   }
+  },
+  "breakoutRoom_lastJoinedRoom": {
+   "bool_exp": null,
+   "order_by": null,
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "breakoutRoom_participant": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_participant_bool_exp!]",
+    "_not": "breakoutRoom_participant_bool_exp",
+    "_or": "[breakoutRoom_participant_bool_exp!]",
+    "activities": "breakoutRoom_user_activity_bool_exp",
+    "activities_aggregate": "breakoutRoom_user_activity_aggregate_bool_exp",
+    "isAudioOnly": "Boolean_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "activities_aggregate": "breakoutRoom_user_activity_aggregate_order_by",
+    "isAudioOnly": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "isAudioOnly",
+    "userId"
+   ],
+   "stream_cursor_value": null
+  },
+  "breakoutRoom_user": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_user_bool_exp!]",
+    "_not": "breakoutRoom_user_bool_exp",
+    "_or": "[breakoutRoom_user_bool_exp!]",
+    "assignedAt": "timestamptz_comparison_exp",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "inviteDismissedAt": "timestamptz_comparison_exp",
+    "joinURL": "String_comparison_exp",
+    "joinedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "assignedAt": "order_by",
+    "breakoutRoomMeetingId": "order_by",
+    "inviteDismissedAt": "order_by",
+    "joinURL": "order_by",
+    "joinedAt": "order_by"
+   },
+   "select_column": [
+    "assignedAt",
+    "breakoutRoomMeetingId",
+    "inviteDismissedAt",
+    "joinURL",
+    "joinedAt"
+   ],
+   "stream_cursor_value": {
+    "assignedAt": "timestamptz",
+    "breakoutRoomMeetingId": "String",
+    "inviteDismissedAt": "timestamptz",
+    "joinURL": "String",
+    "joinedAt": "timestamptz"
+   }
+  },
+  "breakoutRoom_user_activity": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_user_activity_bool_exp!]",
+    "_not": "breakoutRoom_user_activity_bool_exp",
+    "_or": "[breakoutRoom_user_activity_bool_exp!]",
+    "activityName": "String_comparison_exp",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "bucketTime": "timestamptz_comparison_exp",
+    "count": "Int_comparison_exp"
+   },
+   "order_by": {
+    "activityName": "order_by",
+    "breakoutRoomMeetingId": "order_by",
+    "bucketTime": "order_by",
+    "count": "order_by"
+   },
+   "select_column": [
+    "activityName",
+    "breakoutRoomMeetingId",
+    "bucketTime",
+    "count"
+   ],
+   "stream_cursor_value": {
+    "activityName": "String",
+    "breakoutRoomMeetingId": "String",
+    "bucketTime": "timestamptz",
+    "count": "Int"
+   }
+  },
+  "breakoutRoom_user_summary": {
+   "bool_exp": {
+    "_and": "[breakoutRoom_user_summary_bool_exp!]",
+    "_not": "breakoutRoom_user_summary_bool_exp",
+    "_or": "[breakoutRoom_user_summary_bool_exp!]",
+    "totalOfBreakoutRooms": "bigint_comparison_exp",
+    "totalOfIsUserCurrentlyInRoom": "bigint_comparison_exp",
+    "totalOfJoinURL": "bigint_comparison_exp",
+    "totalOfShowInvitation": "bigint_comparison_exp"
+   },
+   "order_by": {
+    "totalOfBreakoutRooms": "order_by",
+    "totalOfIsUserCurrentlyInRoom": "order_by",
+    "totalOfJoinURL": "order_by",
+    "totalOfShowInvitation": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "breakoutroom_activity": {
+   "bool_exp": {
+    "_and": "[breakoutroom_activity_bool_exp!]",
+    "_not": "breakoutroom_activity_bool_exp",
+    "_or": "[breakoutroom_activity_bool_exp!]",
+    "activityName": "String_comparison_exp",
+    "bucketTime": "timestamptz_comparison_exp",
+    "total": "bigint_comparison_exp"
+   },
+   "order_by": {
+    "activityName": "order_by",
+    "bucketTime": "order_by",
+    "total": "order_by"
+   },
+   "select_column": [
+    "activityName",
+    "bucketTime",
+    "total"
+   ],
+   "stream_cursor_value": null
+  },
+  "caption": {
+   "bool_exp": {
+    "_and": "[caption_bool_exp!]",
+    "_not": "caption_bool_exp",
+    "_or": "[caption_bool_exp!]",
+    "captionId": "String_comparison_exp",
+    "captionText": "String_comparison_exp",
+    "captionType": "String_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "locale": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "captionId": "order_by",
+    "captionText": "order_by",
+    "captionType": "order_by",
+    "createdAt": "order_by",
+    "locale": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "captionId",
+    "captionText",
+    "captionType",
+    "createdAt",
+    "locale",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "captionId": "String",
+    "captionText": "String",
+    "captionType": "String",
+    "createdAt": "timestamptz",
+    "locale": "String",
+    "userId": "String"
+   }
+  },
+  "caption_activeLocales": {
+   "bool_exp": {
+    "_and": "[caption_activeLocales_bool_exp!]",
+    "_not": "caption_activeLocales_bool_exp",
+    "_or": "[caption_activeLocales_bool_exp!]",
+    "captionType": "String_comparison_exp",
+    "locale": "String_comparison_exp",
+    "userOwner": "user_ref_bool_exp"
+   },
+   "order_by": {
+    "captionType": "order_by",
+    "locale": "order_by",
+    "userOwner": "user_ref_order_by"
+   },
+   "select_column": [
+    "captionType",
+    "locale"
+   ],
+   "stream_cursor_value": {
+    "captionType": "String",
+    "locale": "String"
+   }
+  },
+  "caption_history": {
+   "bool_exp": {
+    "_and": "[caption_history_bool_exp!]",
+    "_not": "caption_history_bool_exp",
+    "_or": "[caption_history_bool_exp!]",
+    "captionId": "String_comparison_exp",
+    "captionText": "String_comparison_exp",
+    "captionType": "String_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "locale": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "captionId": "order_by",
+    "captionText": "order_by",
+    "captionType": "order_by",
+    "createdAt": "order_by",
+    "locale": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "captionId",
+    "captionText",
+    "captionType",
+    "createdAt",
+    "locale",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "captionId": "String",
+    "captionText": "String",
+    "captionType": "String",
+    "createdAt": "timestamptz",
+    "locale": "String",
+    "userId": "String"
+   }
+  },
+  "chat": {
+   "bool_exp": {
+    "_and": "[chat_bool_exp!]",
+    "_not": "chat_bool_exp",
+    "_or": "[chat_bool_exp!]",
+    "chatId": "String_comparison_exp",
+    "lastMessage": "String_comparison_exp",
+    "lastMessageAt": "timestamptz_comparison_exp",
+    "lastMessageDeletedByName": "String_comparison_exp",
+    "lastSeenAt": "timestamptz_comparison_exp",
+    "participant": "user_ref_bool_exp",
+    "participantId": "String_comparison_exp",
+    "pinnedAt": "timestamptz_comparison_exp",
+    "pinnedBy": "user_ref_bool_exp",
+    "pinnedByUserId": "String_comparison_exp",
+    "pinnedMessageId": "String_comparison_exp",
+    "public": "Boolean_comparison_exp",
+    "totalMessages": "Int_comparison_exp",
+    "totalUnread": "Int_comparison_exp",
+    "visible": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "chatId": "order_by",
+    "lastMessage": "order_by",
+    "lastMessageAt": "order_by",
+    "lastMessageDeletedByName": "order_by",
+    "lastSeenAt": "order_by",
+    "participant": "user_ref_order_by",
+    "participantId": "order_by",
+    "pinnedAt": "order_by",
+    "pinnedBy": "user_ref_order_by",
+    "pinnedByUserId": "order_by",
+    "pinnedMessageId": "order_by",
+    "public": "order_by",
+    "totalMessages": "order_by",
+    "totalUnread": "order_by",
+    "visible": "order_by"
+   },
+   "select_column": [
+    "chatId",
+    "lastMessage",
+    "lastMessageAt",
+    "lastMessageDeletedByName",
+    "lastSeenAt",
+    "participantId",
+    "pinnedAt",
+    "pinnedByUserId",
+    "pinnedMessageId",
+    "public",
+    "totalMessages",
+    "totalUnread",
+    "visible"
+   ],
+   "stream_cursor_value": {
+    "chatId": "String",
+    "lastMessage": "String",
+    "lastMessageAt": "timestamptz",
+    "lastMessageDeletedByName": "String",
+    "lastSeenAt": "timestamptz",
+    "participantId": "String",
+    "pinnedAt": "timestamptz",
+    "pinnedByUserId": "String",
+    "pinnedMessageId": "String",
+    "public": "Boolean",
+    "totalMessages": "Int",
+    "totalUnread": "Int",
+    "visible": "Boolean"
+   }
+  },
+  "chat_message_private": {
+   "bool_exp": {
+    "_and": "[chat_message_private_bool_exp!]",
+    "_not": "chat_message_private_bool_exp",
+    "_or": "[chat_message_private_bool_exp!]",
+    "chatEmphasizedText": "Boolean_comparison_exp",
+    "chatId": "String_comparison_exp",
+    "correlationId": "String_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "deletedAt": "timestamptz_comparison_exp",
+    "deletedBy": "user_ref_bool_exp",
+    "editedAt": "timestamptz_comparison_exp",
+    "message": "String_comparison_exp",
+    "messageAsHtml": "String_comparison_exp",
+    "messageId": "String_comparison_exp",
+    "messageMetadata": "String_comparison_exp",
+    "messageSequence": "Int_comparison_exp",
+    "messageType": "String_comparison_exp",
+    "reactions": "chat_message_reaction_bool_exp",
+    "reactions_aggregate": "chat_message_reaction_aggregate_bool_exp",
+    "recipientHasSeen": "Boolean_comparison_exp",
+    "replyToMessage": "chat_message_private_bool_exp",
+    "senderId": "String_comparison_exp",
+    "senderName": "String_comparison_exp",
+    "senderRole": "String_comparison_exp",
+    "user": "user_ref_bool_exp"
+   },
+   "order_by": {
+    "chatEmphasizedText": "order_by",
+    "chatId": "order_by",
+    "correlationId": "order_by",
+    "createdAt": "order_by",
+    "deletedAt": "order_by",
+    "deletedBy": "user_ref_order_by",
+    "editedAt": "order_by",
+    "message": "order_by",
+    "messageAsHtml": "order_by",
+    "messageId": "order_by",
+    "messageMetadata": "order_by",
+    "messageSequence": "order_by",
+    "messageType": "order_by",
+    "reactions_aggregate": "chat_message_reaction_aggregate_order_by",
+    "recipientHasSeen": "order_by",
+    "replyToMessage": "chat_message_private_order_by",
+    "senderId": "order_by",
+    "senderName": "order_by",
+    "senderRole": "order_by",
+    "user": "user_ref_order_by"
+   },
+   "select_column": [
+    "chatEmphasizedText",
+    "chatId",
+    "correlationId",
+    "createdAt",
+    "deletedAt",
+    "editedAt",
+    "message",
+    "messageAsHtml",
+    "messageId",
+    "messageMetadata",
+    "messageSequence",
+    "messageType",
+    "recipientHasSeen",
+    "senderId",
+    "senderName",
+    "senderRole"
+   ],
+   "stream_cursor_value": {
+    "chatEmphasizedText": "Boolean",
+    "chatId": "String",
+    "correlationId": "String",
+    "createdAt": "timestamptz",
+    "deletedAt": "timestamptz",
+    "editedAt": "timestamptz",
+    "message": "String",
+    "messageAsHtml": "String",
+    "messageId": "String",
+    "messageMetadata": "String",
+    "messageSequence": "Int",
+    "messageType": "String",
+    "recipientHasSeen": "Boolean",
+    "senderId": "String",
+    "senderName": "String",
+    "senderRole": "String"
+   }
+  },
+  "chat_message_public": {
+   "bool_exp": {
+    "_and": "[chat_message_public_bool_exp!]",
+    "_not": "chat_message_public_bool_exp",
+    "_or": "[chat_message_public_bool_exp!]",
+    "chatEmphasizedText": "Boolean_comparison_exp",
+    "chatId": "String_comparison_exp",
+    "correlationId": "String_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "deletedAt": "timestamptz_comparison_exp",
+    "deletedBy": "user_ref_bool_exp",
+    "editedAt": "timestamptz_comparison_exp",
+    "message": "String_comparison_exp",
+    "messageAsHtml": "String_comparison_exp",
+    "messageId": "String_comparison_exp",
+    "messageMetadata": "String_comparison_exp",
+    "messageSequence": "Int_comparison_exp",
+    "messageType": "String_comparison_exp",
+    "reactions": "chat_message_reaction_bool_exp",
+    "reactions_aggregate": "chat_message_reaction_aggregate_bool_exp",
+    "replyToMessage": "chat_message_public_bool_exp",
+    "senderId": "String_comparison_exp",
+    "senderName": "String_comparison_exp",
+    "senderRole": "String_comparison_exp",
+    "user": "user_ref_bool_exp"
+   },
+   "order_by": {
+    "chatEmphasizedText": "order_by",
+    "chatId": "order_by",
+    "correlationId": "order_by",
+    "createdAt": "order_by",
+    "deletedAt": "order_by",
+    "deletedBy": "user_ref_order_by",
+    "editedAt": "order_by",
+    "message": "order_by",
+    "messageAsHtml": "order_by",
+    "messageId": "order_by",
+    "messageMetadata": "order_by",
+    "messageSequence": "order_by",
+    "messageType": "order_by",
+    "reactions_aggregate": "chat_message_reaction_aggregate_order_by",
+    "replyToMessage": "chat_message_public_order_by",
+    "senderId": "order_by",
+    "senderName": "order_by",
+    "senderRole": "order_by",
+    "user": "user_ref_order_by"
+   },
+   "select_column": [
+    "chatEmphasizedText",
+    "chatId",
+    "correlationId",
+    "createdAt",
+    "deletedAt",
+    "editedAt",
+    "message",
+    "messageAsHtml",
+    "messageId",
+    "messageMetadata",
+    "messageSequence",
+    "messageType",
+    "senderId",
+    "senderName",
+    "senderRole"
+   ],
+   "stream_cursor_value": {
+    "chatEmphasizedText": "Boolean",
+    "chatId": "String",
+    "correlationId": "String",
+    "createdAt": "timestamptz",
+    "deletedAt": "timestamptz",
+    "editedAt": "timestamptz",
+    "message": "String",
+    "messageAsHtml": "String",
+    "messageId": "String",
+    "messageMetadata": "String",
+    "messageSequence": "Int",
+    "messageType": "String",
+    "senderId": "String",
+    "senderName": "String",
+    "senderRole": "String"
+   }
+  },
+  "chat_message_reaction": {
+   "bool_exp": {
+    "_and": "[chat_message_reaction_bool_exp!]",
+    "_not": "chat_message_reaction_bool_exp",
+    "_or": "[chat_message_reaction_bool_exp!]",
+    "createdAt": "timestamptz_comparison_exp",
+    "reactionEmoji": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "createdAt": "order_by",
+    "reactionEmoji": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "createdAt",
+    "reactionEmoji",
+    "userId"
+   ],
+   "stream_cursor_value": null
+  },
+  "chat_user": {
+   "bool_exp": {
+    "_and": "[chat_user_bool_exp!]",
+    "_not": "chat_user_bool_exp",
+    "_or": "[chat_user_bool_exp!]",
+    "chatId": "String_comparison_exp",
+    "lastSeenAt": "timestamptz_comparison_exp",
+    "lastTypingAt": "timestamptz_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "chatId": "order_by",
+    "lastSeenAt": "order_by",
+    "lastTypingAt": "order_by",
+    "meetingId": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "chatId",
+    "lastSeenAt",
+    "lastTypingAt",
+    "meetingId",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "chatId": "String",
+    "lastSeenAt": "timestamptz",
+    "lastTypingAt": "timestamptz",
+    "meetingId": "String",
+    "userId": "String"
+   }
+  },
+  "current_time": {
+   "bool_exp": {
+    "_and": "[current_time_bool_exp!]",
+    "_not": "current_time_bool_exp",
+    "_or": "[current_time_bool_exp!]",
+    "currentTimeMillis": "bigint_comparison_exp",
+    "currentTimestamp": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "currentTimeMillis": "order_by",
+    "currentTimestamp": "order_by"
+   },
+   "select_column": [
+    "currentTimeMillis",
+    "currentTimestamp"
+   ],
+   "stream_cursor_value": {
+    "currentTimeMillis": "bigint",
+    "currentTimestamp": "timestamptz"
+   }
+  },
+  "externalVideo": {
+   "bool_exp": {
+    "_and": "[externalVideo_bool_exp!]",
+    "_not": "externalVideo_bool_exp",
+    "_or": "[externalVideo_bool_exp!]",
+    "externalVideoId": "String_comparison_exp",
+    "externalVideoUrl": "String_comparison_exp",
+    "playerCurrentTime": "numeric_comparison_exp",
+    "playerPlaybackRate": "numeric_comparison_exp",
+    "playerPlaying": "Boolean_comparison_exp",
+    "startedSharingAt": "timestamptz_comparison_exp",
+    "stoppedSharingAt": "timestamptz_comparison_exp",
+    "updatedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "externalVideoId": "order_by",
+    "externalVideoUrl": "order_by",
+    "playerCurrentTime": "order_by",
+    "playerPlaybackRate": "order_by",
+    "playerPlaying": "order_by",
+    "startedSharingAt": "order_by",
+    "stoppedSharingAt": "order_by",
+    "updatedAt": "order_by"
+   },
+   "select_column": [
+    "externalVideoId",
+    "externalVideoUrl",
+    "playerCurrentTime",
+    "playerPlaybackRate",
+    "playerPlaying",
+    "startedSharingAt",
+    "stoppedSharingAt",
+    "updatedAt"
+   ],
+   "stream_cursor_value": {
+    "externalVideoId": "String",
+    "externalVideoUrl": "String",
+    "playerCurrentTime": "numeric",
+    "playerPlaybackRate": "numeric",
+    "playerPlaying": "Boolean",
+    "startedSharingAt": "timestamptz",
+    "stoppedSharingAt": "timestamptz",
+    "updatedAt": "timestamptz"
+   }
+  },
+  "layout": {
+   "bool_exp": {
+    "_and": "[layout_bool_exp!]",
+    "_not": "layout_bool_exp",
+    "_or": "[layout_bool_exp!]",
+    "cameraDockAspectRatio": "numeric_comparison_exp",
+    "cameraDockIsResizing": "Boolean_comparison_exp",
+    "cameraDockPlacement": "String_comparison_exp",
+    "cameraWithFocus": "String_comparison_exp",
+    "currentLayoutType": "String_comparison_exp",
+    "presentationMinimized": "Boolean_comparison_exp",
+    "propagateLayout": "Boolean_comparison_exp",
+    "screenshareAsContent": "Boolean_comparison_exp",
+    "setByUserId": "String_comparison_exp",
+    "updatedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "cameraDockAspectRatio": "order_by",
+    "cameraDockIsResizing": "order_by",
+    "cameraDockPlacement": "order_by",
+    "cameraWithFocus": "order_by",
+    "currentLayoutType": "order_by",
+    "presentationMinimized": "order_by",
+    "propagateLayout": "order_by",
+    "screenshareAsContent": "order_by",
+    "setByUserId": "order_by",
+    "updatedAt": "order_by"
+   },
+   "select_column": [
+    "cameraDockAspectRatio",
+    "cameraDockIsResizing",
+    "cameraDockPlacement",
+    "cameraWithFocus",
+    "currentLayoutType",
+    "presentationMinimized",
+    "propagateLayout",
+    "screenshareAsContent",
+    "setByUserId",
+    "updatedAt"
+   ],
+   "stream_cursor_value": {
+    "cameraDockAspectRatio": "numeric",
+    "cameraDockIsResizing": "Boolean",
+    "cameraDockPlacement": "String",
+    "cameraWithFocus": "String",
+    "currentLayoutType": "String",
+    "presentationMinimized": "Boolean",
+    "propagateLayout": "Boolean",
+    "screenshareAsContent": "Boolean",
+    "setByUserId": "String",
+    "updatedAt": "timestamptz"
+   }
+  },
+  "mediaGroup": {
+   "bool_exp": {
+    "_and": "[mediaGroup_bool_exp!]",
+    "_not": "mediaGroup_bool_exp",
+    "_or": "[mediaGroup_bool_exp!]",
+    "createdBy": "String_comparison_exp",
+    "groupId": "String_comparison_exp",
+    "locked": "Boolean_comparison_exp",
+    "mediaType": "String_comparison_exp",
+    "meeting": "meeting_bool_exp",
+    "record": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "createdBy": "order_by",
+    "groupId": "order_by",
+    "locked": "order_by",
+    "mediaType": "order_by",
+    "meeting": "meeting_order_by",
+    "record": "order_by"
+   },
+   "select_column": [
+    "createdBy",
+    "groupId",
+    "locked",
+    "mediaType",
+    "record"
+   ],
+   "stream_cursor_value": {
+    "createdBy": "String",
+    "groupId": "String",
+    "locked": "Boolean",
+    "mediaType": "String",
+    "record": "Boolean"
+   }
+  },
+  "meeting": {
+   "bool_exp": {
+    "_and": "[meeting_bool_exp!]",
+    "_not": "meeting_bool_exp",
+    "_or": "[meeting_bool_exp!]",
+    "audioBridge": "String_comparison_exp",
+    "bannerColor": "String_comparison_exp",
+    "bannerText": "String_comparison_exp",
+    "breakoutPolicies": "meeting_breakoutPolicies_bool_exp",
+    "breakoutRoomsCommonProperties": "breakoutRoom_commonProperties_bool_exp",
+    "cameraBridge": "String_comparison_exp",
+    "clientSettings": "meeting_clientSettings_bool_exp",
+    "componentsFlags": "meeting_componentFlags_bool_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "createdTime": "bigint_comparison_exp",
+    "customDarkLogoUrl": "String_comparison_exp",
+    "customLogoUrl": "String_comparison_exp",
+    "disabledFeatures": "String_array_comparison_exp",
+    "durationInSeconds": "Int_comparison_exp",
+    "endWhenNoModerator": "Boolean_comparison_exp",
+    "endWhenNoModeratorDelayInMinutes": "Int_comparison_exp",
+    "ended": "Boolean_comparison_exp",
+    "endedAt": "timestamptz_comparison_exp",
+    "endedBy": "String_comparison_exp",
+    "endedByUserName": "String_comparison_exp",
+    "endedReasonCode": "String_comparison_exp",
+    "extId": "String_comparison_exp",
+    "externalVideo": "externalVideo_bool_exp",
+    "groups": "meeting_group_bool_exp",
+    "isBreakout": "Boolean_comparison_exp",
+    "layout": "layout_bool_exp",
+    "learningDashboard": "meeting_learningDashboard_bool_exp",
+    "lockSettings": "meeting_lockSettings_bool_exp",
+    "loginUrl": "String_comparison_exp",
+    "logoutUrl": "String_comparison_exp",
+    "maxPinnedCameras": "Int_comparison_exp",
+    "meetingCameraCap": "Int_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "name": "String_comparison_exp",
+    "notifyRecordingAppend": "String_comparison_exp",
+    "notifyRecordingIsOn": "Boolean_comparison_exp",
+    "polls": "poll_bool_exp",
+    "polls_aggregate": "poll_aggregate_bool_exp",
+    "presentationUploadExternalDescription": "String_comparison_exp",
+    "presentationUploadExternalUrl": "String_comparison_exp",
+    "recording": "meeting_recording_bool_exp",
+    "recordingPolicies": "meeting_recordingPolicies_bool_exp",
+    "screenShareBridge": "String_comparison_exp",
+    "screenshare": "screenshare_bool_exp",
+    "timer": "timer_bool_exp",
+    "usersPolicies": "meeting_usersPolicies_bool_exp",
+    "voiceSettings": "meeting_voiceSettings_bool_exp"
+   },
+   "order_by": {
+    "audioBridge": "order_by",
+    "bannerColor": "order_by",
+    "bannerText": "order_by",
+    "breakoutPolicies": "meeting_breakoutPolicies_order_by",
+    "breakoutRoomsCommonProperties": "breakoutRoom_commonProperties_order_by",
+    "cameraBridge": "order_by",
+    "clientSettings": "meeting_clientSettings_order_by",
+    "componentsFlags": "meeting_componentFlags_order_by",
+    "createdAt": "order_by",
+    "createdTime": "order_by",
+    "customDarkLogoUrl": "order_by",
+    "customLogoUrl": "order_by",
+    "disabledFeatures": "order_by",
+    "durationInSeconds": "order_by",
+    "endWhenNoModerator": "order_by",
+    "endWhenNoModeratorDelayInMinutes": "order_by",
+    "ended": "order_by",
+    "endedAt": "order_by",
+    "endedBy": "order_by",
+    "endedByUserName": "order_by",
+    "endedReasonCode": "order_by",
+    "extId": "order_by",
+    "externalVideo": "externalVideo_order_by",
+    "groups_aggregate": "meeting_group_aggregate_order_by",
+    "isBreakout": "order_by",
+    "layout": "layout_order_by",
+    "learningDashboard": "meeting_learningDashboard_order_by",
+    "lockSettings": "meeting_lockSettings_order_by",
+    "loginUrl": "order_by",
+    "logoutUrl": "order_by",
+    "maxPinnedCameras": "order_by",
+    "meetingCameraCap": "order_by",
+    "meetingId": "order_by",
+    "name": "order_by",
+    "notifyRecordingAppend": "order_by",
+    "notifyRecordingIsOn": "order_by",
+    "polls_aggregate": "poll_aggregate_order_by",
+    "presentationUploadExternalDescription": "order_by",
+    "presentationUploadExternalUrl": "order_by",
+    "recording": "meeting_recording_order_by",
+    "recordingPolicies": "meeting_recordingPolicies_order_by",
+    "screenShareBridge": "order_by",
+    "screenshare": "screenshare_order_by",
+    "timer": "timer_order_by",
+    "usersPolicies": "meeting_usersPolicies_order_by",
+    "voiceSettings": "meeting_voiceSettings_order_by"
+   },
+   "select_column": [
+    "audioBridge",
+    "bannerColor",
+    "bannerText",
+    "cameraBridge",
+    "createdAt",
+    "createdTime",
+    "customDarkLogoUrl",
+    "customLogoUrl",
+    "disabledFeatures",
+    "durationInSeconds",
+    "endWhenNoModerator",
+    "endWhenNoModeratorDelayInMinutes",
+    "ended",
+    "endedAt",
+    "endedBy",
+    "endedByUserName",
+    "endedReasonCode",
+    "extId",
+    "isBreakout",
+    "loginUrl",
+    "logoutUrl",
+    "maxPinnedCameras",
+    "meetingCameraCap",
+    "meetingId",
+    "name",
+    "notifyRecordingAppend",
+    "notifyRecordingIsOn",
+    "presentationUploadExternalDescription",
+    "presentationUploadExternalUrl",
+    "screenShareBridge"
+   ],
+   "stream_cursor_value": {
+    "audioBridge": "String",
+    "bannerColor": "String",
+    "bannerText": "String",
+    "cameraBridge": "String",
+    "createdAt": "timestamptz",
+    "createdTime": "bigint",
+    "customDarkLogoUrl": "String",
+    "customLogoUrl": "String",
+    "disabledFeatures": "[String!]",
+    "durationInSeconds": "Int",
+    "endWhenNoModerator": "Boolean",
+    "endWhenNoModeratorDelayInMinutes": "Int",
+    "ended": "Boolean",
+    "endedAt": "timestamptz",
+    "endedBy": "String",
+    "endedByUserName": "String",
+    "endedReasonCode": "String",
+    "extId": "String",
+    "isBreakout": "Boolean",
+    "loginUrl": "String",
+    "logoutUrl": "String",
+    "maxPinnedCameras": "Int",
+    "meetingCameraCap": "Int",
+    "meetingId": "String",
+    "name": "String",
+    "notifyRecordingAppend": "String",
+    "notifyRecordingIsOn": "Boolean",
+    "presentationUploadExternalDescription": "String",
+    "presentationUploadExternalUrl": "String",
+    "screenShareBridge": "String"
+   }
+  },
+  "meeting_breakoutPolicies": {
+   "bool_exp": {
+    "_and": "[meeting_breakoutPolicies_bool_exp!]",
+    "_not": "meeting_breakoutPolicies_bool_exp",
+    "_or": "[meeting_breakoutPolicies_bool_exp!]",
+    "breakoutRooms": "String_array_comparison_exp",
+    "captureNotes": "Boolean_comparison_exp",
+    "captureNotesFilename": "String_comparison_exp",
+    "captureSlides": "Boolean_comparison_exp",
+    "captureSlidesFilename": "String_comparison_exp",
+    "freeJoin": "Boolean_comparison_exp",
+    "parentMeetingId": "String_comparison_exp",
+    "privateChatEnabled": "Boolean_comparison_exp",
+    "record": "Boolean_comparison_exp",
+    "sequence": "Int_comparison_exp"
+   },
+   "order_by": {
+    "breakoutRooms": "order_by",
+    "captureNotes": "order_by",
+    "captureNotesFilename": "order_by",
+    "captureSlides": "order_by",
+    "captureSlidesFilename": "order_by",
+    "freeJoin": "order_by",
+    "parentMeetingId": "order_by",
+    "privateChatEnabled": "order_by",
+    "record": "order_by",
+    "sequence": "order_by"
+   },
+   "select_column": [
+    "breakoutRooms",
+    "captureNotes",
+    "captureNotesFilename",
+    "captureSlides",
+    "captureSlidesFilename",
+    "freeJoin",
+    "parentMeetingId",
+    "privateChatEnabled",
+    "record",
+    "sequence"
+   ],
+   "stream_cursor_value": {
+    "breakoutRooms": "[String!]",
+    "captureNotes": "Boolean",
+    "captureNotesFilename": "String",
+    "captureSlides": "Boolean",
+    "captureSlidesFilename": "String",
+    "freeJoin": "Boolean",
+    "parentMeetingId": "String",
+    "privateChatEnabled": "Boolean",
+    "record": "Boolean",
+    "sequence": "Int"
+   }
+  },
+  "meeting_clientPluginSettings": {
+   "bool_exp": {
+    "_and": "[meeting_clientPluginSettings_bool_exp!]",
+    "_not": "meeting_clientPluginSettings_bool_exp",
+    "_or": "[meeting_clientPluginSettings_bool_exp!]",
+    "name": "String_comparison_exp",
+    "settings": "jsonb_comparison_exp"
+   },
+   "order_by": {
+    "name": "order_by",
+    "settings": "order_by"
+   },
+   "select_column": [
+    "name",
+    "settings"
+   ],
+   "stream_cursor_value": {
+    "name": "String",
+    "settings": "jsonb"
+   }
+  },
+  "meeting_clientSettings": {
+   "bool_exp": {
+    "_and": "[meeting_clientSettings_bool_exp!]",
+    "_not": "meeting_clientSettings_bool_exp",
+    "_or": "[meeting_clientSettings_bool_exp!]",
+    "clientSettingsJson": "jsonb_comparison_exp"
+   },
+   "order_by": {
+    "clientSettingsJson": "order_by"
+   },
+   "select_column": [
+    "clientSettingsJson"
+   ],
+   "stream_cursor_value": {
+    "clientSettingsJson": "jsonb"
+   }
+  },
+  "meeting_componentFlags": {
+   "bool_exp": {
+    "_and": "[meeting_componentFlags_bool_exp!]",
+    "_not": "meeting_componentFlags_bool_exp",
+    "_or": "[meeting_componentFlags_bool_exp!]",
+    "hasBreakoutRoom": "Boolean_comparison_exp",
+    "hasCameraAsContent": "Boolean_comparison_exp",
+    "hasCaption": "Boolean_comparison_exp",
+    "hasCurrentPresentation": "Boolean_comparison_exp",
+    "hasExternalVideo": "Boolean_comparison_exp",
+    "hasPoll": "Boolean_comparison_exp",
+    "hasScreenshare": "Boolean_comparison_exp",
+    "hasScreenshareAsContent": "Boolean_comparison_exp",
+    "hasSharedNotes": "Boolean_comparison_exp",
+    "hasTimer": "Boolean_comparison_exp",
+    "isSharedNotesPinned": "Boolean_comparison_exp",
+    "showRemainingTime": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "hasBreakoutRoom": "order_by",
+    "hasCameraAsContent": "order_by",
+    "hasCaption": "order_by",
+    "hasCurrentPresentation": "order_by",
+    "hasExternalVideo": "order_by",
+    "hasPoll": "order_by",
+    "hasScreenshare": "order_by",
+    "hasScreenshareAsContent": "order_by",
+    "hasSharedNotes": "order_by",
+    "hasTimer": "order_by",
+    "isSharedNotesPinned": "order_by",
+    "showRemainingTime": "order_by"
+   },
+   "select_column": [
+    "hasBreakoutRoom",
+    "hasCameraAsContent",
+    "hasCaption",
+    "hasCurrentPresentation",
+    "hasExternalVideo",
+    "hasPoll",
+    "hasScreenshare",
+    "hasScreenshareAsContent",
+    "hasSharedNotes",
+    "hasTimer",
+    "isSharedNotesPinned",
+    "showRemainingTime"
+   ],
+   "stream_cursor_value": {
+    "hasBreakoutRoom": "Boolean",
+    "hasCameraAsContent": "Boolean",
+    "hasCaption": "Boolean",
+    "hasCurrentPresentation": "Boolean",
+    "hasExternalVideo": "Boolean",
+    "hasPoll": "Boolean",
+    "hasScreenshare": "Boolean",
+    "hasScreenshareAsContent": "Boolean",
+    "hasSharedNotes": "Boolean",
+    "hasTimer": "Boolean",
+    "isSharedNotesPinned": "Boolean",
+    "showRemainingTime": "Boolean"
+   }
+  },
+  "meeting_group": {
+   "bool_exp": {
+    "_and": "[meeting_group_bool_exp!]",
+    "_not": "meeting_group_bool_exp",
+    "_or": "[meeting_group_bool_exp!]",
+    "groupId": "String_comparison_exp",
+    "groupIndex": "Int_comparison_exp",
+    "name": "String_comparison_exp",
+    "usersExtId": "String_array_comparison_exp"
+   },
+   "order_by": {
+    "groupId": "order_by",
+    "groupIndex": "order_by",
+    "name": "order_by",
+    "usersExtId": "order_by"
+   },
+   "select_column": [
+    "groupId",
+    "groupIndex",
+    "name",
+    "usersExtId"
+   ],
+   "stream_cursor_value": {
+    "groupId": "String",
+    "groupIndex": "Int",
+    "name": "String",
+    "usersExtId": "[String!]"
+   }
+  },
+  "meeting_learningDashboard": {
+   "bool_exp": {
+    "_and": "[meeting_learningDashboard_bool_exp!]",
+    "_not": "meeting_learningDashboard_bool_exp",
+    "_or": "[meeting_learningDashboard_bool_exp!]",
+    "learningDashboardAccessToken": "String_comparison_exp"
+   },
+   "order_by": {
+    "learningDashboardAccessToken": "order_by"
+   },
+   "select_column": [
+    "learningDashboardAccessToken"
+   ],
+   "stream_cursor_value": {
+    "learningDashboardAccessToken": "String"
+   }
+  },
+  "meeting_lockSettings": {
+   "bool_exp": {
+    "_and": "[meeting_lockSettings_bool_exp!]",
+    "_not": "meeting_lockSettings_bool_exp",
+    "_or": "[meeting_lockSettings_bool_exp!]",
+    "disableCam": "Boolean_comparison_exp",
+    "disableMic": "Boolean_comparison_exp",
+    "disableNotes": "Boolean_comparison_exp",
+    "disablePrivateChat": "Boolean_comparison_exp",
+    "disablePublicChat": "Boolean_comparison_exp",
+    "hasActiveLockSetting": "Boolean_comparison_exp",
+    "hideUserList": "Boolean_comparison_exp",
+    "hideViewersAnnotation": "Boolean_comparison_exp",
+    "hideViewersCursor": "Boolean_comparison_exp",
+    "lockOnJoin": "Boolean_comparison_exp",
+    "lockOnJoinConfigurable": "Boolean_comparison_exp",
+    "presenterPolicy": "String_comparison_exp",
+    "webcamsOnlyForModerator": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "disableCam": "order_by",
+    "disableMic": "order_by",
+    "disableNotes": "order_by",
+    "disablePrivateChat": "order_by",
+    "disablePublicChat": "order_by",
+    "hasActiveLockSetting": "order_by",
+    "hideUserList": "order_by",
+    "hideViewersAnnotation": "order_by",
+    "hideViewersCursor": "order_by",
+    "lockOnJoin": "order_by",
+    "lockOnJoinConfigurable": "order_by",
+    "presenterPolicy": "order_by",
+    "webcamsOnlyForModerator": "order_by"
+   },
+   "select_column": [
+    "disableCam",
+    "disableMic",
+    "disableNotes",
+    "disablePrivateChat",
+    "disablePublicChat",
+    "hasActiveLockSetting",
+    "hideUserList",
+    "hideViewersAnnotation",
+    "hideViewersCursor",
+    "lockOnJoin",
+    "lockOnJoinConfigurable",
+    "presenterPolicy",
+    "webcamsOnlyForModerator"
+   ],
+   "stream_cursor_value": {
+    "disableCam": "Boolean",
+    "disableMic": "Boolean",
+    "disableNotes": "Boolean",
+    "disablePrivateChat": "Boolean",
+    "disablePublicChat": "Boolean",
+    "hasActiveLockSetting": "Boolean",
+    "hideUserList": "Boolean",
+    "hideViewersAnnotation": "Boolean",
+    "hideViewersCursor": "Boolean",
+    "lockOnJoin": "Boolean",
+    "lockOnJoinConfigurable": "Boolean",
+    "presenterPolicy": "String",
+    "webcamsOnlyForModerator": "Boolean"
+   }
+  },
+  "meeting_recording": {
+   "bool_exp": {
+    "_and": "[meeting_recording_bool_exp!]",
+    "_not": "meeting_recording_bool_exp",
+    "_or": "[meeting_recording_bool_exp!]",
+    "isRecording": "Boolean_comparison_exp",
+    "previousRecordedTimeInSeconds": "bigint_comparison_exp",
+    "startedAt": "timestamptz_comparison_exp",
+    "startedBy": "String_comparison_exp",
+    "stoppedAt": "timestamptz_comparison_exp",
+    "stoppedBy": "String_comparison_exp"
+   },
+   "order_by": {
+    "isRecording": "order_by",
+    "previousRecordedTimeInSeconds": "order_by",
+    "startedAt": "order_by",
+    "startedBy": "order_by",
+    "stoppedAt": "order_by",
+    "stoppedBy": "order_by"
+   },
+   "select_column": [
+    "isRecording",
+    "previousRecordedTimeInSeconds",
+    "startedAt",
+    "startedBy",
+    "stoppedAt",
+    "stoppedBy"
+   ],
+   "stream_cursor_value": {
+    "isRecording": "Boolean",
+    "previousRecordedTimeInSeconds": "bigint",
+    "startedAt": "timestamptz",
+    "startedBy": "String",
+    "stoppedAt": "timestamptz",
+    "stoppedBy": "String"
+   }
+  },
+  "meeting_recordingPolicies": {
+   "bool_exp": {
+    "_and": "[meeting_recordingPolicies_bool_exp!]",
+    "_not": "meeting_recordingPolicies_bool_exp",
+    "_or": "[meeting_recordingPolicies_bool_exp!]",
+    "allowStartStopRecording": "Boolean_comparison_exp",
+    "autoStartRecording": "Boolean_comparison_exp",
+    "keepEvents": "Boolean_comparison_exp",
+    "record": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "allowStartStopRecording": "order_by",
+    "autoStartRecording": "order_by",
+    "keepEvents": "order_by",
+    "record": "order_by"
+   },
+   "select_column": [
+    "allowStartStopRecording",
+    "autoStartRecording",
+    "keepEvents",
+    "record"
+   ],
+   "stream_cursor_value": {
+    "allowStartStopRecording": "Boolean",
+    "autoStartRecording": "Boolean",
+    "keepEvents": "Boolean",
+    "record": "Boolean"
+   }
+  },
+  "meeting_usersPolicies": {
+   "bool_exp": {
+    "_and": "[meeting_usersPolicies_bool_exp!]",
+    "_not": "meeting_usersPolicies_bool_exp",
+    "_or": "[meeting_usersPolicies_bool_exp!]",
+    "allowModsToEjectCameras": "Boolean_comparison_exp",
+    "allowModsToUnmuteUsers": "Boolean_comparison_exp",
+    "allowPromoteGuestToModerator": "Boolean_comparison_exp",
+    "authenticatedGuest": "Boolean_comparison_exp",
+    "guestLobbyMessage": "String_comparison_exp",
+    "guestPolicy": "String_comparison_exp",
+    "maxUserConcurrentAccesses": "Int_comparison_exp",
+    "maxUsers": "Int_comparison_exp",
+    "meetingLayout": "String_comparison_exp",
+    "moderatorsCanMuteAudio": "Boolean_comparison_exp",
+    "moderatorsCanUnmuteAudio": "Boolean_comparison_exp",
+    "multiUserWhiteboardEnabled": "Boolean_comparison_exp",
+    "requireUserConsentBeforeUnmuting": "Boolean_comparison_exp",
+    "userCameraCap": "Int_comparison_exp",
+    "webcamsOnlyForModerator": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "allowModsToEjectCameras": "order_by",
+    "allowModsToUnmuteUsers": "order_by",
+    "allowPromoteGuestToModerator": "order_by",
+    "authenticatedGuest": "order_by",
+    "guestLobbyMessage": "order_by",
+    "guestPolicy": "order_by",
+    "maxUserConcurrentAccesses": "order_by",
+    "maxUsers": "order_by",
+    "meetingLayout": "order_by",
+    "moderatorsCanMuteAudio": "order_by",
+    "moderatorsCanUnmuteAudio": "order_by",
+    "multiUserWhiteboardEnabled": "order_by",
+    "requireUserConsentBeforeUnmuting": "order_by",
+    "userCameraCap": "order_by",
+    "webcamsOnlyForModerator": "order_by"
+   },
+   "select_column": [
+    "allowModsToEjectCameras",
+    "allowModsToUnmuteUsers",
+    "allowPromoteGuestToModerator",
+    "authenticatedGuest",
+    "guestLobbyMessage",
+    "guestPolicy",
+    "maxUserConcurrentAccesses",
+    "maxUsers",
+    "meetingLayout",
+    "moderatorsCanMuteAudio",
+    "moderatorsCanUnmuteAudio",
+    "multiUserWhiteboardEnabled",
+    "requireUserConsentBeforeUnmuting",
+    "userCameraCap",
+    "webcamsOnlyForModerator"
+   ],
+   "stream_cursor_value": {
+    "allowModsToEjectCameras": "Boolean",
+    "allowModsToUnmuteUsers": "Boolean",
+    "allowPromoteGuestToModerator": "Boolean",
+    "authenticatedGuest": "Boolean",
+    "guestLobbyMessage": "String",
+    "guestPolicy": "String",
+    "maxUserConcurrentAccesses": "Int",
+    "maxUsers": "Int",
+    "meetingLayout": "String",
+    "moderatorsCanMuteAudio": "Boolean",
+    "moderatorsCanUnmuteAudio": "Boolean",
+    "multiUserWhiteboardEnabled": "Boolean",
+    "requireUserConsentBeforeUnmuting": "Boolean",
+    "userCameraCap": "Int",
+    "webcamsOnlyForModerator": "Boolean"
+   }
+  },
+  "meeting_voiceSettings": {
+   "bool_exp": {
+    "_and": "[meeting_voiceSettings_bool_exp!]",
+    "_not": "meeting_voiceSettings_bool_exp",
+    "_or": "[meeting_voiceSettings_bool_exp!]",
+    "dialNumber": "String_comparison_exp",
+    "muteOnStart": "Boolean_comparison_exp",
+    "telVoice": "String_comparison_exp",
+    "voiceConf": "String_comparison_exp"
+   },
+   "order_by": {
+    "dialNumber": "order_by",
+    "muteOnStart": "order_by",
+    "telVoice": "order_by",
+    "voiceConf": "order_by"
+   },
+   "select_column": [
+    "dialNumber",
+    "muteOnStart",
+    "telVoice",
+    "voiceConf"
+   ],
+   "stream_cursor_value": {
+    "dialNumber": "String",
+    "muteOnStart": "Boolean",
+    "telVoice": "String",
+    "voiceConf": "String"
+   }
+  },
+  "notification": {
+   "bool_exp": {
+    "_and": "[notification_bool_exp!]",
+    "_not": "notification_bool_exp",
+    "_or": "[notification_bool_exp!]",
+    "createdAt": "timestamptz_comparison_exp",
+    "icon": "String_comparison_exp",
+    "isSingleUserNotification": "Boolean_comparison_exp",
+    "messageDescription": "String_comparison_exp",
+    "messageId": "String_comparison_exp",
+    "messageValues": "jsonb_comparison_exp",
+    "notificationType": "String_comparison_exp",
+    "role": "String_comparison_exp"
+   },
+   "order_by": {
+    "createdAt": "order_by",
+    "icon": "order_by",
+    "isSingleUserNotification": "order_by",
+    "messageDescription": "order_by",
+    "messageId": "order_by",
+    "messageValues": "order_by",
+    "notificationType": "order_by",
+    "role": "order_by"
+   },
+   "select_column": [
+    "createdAt",
+    "icon",
+    "isSingleUserNotification",
+    "messageDescription",
+    "messageId",
+    "messageValues",
+    "notificationType",
+    "role"
+   ],
+   "stream_cursor_value": {
+    "createdAt": "timestamptz",
+    "icon": "String",
+    "isSingleUserNotification": "Boolean",
+    "messageDescription": "String",
+    "messageId": "String",
+    "messageValues": "jsonb",
+    "notificationType": "String",
+    "role": "String"
+   }
+  },
+  "plugin": {
+   "bool_exp": {
+    "_and": "[plugin_bool_exp!]",
+    "_not": "plugin_bool_exp",
+    "_or": "[plugin_bool_exp!]",
+    "javascriptEntrypointIntegrity": "String_comparison_exp",
+    "javascriptEntrypointUrl": "String_comparison_exp",
+    "loadFailureReason": "String_comparison_exp",
+    "loadFailureSource": "String_comparison_exp",
+    "localesBaseUrl": "String_comparison_exp",
+    "loggerSettings": "jsonb_comparison_exp",
+    "name": "String_comparison_exp"
+   },
+   "order_by": {
+    "javascriptEntrypointIntegrity": "order_by",
+    "javascriptEntrypointUrl": "order_by",
+    "loadFailureReason": "order_by",
+    "loadFailureSource": "order_by",
+    "localesBaseUrl": "order_by",
+    "loggerSettings": "order_by",
+    "name": "order_by"
+   },
+   "select_column": [
+    "javascriptEntrypointIntegrity",
+    "javascriptEntrypointUrl",
+    "loadFailureReason",
+    "loadFailureSource",
+    "localesBaseUrl",
+    "loggerSettings",
+    "name"
+   ],
+   "stream_cursor_value": {
+    "javascriptEntrypointIntegrity": "String",
+    "javascriptEntrypointUrl": "String",
+    "loadFailureReason": "String",
+    "loadFailureSource": "String",
+    "localesBaseUrl": "String",
+    "loggerSettings": "jsonb",
+    "name": "String"
+   }
+  },
+  "pluginDataChannelEntry_private": {
+   "bool_exp": {
+    "_and": "[pluginDataChannelEntry_private_bool_exp!]",
+    "_not": "pluginDataChannelEntry_private_bool_exp",
+    "_or": "[pluginDataChannelEntry_private_bool_exp!]",
+    "channelName": "String_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "createdBy": "String_comparison_exp",
+    "creator": "user_ref_bool_exp",
+    "entryId": "String_comparison_exp",
+    "payloadJson": "jsonb_comparison_exp",
+    "pluginName": "String_comparison_exp",
+    "subChannelName": "String_comparison_exp",
+    "toRoles": "String_array_comparison_exp",
+    "updatedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "channelName": "order_by",
+    "createdAt": "order_by",
+    "createdBy": "order_by",
+    "creator": "user_ref_order_by",
+    "entryId": "order_by",
+    "payloadJson": "order_by",
+    "pluginName": "order_by",
+    "subChannelName": "order_by",
+    "toRoles": "order_by",
+    "updatedAt": "order_by"
+   },
+   "select_column": [
+    "channelName",
+    "createdAt",
+    "createdBy",
+    "entryId",
+    "payloadJson",
+    "pluginName",
+    "subChannelName",
+    "toRoles",
+    "updatedAt"
+   ],
+   "stream_cursor_value": {
+    "channelName": "String",
+    "createdAt": "timestamptz",
+    "createdBy": "String",
+    "entryId": "String",
+    "payloadJson": "jsonb",
+    "pluginName": "String",
+    "subChannelName": "String",
+    "toRoles": "[String!]",
+    "updatedAt": "timestamptz"
+   }
+  },
+  "pluginDataChannelEntry_public": {
+   "bool_exp": {
+    "_and": "[pluginDataChannelEntry_public_bool_exp!]",
+    "_not": "pluginDataChannelEntry_public_bool_exp",
+    "_or": "[pluginDataChannelEntry_public_bool_exp!]",
+    "channelName": "String_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "createdBy": "String_comparison_exp",
+    "entryId": "String_comparison_exp",
+    "payloadJson": "jsonb_comparison_exp",
+    "pluginName": "String_comparison_exp",
+    "subChannelName": "String_comparison_exp",
+    "toRoles": "String_array_comparison_exp",
+    "updatedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "channelName": "order_by",
+    "createdAt": "order_by",
+    "createdBy": "order_by",
+    "entryId": "order_by",
+    "payloadJson": "order_by",
+    "pluginName": "order_by",
+    "subChannelName": "order_by",
+    "toRoles": "order_by",
+    "updatedAt": "order_by"
+   },
+   "select_column": [
+    "channelName",
+    "createdAt",
+    "createdBy",
+    "entryId",
+    "payloadJson",
+    "pluginName",
+    "subChannelName",
+    "toRoles",
+    "updatedAt"
+   ],
+   "stream_cursor_value": {
+    "channelName": "String",
+    "createdAt": "timestamptz",
+    "createdBy": "String",
+    "entryId": "String",
+    "payloadJson": "jsonb",
+    "pluginName": "String",
+    "subChannelName": "String",
+    "toRoles": "[String!]",
+    "updatedAt": "timestamptz"
+   }
+  },
+  "poll": {
+   "bool_exp": {
+    "_and": "[poll_bool_exp!]",
+    "_not": "poll_bool_exp",
+    "_or": "[poll_bool_exp!]",
+    "createdAt": "timestamptz_comparison_exp",
+    "ended": "Boolean_comparison_exp",
+    "multipleResponses": "Boolean_comparison_exp",
+    "numResponders": "Int_comparison_exp",
+    "options": "poll_option_bool_exp",
+    "options_aggregate": "poll_option_aggregate_bool_exp",
+    "ownerId": "String_comparison_exp",
+    "pollId": "String_comparison_exp",
+    "published": "Boolean_comparison_exp",
+    "publishedAt": "timestamptz_comparison_exp",
+    "publishedShowingAnswer": "Boolean_comparison_exp",
+    "questionText": "String_comparison_exp",
+    "quiz": "Boolean_comparison_exp",
+    "responses": "poll_response_bool_exp",
+    "responses_aggregate": "poll_response_aggregate_bool_exp",
+    "secret": "Boolean_comparison_exp",
+    "type": "String_comparison_exp",
+    "userCurrent": "pollUserCurrent_bool_exp",
+    "users": "poll_user_bool_exp",
+    "users_aggregate": "poll_user_aggregate_bool_exp"
+   },
+   "order_by": {
+    "createdAt": "order_by",
+    "ended": "order_by",
+    "multipleResponses": "order_by",
+    "numResponders": "order_by",
+    "options_aggregate": "poll_option_aggregate_order_by",
+    "ownerId": "order_by",
+    "pollId": "order_by",
+    "published": "order_by",
+    "publishedAt": "order_by",
+    "publishedShowingAnswer": "order_by",
+    "questionText": "order_by",
+    "quiz": "order_by",
+    "responses_aggregate": "poll_response_aggregate_order_by",
+    "secret": "order_by",
+    "type": "order_by",
+    "userCurrent": "pollUserCurrent_order_by",
+    "users_aggregate": "poll_user_aggregate_order_by"
+   },
+   "select_column": [
+    "createdAt",
+    "ended",
+    "multipleResponses",
+    "numResponders",
+    "ownerId",
+    "pollId",
+    "published",
+    "publishedAt",
+    "publishedShowingAnswer",
+    "questionText",
+    "quiz",
+    "secret",
+    "type"
+   ],
+   "stream_cursor_value": {
+    "createdAt": "timestamptz",
+    "ended": "Boolean",
+    "multipleResponses": "Boolean",
+    "numResponders": "Int",
+    "ownerId": "String",
+    "pollId": "String",
+    "published": "Boolean",
+    "publishedAt": "timestamptz",
+    "publishedShowingAnswer": "Boolean",
+    "questionText": "String",
+    "quiz": "Boolean",
+    "secret": "Boolean",
+    "type": "String"
+   }
+  },
+  "pollUserCurrent": {
+   "bool_exp": {
+    "_and": "[pollUserCurrent_bool_exp!]",
+    "_not": "pollUserCurrent_bool_exp",
+    "_or": "[pollUserCurrent_bool_exp!]",
+    "responded": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "responded": "order_by"
+   },
+   "select_column": [
+    "responded"
+   ],
+   "stream_cursor_value": {
+    "responded": "Boolean"
+   }
+  },
+  "poll_option": {
+   "bool_exp": {
+    "_and": "[poll_option_bool_exp!]",
+    "_not": "poll_option_bool_exp",
+    "_or": "[poll_option_bool_exp!]",
+    "optionDesc": "String_comparison_exp",
+    "optionId": "Int_comparison_exp",
+    "pollId": "String_comparison_exp"
+   },
+   "order_by": {
+    "optionDesc": "order_by",
+    "optionId": "order_by",
+    "pollId": "order_by"
+   },
+   "select_column": [
+    "optionDesc",
+    "optionId",
+    "pollId"
+   ],
+   "stream_cursor_value": {
+    "optionDesc": "String",
+    "optionId": "Int",
+    "pollId": "String"
+   }
+  },
+  "poll_response": {
+   "bool_exp": {
+    "_and": "[poll_response_bool_exp!]",
+    "_not": "poll_response_bool_exp",
+    "_or": "[poll_response_bool_exp!]",
+    "correctOption": "Boolean_comparison_exp",
+    "optionDesc": "String_comparison_exp",
+    "optionId": "Int_comparison_exp",
+    "optionResponsesCount": "bigint_comparison_exp",
+    "pollId": "String_comparison_exp",
+    "pollResponsesCount": "numeric_comparison_exp",
+    "questionText": "String_comparison_exp",
+    "type": "String_comparison_exp"
+   },
+   "order_by": {
+    "correctOption": "order_by",
+    "optionDesc": "order_by",
+    "optionId": "order_by",
+    "optionResponsesCount": "order_by",
+    "pollId": "order_by",
+    "pollResponsesCount": "order_by",
+    "questionText": "order_by",
+    "type": "order_by"
+   },
+   "select_column": [
+    "correctOption",
+    "optionDesc",
+    "optionId",
+    "optionResponsesCount",
+    "pollId",
+    "pollResponsesCount",
+    "questionText",
+    "type"
+   ],
+   "stream_cursor_value": {
+    "correctOption": "Boolean",
+    "optionDesc": "String",
+    "optionId": "Int",
+    "optionResponsesCount": "bigint",
+    "pollId": "String",
+    "pollResponsesCount": "numeric",
+    "questionText": "String",
+    "type": "String"
+   }
+  },
+  "poll_user": {
+   "bool_exp": {
+    "_and": "[poll_user_bool_exp!]",
+    "_not": "poll_user_bool_exp",
+    "_or": "[poll_user_bool_exp!]",
+    "optionDescIds": "String_array_comparison_exp",
+    "optionIds": "Int_array_comparison_exp",
+    "pollId": "String_comparison_exp",
+    "questionText": "String_comparison_exp",
+    "responded": "Boolean_comparison_exp",
+    "type": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "optionDescIds": "order_by",
+    "optionIds": "order_by",
+    "pollId": "order_by",
+    "questionText": "order_by",
+    "responded": "order_by",
+    "type": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "optionDescIds",
+    "optionIds",
+    "pollId",
+    "questionText",
+    "responded",
+    "type",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "optionDescIds": "[String!]",
+    "optionIds": "[Int!]",
+    "pollId": "String",
+    "questionText": "String",
+    "responded": "Boolean",
+    "type": "String",
+    "userId": "String"
+   }
+  },
+  "pres_annotation_curr": {
+   "bool_exp": {
+    "_and": "[pres_annotation_curr_bool_exp!]",
+    "_not": "pres_annotation_curr_bool_exp",
+    "_or": "[pres_annotation_curr_bool_exp!]",
+    "annotationId": "String_comparison_exp",
+    "annotationInfo": "String_comparison_exp",
+    "lastUpdatedAt": "timestamptz_comparison_exp",
+    "pageId": "String_comparison_exp",
+    "presentationId": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "annotationId": "order_by",
+    "annotationInfo": "order_by",
+    "lastUpdatedAt": "order_by",
+    "pageId": "order_by",
+    "presentationId": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "annotationId",
+    "annotationInfo",
+    "lastUpdatedAt",
+    "pageId",
+    "presentationId",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "annotationId": "String",
+    "annotationInfo": "String",
+    "lastUpdatedAt": "timestamptz",
+    "pageId": "String",
+    "presentationId": "String",
+    "userId": "String"
+   }
+  },
+  "pres_annotation_history_curr": {
+   "bool_exp": {
+    "_and": "[pres_annotation_history_curr_bool_exp!]",
+    "_not": "pres_annotation_history_curr_bool_exp",
+    "_or": "[pres_annotation_history_curr_bool_exp!]",
+    "annotationId": "String_comparison_exp",
+    "annotationInfo": "jsonb_comparison_exp",
+    "pageId": "String_comparison_exp",
+    "presentationId": "String_comparison_exp",
+    "updatedAt": "timestamptz_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "annotationId": "order_by",
+    "annotationInfo": "order_by",
+    "pageId": "order_by",
+    "presentationId": "order_by",
+    "updatedAt": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "annotationId",
+    "annotationInfo",
+    "pageId",
+    "presentationId",
+    "updatedAt",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "annotationId": "String",
+    "annotationInfo": "jsonb",
+    "pageId": "String",
+    "presentationId": "String",
+    "updatedAt": "timestamptz",
+    "userId": "String"
+   }
+  },
+  "pres_page": {
+   "bool_exp": {
+    "_and": "[pres_page_bool_exp!]",
+    "_not": "pres_page_bool_exp",
+    "_or": "[pres_page_bool_exp!]",
+    "content": "String_comparison_exp",
+    "fitToWidth": "Boolean_comparison_exp",
+    "height": "numeric_comparison_exp",
+    "heightRatio": "numeric_comparison_exp",
+    "infiniteWhiteboard": "Boolean_comparison_exp",
+    "isCurrentPage": "Boolean_comparison_exp",
+    "num": "Int_comparison_exp",
+    "pageId": "String_comparison_exp",
+    "presentation": "pres_presentation_bool_exp",
+    "presentationId": "String_comparison_exp",
+    "scaledHeight": "numeric_comparison_exp",
+    "scaledViewBoxHeight": "numeric_comparison_exp",
+    "scaledViewBoxWidth": "numeric_comparison_exp",
+    "scaledWidth": "numeric_comparison_exp",
+    "slideRevealed": "Boolean_comparison_exp",
+    "urlsJson": "jsonb_comparison_exp",
+    "viewBoxHeight": "numeric_comparison_exp",
+    "viewBoxWidth": "numeric_comparison_exp",
+    "width": "numeric_comparison_exp",
+    "widthRatio": "numeric_comparison_exp",
+    "xOffset": "numeric_comparison_exp",
+    "yOffset": "numeric_comparison_exp"
+   },
+   "order_by": {
+    "content": "order_by",
+    "fitToWidth": "order_by",
+    "height": "order_by",
+    "heightRatio": "order_by",
+    "infiniteWhiteboard": "order_by",
+    "isCurrentPage": "order_by",
+    "num": "order_by",
+    "pageId": "order_by",
+    "presentation": "pres_presentation_order_by",
+    "presentationId": "order_by",
+    "scaledHeight": "order_by",
+    "scaledViewBoxHeight": "order_by",
+    "scaledViewBoxWidth": "order_by",
+    "scaledWidth": "order_by",
+    "slideRevealed": "order_by",
+    "urlsJson": "order_by",
+    "viewBoxHeight": "order_by",
+    "viewBoxWidth": "order_by",
+    "width": "order_by",
+    "widthRatio": "order_by",
+    "xOffset": "order_by",
+    "yOffset": "order_by"
+   },
+   "select_column": [
+    "content",
+    "fitToWidth",
+    "height",
+    "heightRatio",
+    "infiniteWhiteboard",
+    "isCurrentPage",
+    "num",
+    "pageId",
+    "presentationId",
+    "scaledHeight",
+    "scaledViewBoxHeight",
+    "scaledViewBoxWidth",
+    "scaledWidth",
+    "slideRevealed",
+    "urlsJson",
+    "viewBoxHeight",
+    "viewBoxWidth",
+    "width",
+    "widthRatio",
+    "xOffset",
+    "yOffset"
+   ],
+   "stream_cursor_value": {
+    "content": "String",
+    "fitToWidth": "Boolean",
+    "height": "numeric",
+    "heightRatio": "numeric",
+    "infiniteWhiteboard": "Boolean",
+    "isCurrentPage": "Boolean",
+    "num": "Int",
+    "pageId": "String",
+    "presentationId": "String",
+    "scaledHeight": "numeric",
+    "scaledViewBoxHeight": "numeric",
+    "scaledViewBoxWidth": "numeric",
+    "scaledWidth": "numeric",
+    "slideRevealed": "Boolean",
+    "urlsJson": "jsonb",
+    "viewBoxHeight": "numeric",
+    "viewBoxWidth": "numeric",
+    "width": "numeric",
+    "widthRatio": "numeric",
+    "xOffset": "numeric",
+    "yOffset": "numeric"
+   }
+  },
+  "pres_page_curr": {
+   "bool_exp": {
+    "_and": "[pres_page_curr_bool_exp!]",
+    "_not": "pres_page_curr_bool_exp",
+    "_or": "[pres_page_curr_bool_exp!]",
+    "content": "String_comparison_exp",
+    "downloadFileExtension": "String_comparison_exp",
+    "downloadFileUri": "String_comparison_exp",
+    "downloadable": "Boolean_comparison_exp",
+    "fitToWidth": "Boolean_comparison_exp",
+    "height": "numeric_comparison_exp",
+    "heightRatio": "numeric_comparison_exp",
+    "infiniteWhiteboard": "Boolean_comparison_exp",
+    "isCurrentPage": "Boolean_comparison_exp",
+    "isDefaultPresentation": "Boolean_comparison_exp",
+    "nextPagesSvg": "String_array_comparison_exp",
+    "num": "Int_comparison_exp",
+    "pageId": "String_comparison_exp",
+    "presentationFilenameConverted": "String_comparison_exp",
+    "presentationId": "String_comparison_exp",
+    "presentationName": "String_comparison_exp",
+    "removable": "Boolean_comparison_exp",
+    "scaledHeight": "numeric_comparison_exp",
+    "scaledViewBoxHeight": "numeric_comparison_exp",
+    "scaledViewBoxWidth": "numeric_comparison_exp",
+    "scaledWidth": "numeric_comparison_exp",
+    "slideRevealed": "Boolean_comparison_exp",
+    "totalPages": "Int_comparison_exp",
+    "urlsJson": "jsonb_comparison_exp",
+    "viewBoxHeight": "numeric_comparison_exp",
+    "viewBoxWidth": "numeric_comparison_exp",
+    "width": "numeric_comparison_exp",
+    "widthRatio": "numeric_comparison_exp",
+    "xOffset": "numeric_comparison_exp",
+    "yOffset": "numeric_comparison_exp"
+   },
+   "order_by": {
+    "content": "order_by",
+    "downloadFileExtension": "order_by",
+    "downloadFileUri": "order_by",
+    "downloadable": "order_by",
+    "fitToWidth": "order_by",
+    "height": "order_by",
+    "heightRatio": "order_by",
+    "infiniteWhiteboard": "order_by",
+    "isCurrentPage": "order_by",
+    "isDefaultPresentation": "order_by",
+    "nextPagesSvg": "order_by",
+    "num": "order_by",
+    "pageId": "order_by",
+    "presentationFilenameConverted": "order_by",
+    "presentationId": "order_by",
+    "presentationName": "order_by",
+    "removable": "order_by",
+    "scaledHeight": "order_by",
+    "scaledViewBoxHeight": "order_by",
+    "scaledViewBoxWidth": "order_by",
+    "scaledWidth": "order_by",
+    "slideRevealed": "order_by",
+    "totalPages": "order_by",
+    "urlsJson": "order_by",
+    "viewBoxHeight": "order_by",
+    "viewBoxWidth": "order_by",
+    "width": "order_by",
+    "widthRatio": "order_by",
+    "xOffset": "order_by",
+    "yOffset": "order_by"
+   },
+   "select_column": [
+    "content",
+    "downloadFileExtension",
+    "downloadFileUri",
+    "downloadable",
+    "fitToWidth",
+    "height",
+    "heightRatio",
+    "infiniteWhiteboard",
+    "isCurrentPage",
+    "isDefaultPresentation",
+    "nextPagesSvg",
+    "num",
+    "pageId",
+    "presentationFilenameConverted",
+    "presentationId",
+    "presentationName",
+    "removable",
+    "scaledHeight",
+    "scaledViewBoxHeight",
+    "scaledViewBoxWidth",
+    "scaledWidth",
+    "slideRevealed",
+    "totalPages",
+    "urlsJson",
+    "viewBoxHeight",
+    "viewBoxWidth",
+    "width",
+    "widthRatio",
+    "xOffset",
+    "yOffset"
+   ],
+   "stream_cursor_value": {
+    "content": "String",
+    "downloadFileExtension": "String",
+    "downloadFileUri": "String",
+    "downloadable": "Boolean",
+    "fitToWidth": "Boolean",
+    "height": "numeric",
+    "heightRatio": "numeric",
+    "infiniteWhiteboard": "Boolean",
+    "isCurrentPage": "Boolean",
+    "isDefaultPresentation": "Boolean",
+    "nextPagesSvg": "[String!]",
+    "num": "Int",
+    "pageId": "String",
+    "presentationFilenameConverted": "String",
+    "presentationId": "String",
+    "presentationName": "String",
+    "removable": "Boolean",
+    "scaledHeight": "numeric",
+    "scaledViewBoxHeight": "numeric",
+    "scaledViewBoxWidth": "numeric",
+    "scaledWidth": "numeric",
+    "slideRevealed": "Boolean",
+    "totalPages": "Int",
+    "urlsJson": "jsonb",
+    "viewBoxHeight": "numeric",
+    "viewBoxWidth": "numeric",
+    "width": "numeric",
+    "widthRatio": "numeric",
+    "xOffset": "numeric",
+    "yOffset": "numeric"
+   }
+  },
+  "pres_page_cursor": {
+   "bool_exp": {
+    "_and": "[pres_page_cursor_bool_exp!]",
+    "_not": "pres_page_cursor_bool_exp",
+    "_or": "[pres_page_cursor_bool_exp!]",
+    "isCurrentPage": "Boolean_comparison_exp",
+    "lastUpdatedAt": "timestamptz_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "pageId": "String_comparison_exp",
+    "presentationId": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp",
+    "xPercent": "numeric_comparison_exp",
+    "yPercent": "numeric_comparison_exp"
+   },
+   "order_by": {
+    "isCurrentPage": "order_by",
+    "lastUpdatedAt": "order_by",
+    "meetingId": "order_by",
+    "pageId": "order_by",
+    "presentationId": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by",
+    "xPercent": "order_by",
+    "yPercent": "order_by"
+   },
+   "select_column": [
+    "isCurrentPage",
+    "lastUpdatedAt",
+    "meetingId",
+    "pageId",
+    "presentationId",
+    "userId",
+    "xPercent",
+    "yPercent"
+   ],
+   "stream_cursor_value": {
+    "isCurrentPage": "Boolean",
+    "lastUpdatedAt": "timestamptz",
+    "meetingId": "String",
+    "pageId": "String",
+    "presentationId": "String",
+    "userId": "String",
+    "xPercent": "numeric",
+    "yPercent": "numeric"
+   }
+  },
+  "pres_page_speakerNotes": {
+   "bool_exp": {
+    "_and": "[pres_page_speakerNotes_bool_exp!]",
+    "_not": "pres_page_speakerNotes_bool_exp",
+    "_or": "[pres_page_speakerNotes_bool_exp!]",
+    "isCurrentPage": "Boolean_comparison_exp",
+    "num": "Int_comparison_exp",
+    "pageId": "String_comparison_exp",
+    "presentationId": "String_comparison_exp",
+    "slideTitle": "String_comparison_exp",
+    "speakerNotes": "String_comparison_exp",
+    "speakerNotesJson": "jsonb_comparison_exp"
+   },
+   "order_by": {
+    "isCurrentPage": "order_by",
+    "num": "order_by",
+    "pageId": "order_by",
+    "presentationId": "order_by",
+    "slideTitle": "order_by",
+    "speakerNotes": "order_by",
+    "speakerNotesJson": "order_by"
+   },
+   "select_column": [
+    "isCurrentPage",
+    "num",
+    "pageId",
+    "presentationId",
+    "slideTitle",
+    "speakerNotes",
+    "speakerNotesJson"
+   ],
+   "stream_cursor_value": {
+    "isCurrentPage": "Boolean",
+    "num": "Int",
+    "pageId": "String",
+    "presentationId": "String",
+    "slideTitle": "String",
+    "speakerNotes": "String",
+    "speakerNotesJson": "jsonb"
+   }
+  },
+  "pres_presentation": {
+   "bool_exp": {
+    "_and": "[pres_presentation_bool_exp!]",
+    "_not": "pres_presentation_bool_exp",
+    "_or": "[pres_presentation_bool_exp!]",
+    "createdAt": "timestamptz_comparison_exp",
+    "current": "Boolean_comparison_exp",
+    "downloadFileExtension": "String_comparison_exp",
+    "downloadFileUri": "String_comparison_exp",
+    "downloadable": "Boolean_comparison_exp",
+    "exportToChatCurrentPage": "Int_comparison_exp",
+    "exportToChatHasError": "Boolean_comparison_exp",
+    "exportToChatInProgress": "Boolean_comparison_exp",
+    "exportToChatStatus": "String_comparison_exp",
+    "filenameConverted": "String_comparison_exp",
+    "firstPageThumbnailUrl": "String_comparison_exp",
+    "isDefault": "Boolean_comparison_exp",
+    "name": "String_comparison_exp",
+    "pages": "pres_page_bool_exp",
+    "pages_aggregate": "pres_page_aggregate_bool_exp",
+    "presentationId": "String_comparison_exp",
+    "removable": "Boolean_comparison_exp",
+    "totalPages": "Int_comparison_exp",
+    "totalPagesUploaded": "bigint_comparison_exp",
+    "uploadCompleted": "Boolean_comparison_exp",
+    "uploadCompletionNotified": "Boolean_comparison_exp",
+    "uploadErrorDetailsJson": "jsonb_comparison_exp",
+    "uploadErrorMsgKey": "String_comparison_exp",
+    "uploadInProgress": "Boolean_comparison_exp",
+    "uploadTemporaryId": "String_comparison_exp",
+    "uploadUserId": "String_comparison_exp"
+   },
+   "order_by": {
+    "createdAt": "order_by",
+    "current": "order_by",
+    "downloadFileExtension": "order_by",
+    "downloadFileUri": "order_by",
+    "downloadable": "order_by",
+    "exportToChatCurrentPage": "order_by",
+    "exportToChatHasError": "order_by",
+    "exportToChatInProgress": "order_by",
+    "exportToChatStatus": "order_by",
+    "filenameConverted": "order_by",
+    "firstPageThumbnailUrl": "order_by",
+    "isDefault": "order_by",
+    "name": "order_by",
+    "pages_aggregate": "pres_page_aggregate_order_by",
+    "presentationId": "order_by",
+    "removable": "order_by",
+    "totalPages": "order_by",
+    "totalPagesUploaded": "order_by",
+    "uploadCompleted": "order_by",
+    "uploadCompletionNotified": "order_by",
+    "uploadErrorDetailsJson": "order_by",
+    "uploadErrorMsgKey": "order_by",
+    "uploadInProgress": "order_by",
+    "uploadTemporaryId": "order_by",
+    "uploadUserId": "order_by"
+   },
+   "select_column": [
+    "createdAt",
+    "current",
+    "downloadFileExtension",
+    "downloadFileUri",
+    "downloadable",
+    "exportToChatCurrentPage",
+    "exportToChatHasError",
+    "exportToChatInProgress",
+    "exportToChatStatus",
+    "filenameConverted",
+    "firstPageThumbnailUrl",
+    "isDefault",
+    "name",
+    "presentationId",
+    "removable",
+    "totalPages",
+    "totalPagesUploaded",
+    "uploadCompleted",
+    "uploadCompletionNotified",
+    "uploadErrorDetailsJson",
+    "uploadErrorMsgKey",
+    "uploadInProgress",
+    "uploadTemporaryId",
+    "uploadUserId"
+   ],
+   "stream_cursor_value": {
+    "createdAt": "timestamptz",
+    "current": "Boolean",
+    "downloadFileExtension": "String",
+    "downloadFileUri": "String",
+    "downloadable": "Boolean",
+    "exportToChatCurrentPage": "Int",
+    "exportToChatHasError": "Boolean",
+    "exportToChatInProgress": "Boolean",
+    "exportToChatStatus": "String",
+    "filenameConverted": "String",
+    "firstPageThumbnailUrl": "String",
+    "isDefault": "Boolean",
+    "name": "String",
+    "presentationId": "String",
+    "removable": "Boolean",
+    "totalPages": "Int",
+    "totalPagesUploaded": "bigint",
+    "uploadCompleted": "Boolean",
+    "uploadCompletionNotified": "Boolean",
+    "uploadErrorDetailsJson": "jsonb",
+    "uploadErrorMsgKey": "String",
+    "uploadInProgress": "Boolean",
+    "uploadTemporaryId": "String",
+    "uploadUserId": "String"
+   }
+  },
+  "pres_presentation_uploadToken": {
+   "bool_exp": {
+    "_and": "[pres_presentation_uploadToken_bool_exp!]",
+    "_not": "pres_presentation_uploadToken_bool_exp",
+    "_or": "[pres_presentation_uploadToken_bool_exp!]",
+    "presentationId": "String_comparison_exp",
+    "uploadTemporaryId": "String_comparison_exp",
+    "uploadToken": "String_comparison_exp"
+   },
+   "order_by": {
+    "presentationId": "order_by",
+    "uploadTemporaryId": "order_by",
+    "uploadToken": "order_by"
+   },
+   "select_column": [
+    "presentationId",
+    "uploadTemporaryId",
+    "uploadToken"
+   ],
+   "stream_cursor_value": {
+    "presentationId": "String",
+    "uploadTemporaryId": "String",
+    "uploadToken": "String"
+   }
+  },
+  "screenshare": {
+   "bool_exp": {
+    "_and": "[screenshare_bool_exp!]",
+    "_not": "screenshare_bool_exp",
+    "_or": "[screenshare_bool_exp!]",
+    "contentType": "String_comparison_exp",
+    "hasAudio": "Boolean_comparison_exp",
+    "screenshareConf": "String_comparison_exp",
+    "screenshareId": "String_comparison_exp",
+    "startedAt": "timestamptz_comparison_exp",
+    "stoppedAt": "timestamptz_comparison_exp",
+    "stream": "String_comparison_exp",
+    "vidHeight": "Int_comparison_exp",
+    "vidWidth": "Int_comparison_exp",
+    "voiceConf": "String_comparison_exp"
+   },
+   "order_by": {
+    "contentType": "order_by",
+    "hasAudio": "order_by",
+    "screenshareConf": "order_by",
+    "screenshareId": "order_by",
+    "startedAt": "order_by",
+    "stoppedAt": "order_by",
+    "stream": "order_by",
+    "vidHeight": "order_by",
+    "vidWidth": "order_by",
+    "voiceConf": "order_by"
+   },
+   "select_column": [
+    "contentType",
+    "hasAudio",
+    "screenshareConf",
+    "screenshareId",
+    "startedAt",
+    "stoppedAt",
+    "stream",
+    "vidHeight",
+    "vidWidth",
+    "voiceConf"
+   ],
+   "stream_cursor_value": {
+    "contentType": "String",
+    "hasAudio": "Boolean",
+    "screenshareConf": "String",
+    "screenshareId": "String",
+    "startedAt": "timestamptz",
+    "stoppedAt": "timestamptz",
+    "stream": "String",
+    "vidHeight": "Int",
+    "vidWidth": "Int",
+    "voiceConf": "String"
+   }
+  },
+  "sharedNotes": {
+   "bool_exp": {
+    "_and": "[sharedNotes_bool_exp!]",
+    "_not": "sharedNotes_bool_exp",
+    "_or": "[sharedNotes_bool_exp!]",
+    "lastUpdatedAt": "timestamptz_comparison_exp",
+    "model": "String_comparison_exp",
+    "name": "String_comparison_exp",
+    "padId": "String_comparison_exp",
+    "pinned": "Boolean_comparison_exp",
+    "sharedNotesExtId": "String_comparison_exp"
+   },
+   "order_by": {
+    "lastUpdatedAt": "order_by",
+    "model": "order_by",
+    "name": "order_by",
+    "padId": "order_by",
+    "pinned": "order_by",
+    "sharedNotesExtId": "order_by"
+   },
+   "select_column": [
+    "lastUpdatedAt",
+    "model",
+    "name",
+    "padId",
+    "pinned",
+    "sharedNotesExtId"
+   ],
+   "stream_cursor_value": {
+    "lastUpdatedAt": "timestamptz",
+    "model": "String",
+    "name": "String",
+    "padId": "String",
+    "pinned": "Boolean",
+    "sharedNotesExtId": "String"
+   }
+  },
+  "timer": {
+   "bool_exp": {
+    "_and": "[timer_bool_exp!]",
+    "_not": "timer_bool_exp",
+    "_or": "[timer_bool_exp!]",
+    "accumulated": "bigint_comparison_exp",
+    "active": "Boolean_comparison_exp",
+    "elapsed": "Boolean_comparison_exp",
+    "running": "Boolean_comparison_exp",
+    "songTrack": "String_comparison_exp",
+    "startedAt": "bigint_comparison_exp",
+    "stopwatch": "Boolean_comparison_exp",
+    "time": "bigint_comparison_exp"
+   },
+   "order_by": {
+    "accumulated": "order_by",
+    "active": "order_by",
+    "elapsed": "order_by",
+    "running": "order_by",
+    "songTrack": "order_by",
+    "startedAt": "order_by",
+    "stopwatch": "order_by",
+    "time": "order_by"
+   },
+   "select_column": [
+    "accumulated",
+    "active",
+    "elapsed",
+    "running",
+    "songTrack",
+    "startedAt",
+    "stopwatch",
+    "time"
+   ],
+   "stream_cursor_value": {
+    "accumulated": "bigint",
+    "active": "Boolean",
+    "elapsed": "Boolean",
+    "running": "Boolean",
+    "songTrack": "String",
+    "startedAt": "bigint",
+    "stopwatch": "Boolean",
+    "time": "bigint"
+   }
+  },
+  "user": {
+   "bool_exp": {
+    "_and": "[user_bool_exp!]",
+    "_not": "user_bool_exp",
+    "_or": "[user_bool_exp!]",
+    "authed": "Boolean_comparison_exp",
+    "avatar": "String_comparison_exp",
+    "away": "Boolean_comparison_exp",
+    "awayTime": "timestamptz_comparison_exp",
+    "banned": "Boolean_comparison_exp",
+    "bot": "Boolean_comparison_exp",
+    "cameras": "user_list_camera_bool_exp",
+    "cameras_aggregate": "user_list_camera_aggregate_bool_exp",
+    "captionLocale": "String_comparison_exp",
+    "clientType": "String_comparison_exp",
+    "color": "String_comparison_exp",
+    "connectionStatus": "user_connectionStatus_bool_exp",
+    "currentlyInMeeting": "Boolean_comparison_exp",
+    "disconnected": "Boolean_comparison_exp",
+    "expired": "Boolean_comparison_exp",
+    "extId": "String_comparison_exp",
+    "firstName": "String_comparison_exp",
+    "firstNameSortable": "String_comparison_exp",
+    "guest": "Boolean_comparison_exp",
+    "guestStatus": "String_comparison_exp",
+    "isDialIn": "Boolean_comparison_exp",
+    "isModerator": "Boolean_comparison_exp",
+    "isRunningEchoTest": "Boolean_comparison_exp",
+    "isSharingCamera": "Boolean_comparison_exp",
+    "joined": "Boolean_comparison_exp",
+    "lastBreakoutRoom": "user_breakoutRoom_lastJoinedRoom_bool_exp",
+    "lastBreakoutRoomAssigned": "user_breakoutRoom_lastAssignedRoom_bool_exp",
+    "lastFloorTime": "String_comparison_exp",
+    "lastName": "String_comparison_exp",
+    "lastNameSortable": "String_comparison_exp",
+    "locked": "Boolean_comparison_exp",
+    "loggedOut": "Boolean_comparison_exp",
+    "meeting": "meeting_bool_exp",
+    "meetingId": "String_comparison_exp",
+    "mobile": "Boolean_comparison_exp",
+    "name": "String_comparison_exp",
+    "nameSortable": "String_comparison_exp",
+    "pinned": "Boolean_comparison_exp",
+    "pinnedTime": "timestamptz_comparison_exp",
+    "presenter": "Boolean_comparison_exp",
+    "raiseHand": "Boolean_comparison_exp",
+    "raiseHandTime": "timestamptz_comparison_exp",
+    "reactionEmoji": "String_comparison_exp",
+    "registeredAt": "timestamptz_comparison_exp",
+    "registeredOn": "bigint_comparison_exp",
+    "requestedPresenter": "Boolean_comparison_exp",
+    "role": "String_comparison_exp",
+    "speechLocale": "String_comparison_exp",
+    "userId": "String_comparison_exp",
+    "userLockSettings": "user_lockSettings_bool_exp",
+    "voice": "user_list_voice_bool_exp",
+    "whiteboardWriteAccess": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "authed": "order_by",
+    "avatar": "order_by",
+    "away": "order_by",
+    "awayTime": "order_by",
+    "banned": "order_by",
+    "bot": "order_by",
+    "cameras_aggregate": "user_list_camera_aggregate_order_by",
+    "captionLocale": "order_by",
+    "clientType": "order_by",
+    "color": "order_by",
+    "connectionStatus": "user_connectionStatus_order_by",
+    "currentlyInMeeting": "order_by",
+    "disconnected": "order_by",
+    "expired": "order_by",
+    "extId": "order_by",
+    "firstName": "order_by",
+    "firstNameSortable": "order_by",
+    "guest": "order_by",
+    "guestStatus": "order_by",
+    "isDialIn": "order_by",
+    "isModerator": "order_by",
+    "isRunningEchoTest": "order_by",
+    "isSharingCamera": "order_by",
+    "joined": "order_by",
+    "lastBreakoutRoom": "user_breakoutRoom_lastJoinedRoom_order_by",
+    "lastBreakoutRoomAssigned": "user_breakoutRoom_lastAssignedRoom_order_by",
+    "lastFloorTime": "order_by",
+    "lastName": "order_by",
+    "lastNameSortable": "order_by",
+    "locked": "order_by",
+    "loggedOut": "order_by",
+    "meeting": "meeting_order_by",
+    "meetingId": "order_by",
+    "mobile": "order_by",
+    "name": "order_by",
+    "nameSortable": "order_by",
+    "pinned": "order_by",
+    "pinnedTime": "order_by",
+    "presenter": "order_by",
+    "raiseHand": "order_by",
+    "raiseHandTime": "order_by",
+    "reactionEmoji": "order_by",
+    "registeredAt": "order_by",
+    "registeredOn": "order_by",
+    "requestedPresenter": "order_by",
+    "role": "order_by",
+    "speechLocale": "order_by",
+    "userId": "order_by",
+    "userLockSettings": "user_lockSettings_order_by",
+    "voice": "user_list_voice_order_by",
+    "whiteboardWriteAccess": "order_by"
+   },
+   "select_column": [
+    "authed",
+    "avatar",
+    "away",
+    "awayTime",
+    "banned",
+    "bot",
+    "captionLocale",
+    "clientType",
+    "color",
+    "currentlyInMeeting",
+    "disconnected",
+    "expired",
+    "extId",
+    "firstName",
+    "firstNameSortable",
+    "guest",
+    "guestStatus",
+    "isDialIn",
+    "isModerator",
+    "isRunningEchoTest",
+    "isSharingCamera",
+    "joined",
+    "lastFloorTime",
+    "lastName",
+    "lastNameSortable",
+    "locked",
+    "loggedOut",
+    "meetingId",
+    "mobile",
+    "name",
+    "nameSortable",
+    "pinned",
+    "pinnedTime",
+    "presenter",
+    "raiseHand",
+    "raiseHandTime",
+    "reactionEmoji",
+    "registeredAt",
+    "registeredOn",
+    "requestedPresenter",
+    "role",
+    "speechLocale",
+    "userId",
+    "whiteboardWriteAccess"
+   ],
+   "stream_cursor_value": {
+    "authed": "Boolean",
+    "avatar": "String",
+    "away": "Boolean",
+    "awayTime": "timestamptz",
+    "banned": "Boolean",
+    "bot": "Boolean",
+    "captionLocale": "String",
+    "clientType": "String",
+    "color": "String",
+    "currentlyInMeeting": "Boolean",
+    "disconnected": "Boolean",
+    "expired": "Boolean",
+    "extId": "String",
+    "firstName": "String",
+    "firstNameSortable": "String",
+    "guest": "Boolean",
+    "guestStatus": "String",
+    "isDialIn": "Boolean",
+    "isModerator": "Boolean",
+    "isRunningEchoTest": "Boolean",
+    "isSharingCamera": "Boolean",
+    "joined": "Boolean",
+    "lastFloorTime": "String",
+    "lastName": "String",
+    "lastNameSortable": "String",
+    "locked": "Boolean",
+    "loggedOut": "Boolean",
+    "meetingId": "String",
+    "mobile": "Boolean",
+    "name": "String",
+    "nameSortable": "String",
+    "pinned": "Boolean",
+    "pinnedTime": "timestamptz",
+    "presenter": "Boolean",
+    "raiseHand": "Boolean",
+    "raiseHandTime": "timestamptz",
+    "reactionEmoji": "String",
+    "registeredAt": "timestamptz",
+    "registeredOn": "bigint",
+    "requestedPresenter": "Boolean",
+    "role": "String",
+    "speechLocale": "String",
+    "userId": "String",
+    "whiteboardWriteAccess": "Boolean"
+   }
+  },
+  "user_breakoutRoom_lastAssignedRoom": {
+   "bool_exp": {
+    "_and": "[user_breakoutRoom_lastAssignedRoom_bool_exp!]",
+    "_not": "user_breakoutRoom_lastAssignedRoom_bool_exp",
+    "_or": "[user_breakoutRoom_lastAssignedRoom_bool_exp!]",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "isDefaultName": "Boolean_comparison_exp",
+    "isUserCurrentlyInRoom": "Boolean_comparison_exp",
+    "sequence": "numeric_comparison_exp",
+    "shortName": "String_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "breakoutRoomMeetingId": "order_by",
+    "isDefaultName": "order_by",
+    "isUserCurrentlyInRoom": "order_by",
+    "sequence": "order_by",
+    "shortName": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_breakoutRoom_lastJoinedRoom": {
+   "bool_exp": {
+    "_and": "[user_breakoutRoom_lastJoinedRoom_bool_exp!]",
+    "_not": "user_breakoutRoom_lastJoinedRoom_bool_exp",
+    "_or": "[user_breakoutRoom_lastJoinedRoom_bool_exp!]",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "isDefaultName": "Boolean_comparison_exp",
+    "isUserCurrentlyInRoom": "Boolean_comparison_exp",
+    "sequence": "numeric_comparison_exp",
+    "shortName": "String_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "breakoutRoomMeetingId": "order_by",
+    "isDefaultName": "order_by",
+    "isUserCurrentlyInRoom": "order_by",
+    "sequence": "order_by",
+    "shortName": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_camera": {
+   "bool_exp": {
+    "_and": "[user_camera_bool_exp!]",
+    "_not": "user_camera_bool_exp",
+    "_or": "[user_camera_bool_exp!]",
+    "contentType": "String_comparison_exp",
+    "hasAudio": "Boolean_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "showAsContent": "Boolean_comparison_exp",
+    "streamId": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp",
+    "voice": "user_voice_bool_exp"
+   },
+   "order_by": {
+    "contentType": "order_by",
+    "hasAudio": "order_by",
+    "meetingId": "order_by",
+    "showAsContent": "order_by",
+    "streamId": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by",
+    "voice": "user_voice_order_by"
+   },
+   "select_column": [
+    "contentType",
+    "hasAudio",
+    "meetingId",
+    "showAsContent",
+    "streamId",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "contentType": "String",
+    "hasAudio": "Boolean",
+    "meetingId": "String",
+    "showAsContent": "Boolean",
+    "streamId": "String",
+    "userId": "String"
+   }
+  },
+  "user_clientSettings": {
+   "bool_exp": {
+    "_and": "[user_clientSettings_bool_exp!]",
+    "_not": "user_clientSettings_bool_exp",
+    "_or": "[user_clientSettings_bool_exp!]",
+    "userClientSettingsJson": "jsonb_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "userClientSettingsJson": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "userClientSettingsJson",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "userClientSettingsJson": "jsonb",
+    "userId": "String"
+   }
+  },
+  "user_connectionStatus": {
+   "bool_exp": {
+    "_and": "[user_connectionStatus_bool_exp!]",
+    "_not": "user_connectionStatus_bool_exp",
+    "_or": "[user_connectionStatus_bool_exp!]",
+    "applicationRttInMs": "numeric_comparison_exp",
+    "clientSessionUUID": "String_comparison_exp",
+    "connectionAliveAt": "timestamptz_comparison_exp",
+    "history": "user_connectionStatusHistory_bool_exp",
+    "meetingId": "String_comparison_exp",
+    "networkRttInMs": "numeric_comparison_exp",
+    "sessionToken": "String_comparison_exp",
+    "status": "String_comparison_exp",
+    "statusUpdatedAt": "timestamptz_comparison_exp",
+    "traceLog": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "applicationRttInMs": "order_by",
+    "clientSessionUUID": "order_by",
+    "connectionAliveAt": "order_by",
+    "history_aggregate": "user_connectionStatusHistory_aggregate_order_by",
+    "meetingId": "order_by",
+    "networkRttInMs": "order_by",
+    "sessionToken": "order_by",
+    "status": "order_by",
+    "statusUpdatedAt": "order_by",
+    "traceLog": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "applicationRttInMs",
+    "clientSessionUUID",
+    "connectionAliveAt",
+    "meetingId",
+    "networkRttInMs",
+    "sessionToken",
+    "status",
+    "statusUpdatedAt",
+    "traceLog",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "applicationRttInMs": "numeric",
+    "clientSessionUUID": "String",
+    "connectionAliveAt": "timestamptz",
+    "meetingId": "String",
+    "networkRttInMs": "numeric",
+    "sessionToken": "String",
+    "status": "String",
+    "statusUpdatedAt": "timestamptz",
+    "traceLog": "String",
+    "userId": "String"
+   }
+  },
+  "user_connectionStatusHistory": {
+   "bool_exp": {
+    "_and": "[user_connectionStatusHistory_bool_exp!]",
+    "_not": "user_connectionStatusHistory_bool_exp",
+    "_or": "[user_connectionStatusHistory_bool_exp!]",
+    "networkRttInMs": "numeric_comparison_exp",
+    "status": "String_comparison_exp",
+    "statusUpdatedAt": "timestamptz_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "networkRttInMs": "order_by",
+    "status": "order_by",
+    "statusUpdatedAt": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "networkRttInMs",
+    "status",
+    "statusUpdatedAt",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "networkRttInMs": "numeric",
+    "status": "String",
+    "statusUpdatedAt": "timestamptz",
+    "userId": "String"
+   }
+  },
+  "user_connectionStatusReport": {
+   "bool_exp": {
+    "_and": "[user_connectionStatusReport_bool_exp!]",
+    "_not": "user_connectionStatusReport_bool_exp",
+    "_or": "[user_connectionStatusReport_bool_exp!]",
+    "clientNotResponding": "Boolean_comparison_exp",
+    "connectionAliveAt": "timestamptz_comparison_exp",
+    "currentStatus": "String_comparison_exp",
+    "lastUnstableStatus": "String_comparison_exp",
+    "lastUnstableStatusAt": "timestamptz_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "clientNotResponding": "order_by",
+    "connectionAliveAt": "order_by",
+    "currentStatus": "order_by",
+    "lastUnstableStatus": "order_by",
+    "lastUnstableStatusAt": "order_by",
+    "meetingId": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "clientNotResponding",
+    "connectionAliveAt",
+    "currentStatus",
+    "lastUnstableStatus",
+    "lastUnstableStatusAt",
+    "meetingId",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "clientNotResponding": "Boolean",
+    "connectionAliveAt": "timestamptz",
+    "currentStatus": "String",
+    "lastUnstableStatus": "String",
+    "lastUnstableStatusAt": "timestamptz",
+    "meetingId": "String",
+    "userId": "String"
+   }
+  },
+  "user_current": {
+   "bool_exp": {
+    "_and": "[user_current_bool_exp!]",
+    "_not": "user_current_bool_exp",
+    "_or": "[user_current_bool_exp!]",
+    "authToken": "String_comparison_exp",
+    "authed": "Boolean_comparison_exp",
+    "avatar": "String_comparison_exp",
+    "away": "Boolean_comparison_exp",
+    "banned": "Boolean_comparison_exp",
+    "bot": "Boolean_comparison_exp",
+    "breakoutRooms": "breakoutRoom_bool_exp",
+    "breakoutRoomsSummary": "breakoutRoom_user_summary_bool_exp",
+    "breakoutRooms_aggregate": "breakoutRoom_aggregate_bool_exp",
+    "cameras": "user_current_camera_bool_exp",
+    "captionLocale": "String_comparison_exp",
+    "chats": "chat_bool_exp",
+    "clientType": "String_comparison_exp",
+    "color": "String_comparison_exp",
+    "connectionStatus": "user_connectionStatus_bool_exp",
+    "currentlyInMeeting": "Boolean_comparison_exp",
+    "disconnected": "Boolean_comparison_exp",
+    "echoTestRunningAt": "timestamptz_comparison_exp",
+    "ejectReason": "String_comparison_exp",
+    "ejectReasonCode": "String_comparison_exp",
+    "ejected": "Boolean_comparison_exp",
+    "enforceLayout": "String_comparison_exp",
+    "expired": "Boolean_comparison_exp",
+    "extId": "String_comparison_exp",
+    "firstName": "String_comparison_exp",
+    "firstNameSortable": "String_comparison_exp",
+    "guest": "Boolean_comparison_exp",
+    "guestStatus": "String_comparison_exp",
+    "guestStatusDetails": "user_guest_bool_exp",
+    "inactivityWarningDisplay": "Boolean_comparison_exp",
+    "inactivityWarningTimeoutSecs": "numeric_comparison_exp",
+    "isDialIn": "Boolean_comparison_exp",
+    "isModerator": "Boolean_comparison_exp",
+    "isRunningEchoTest": "Boolean_comparison_exp",
+    "isSharingCamera": "Boolean_comparison_exp",
+    "joinErrorCode": "String_comparison_exp",
+    "joinErrorMessage": "String_comparison_exp",
+    "joined": "Boolean_comparison_exp",
+    "lastBreakoutRoom": "user_current_breakoutRoom_lastJoinedRoom_bool_exp",
+    "lastBreakoutRoomAssigned": "user_current_breakoutRoom_lastAssignedRoom_bool_exp",
+    "lastFloorTime": "String_comparison_exp",
+    "lastName": "String_comparison_exp",
+    "lastNameSortable": "String_comparison_exp",
+    "livekitRooms": "user_livekit_room_bool_exp",
+    "locked": "Boolean_comparison_exp",
+    "loggedOut": "Boolean_comparison_exp",
+    "logoutUrl": "String_comparison_exp",
+    "meeting": "meeting_bool_exp",
+    "mobile": "Boolean_comparison_exp",
+    "name": "String_comparison_exp",
+    "nameSortable": "String_comparison_exp",
+    "pinned": "Boolean_comparison_exp",
+    "presenter": "Boolean_comparison_exp",
+    "raiseHand": "Boolean_comparison_exp",
+    "reactionEmoji": "String_comparison_exp",
+    "registeredAt": "timestamptz_comparison_exp",
+    "registeredOn": "bigint_comparison_exp",
+    "requestedPresenter": "Boolean_comparison_exp",
+    "requestedUnmuteByMod": "Boolean_comparison_exp",
+    "role": "String_comparison_exp",
+    "sessionCurrent": "user_session_current_bool_exp",
+    "speechLocale": "String_comparison_exp",
+    "transcriptionError": "user_transcriptionError_bool_exp",
+    "userClientSettings": "user_clientSettings_bool_exp",
+    "userId": "String_comparison_exp",
+    "userLockSettings": "user_lockSettings_bool_exp",
+    "userMetadata": "user_metadata_bool_exp",
+    "voice": "user_voice_bool_exp",
+    "webcamBackground": "String_comparison_exp",
+    "welcomeMsgs": "user_welcomeMsgs_bool_exp",
+    "whiteboardWriteAccess": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "authToken": "order_by",
+    "authed": "order_by",
+    "avatar": "order_by",
+    "away": "order_by",
+    "banned": "order_by",
+    "bot": "order_by",
+    "breakoutRoomsSummary": "breakoutRoom_user_summary_order_by",
+    "breakoutRooms_aggregate": "breakoutRoom_aggregate_order_by",
+    "cameras_aggregate": "user_current_camera_aggregate_order_by",
+    "captionLocale": "order_by",
+    "chats_aggregate": "chat_aggregate_order_by",
+    "clientType": "order_by",
+    "color": "order_by",
+    "connectionStatus": "user_connectionStatus_order_by",
+    "currentlyInMeeting": "order_by",
+    "disconnected": "order_by",
+    "echoTestRunningAt": "order_by",
+    "ejectReason": "order_by",
+    "ejectReasonCode": "order_by",
+    "ejected": "order_by",
+    "enforceLayout": "order_by",
+    "expired": "order_by",
+    "extId": "order_by",
+    "firstName": "order_by",
+    "firstNameSortable": "order_by",
+    "guest": "order_by",
+    "guestStatus": "order_by",
+    "guestStatusDetails": "user_guest_order_by",
+    "inactivityWarningDisplay": "order_by",
+    "inactivityWarningTimeoutSecs": "order_by",
+    "isDialIn": "order_by",
+    "isModerator": "order_by",
+    "isRunningEchoTest": "order_by",
+    "isSharingCamera": "order_by",
+    "joinErrorCode": "order_by",
+    "joinErrorMessage": "order_by",
+    "joined": "order_by",
+    "lastBreakoutRoom": "user_current_breakoutRoom_lastJoinedRoom_order_by",
+    "lastBreakoutRoomAssigned": "user_current_breakoutRoom_lastAssignedRoom_order_by",
+    "lastFloorTime": "order_by",
+    "lastName": "order_by",
+    "lastNameSortable": "order_by",
+    "livekitRooms_aggregate": "user_livekit_room_aggregate_order_by",
+    "locked": "order_by",
+    "loggedOut": "order_by",
+    "logoutUrl": "order_by",
+    "meeting": "meeting_order_by",
+    "mobile": "order_by",
+    "name": "order_by",
+    "nameSortable": "order_by",
+    "pinned": "order_by",
+    "presenter": "order_by",
+    "raiseHand": "order_by",
+    "reactionEmoji": "order_by",
+    "registeredAt": "order_by",
+    "registeredOn": "order_by",
+    "requestedPresenter": "order_by",
+    "requestedUnmuteByMod": "order_by",
+    "role": "order_by",
+    "sessionCurrent": "user_session_current_order_by",
+    "speechLocale": "order_by",
+    "transcriptionError": "user_transcriptionError_order_by",
+    "userClientSettings": "user_clientSettings_order_by",
+    "userId": "order_by",
+    "userLockSettings": "user_lockSettings_order_by",
+    "userMetadata": "user_metadata_order_by",
+    "voice": "user_voice_order_by",
+    "webcamBackground": "order_by",
+    "welcomeMsgs": "user_welcomeMsgs_order_by",
+    "whiteboardWriteAccess": "order_by"
+   },
+   "select_column": [
+    "authToken",
+    "authed",
+    "avatar",
+    "away",
+    "banned",
+    "bot",
+    "captionLocale",
+    "clientType",
+    "color",
+    "currentlyInMeeting",
+    "disconnected",
+    "echoTestRunningAt",
+    "ejectReason",
+    "ejectReasonCode",
+    "ejected",
+    "enforceLayout",
+    "expired",
+    "extId",
+    "firstName",
+    "firstNameSortable",
+    "guest",
+    "guestStatus",
+    "inactivityWarningDisplay",
+    "inactivityWarningTimeoutSecs",
+    "isDialIn",
+    "isModerator",
+    "isRunningEchoTest",
+    "isSharingCamera",
+    "joinErrorCode",
+    "joinErrorMessage",
+    "joined",
+    "lastFloorTime",
+    "lastName",
+    "lastNameSortable",
+    "locked",
+    "loggedOut",
+    "logoutUrl",
+    "mobile",
+    "name",
+    "nameSortable",
+    "pinned",
+    "presenter",
+    "raiseHand",
+    "reactionEmoji",
+    "registeredAt",
+    "registeredOn",
+    "requestedPresenter",
+    "requestedUnmuteByMod",
+    "role",
+    "speechLocale",
+    "userId",
+    "webcamBackground",
+    "whiteboardWriteAccess"
+   ],
+   "stream_cursor_value": {
+    "authToken": "String",
+    "authed": "Boolean",
+    "avatar": "String",
+    "away": "Boolean",
+    "banned": "Boolean",
+    "bot": "Boolean",
+    "captionLocale": "String",
+    "clientType": "String",
+    "color": "String",
+    "currentlyInMeeting": "Boolean",
+    "disconnected": "Boolean",
+    "echoTestRunningAt": "timestamptz",
+    "ejectReason": "String",
+    "ejectReasonCode": "String",
+    "ejected": "Boolean",
+    "enforceLayout": "String",
+    "expired": "Boolean",
+    "extId": "String",
+    "firstName": "String",
+    "firstNameSortable": "String",
+    "guest": "Boolean",
+    "guestStatus": "String",
+    "inactivityWarningDisplay": "Boolean",
+    "inactivityWarningTimeoutSecs": "numeric",
+    "isDialIn": "Boolean",
+    "isModerator": "Boolean",
+    "isRunningEchoTest": "Boolean",
+    "isSharingCamera": "Boolean",
+    "joinErrorCode": "String",
+    "joinErrorMessage": "String",
+    "joined": "Boolean",
+    "lastFloorTime": "String",
+    "lastName": "String",
+    "lastNameSortable": "String",
+    "locked": "Boolean",
+    "loggedOut": "Boolean",
+    "logoutUrl": "String",
+    "mobile": "Boolean",
+    "name": "String",
+    "nameSortable": "String",
+    "pinned": "Boolean",
+    "presenter": "Boolean",
+    "raiseHand": "Boolean",
+    "reactionEmoji": "String",
+    "registeredAt": "timestamptz",
+    "registeredOn": "bigint",
+    "requestedPresenter": "Boolean",
+    "requestedUnmuteByMod": "Boolean",
+    "role": "String",
+    "speechLocale": "String",
+    "userId": "String",
+    "webcamBackground": "String",
+    "whiteboardWriteAccess": "Boolean"
+   }
+  },
+  "user_current_breakoutRoom_lastAssignedRoom": {
+   "bool_exp": {
+    "_and": "[user_current_breakoutRoom_lastAssignedRoom_bool_exp!]",
+    "_not": "user_current_breakoutRoom_lastAssignedRoom_bool_exp",
+    "_or": "[user_current_breakoutRoom_lastAssignedRoom_bool_exp!]",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "isDefaultName": "Boolean_comparison_exp",
+    "isUserCurrentlyInRoom": "Boolean_comparison_exp",
+    "sequence": "numeric_comparison_exp",
+    "shortName": "String_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "breakoutRoomMeetingId": "order_by",
+    "isDefaultName": "order_by",
+    "isUserCurrentlyInRoom": "order_by",
+    "sequence": "order_by",
+    "shortName": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_current_breakoutRoom_lastJoinedRoom": {
+   "bool_exp": {
+    "_and": "[user_current_breakoutRoom_lastJoinedRoom_bool_exp!]",
+    "_not": "user_current_breakoutRoom_lastJoinedRoom_bool_exp",
+    "_or": "[user_current_breakoutRoom_lastJoinedRoom_bool_exp!]",
+    "breakoutRoomMeetingId": "String_comparison_exp",
+    "isDefaultName": "Boolean_comparison_exp",
+    "isUserCurrentlyInRoom": "Boolean_comparison_exp",
+    "sequence": "numeric_comparison_exp",
+    "shortName": "String_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "breakoutRoomMeetingId": "order_by",
+    "isDefaultName": "order_by",
+    "isUserCurrentlyInRoom": "order_by",
+    "sequence": "order_by",
+    "shortName": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_current_camera": {
+   "bool_exp": {
+    "_and": "[user_current_camera_bool_exp!]",
+    "_not": "user_current_camera_bool_exp",
+    "_or": "[user_current_camera_bool_exp!]",
+    "contentType": "String_comparison_exp",
+    "hasAudio": "Boolean_comparison_exp",
+    "showAsContent": "Boolean_comparison_exp",
+    "streamId": "String_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "contentType": "order_by",
+    "hasAudio": "order_by",
+    "showAsContent": "order_by",
+    "streamId": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "contentType",
+    "hasAudio",
+    "showAsContent",
+    "streamId",
+    "userId"
+   ],
+   "stream_cursor_value": null
+  },
+  "user_guest": {
+   "bool_exp": {
+    "_and": "[user_guest_bool_exp!]",
+    "_not": "user_guest_bool_exp",
+    "_or": "[user_guest_bool_exp!]",
+    "guestLobbyMessage": "String_comparison_exp",
+    "guestStatus": "String_comparison_exp",
+    "isAllowed": "Boolean_comparison_exp",
+    "isDenied": "Boolean_comparison_exp",
+    "isWaiting": "Boolean_comparison_exp",
+    "positionInWaitingQueue": "bigint_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "guestLobbyMessage": "order_by",
+    "guestStatus": "order_by",
+    "isAllowed": "order_by",
+    "isDenied": "order_by",
+    "isWaiting": "order_by",
+    "positionInWaitingQueue": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "guestLobbyMessage",
+    "guestStatus",
+    "isAllowed",
+    "isDenied",
+    "isWaiting",
+    "positionInWaitingQueue",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "guestLobbyMessage": "String",
+    "guestStatus": "String",
+    "isAllowed": "Boolean",
+    "isDenied": "Boolean",
+    "isWaiting": "Boolean",
+    "positionInWaitingQueue": "bigint",
+    "userId": "String"
+   }
+  },
+  "user_list_camera": {
+   "bool_exp": {
+    "_and": "[user_list_camera_bool_exp!]",
+    "_not": "user_list_camera_bool_exp",
+    "_or": "[user_list_camera_bool_exp!]",
+    "contentType": "String_comparison_exp",
+    "hasAudio": "Boolean_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "showAsContent": "Boolean_comparison_exp",
+    "streamId": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp",
+    "voice": "user_list_voice_bool_exp"
+   },
+   "order_by": {
+    "contentType": "order_by",
+    "hasAudio": "order_by",
+    "meetingId": "order_by",
+    "showAsContent": "order_by",
+    "streamId": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by",
+    "voice": "user_list_voice_order_by"
+   },
+   "select_column": [
+    "contentType",
+    "hasAudio",
+    "meetingId",
+    "showAsContent",
+    "streamId",
+    "userId"
+   ],
+   "stream_cursor_value": null
+  },
+  "user_list_voice": {
+   "bool_exp": {
+    "_and": "[user_list_voice_bool_exp!]",
+    "_not": "user_list_voice_bool_exp",
+    "_or": "[user_list_voice_bool_exp!]",
+    "callerNum": "String_comparison_exp",
+    "callingWith": "String_comparison_exp",
+    "deafened": "Boolean_comparison_exp",
+    "endTime": "bigint_comparison_exp",
+    "floor": "Boolean_comparison_exp",
+    "joined": "Boolean_comparison_exp",
+    "lastFloorTime": "String_comparison_exp",
+    "listenOnly": "Boolean_comparison_exp",
+    "listenOnlyInputDevice": "Boolean_comparison_exp",
+    "muted": "Boolean_comparison_exp",
+    "spoke": "Boolean_comparison_exp",
+    "startTime": "bigint_comparison_exp",
+    "talking": "Boolean_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp",
+    "voiceConf": "String_comparison_exp",
+    "voiceUserId": "String_comparison_exp"
+   },
+   "order_by": {
+    "callerNum": "order_by",
+    "callingWith": "order_by",
+    "deafened": "order_by",
+    "endTime": "order_by",
+    "floor": "order_by",
+    "joined": "order_by",
+    "lastFloorTime": "order_by",
+    "listenOnly": "order_by",
+    "listenOnlyInputDevice": "order_by",
+    "muted": "order_by",
+    "spoke": "order_by",
+    "startTime": "order_by",
+    "talking": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by",
+    "voiceConf": "order_by",
+    "voiceUserId": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_livekit_room": {
+   "bool_exp": {
+    "_and": "[user_livekit_room_bool_exp!]",
+    "_not": "user_livekit_room_bool_exp",
+    "_or": "[user_livekit_room_bool_exp!]",
+    "purpose": "String_comparison_exp",
+    "roomName": "String_comparison_exp",
+    "token": "String_comparison_exp"
+   },
+   "order_by": {
+    "purpose": "order_by",
+    "roomName": "order_by",
+    "token": "order_by"
+   },
+   "select_column": [
+    "purpose",
+    "roomName",
+    "token"
+   ],
+   "stream_cursor_value": {
+    "purpose": "String",
+    "roomName": "String",
+    "token": "String"
+   }
+  },
+  "user_lockSettings": {
+   "bool_exp": {
+    "_and": "[user_lockSettings_bool_exp!]",
+    "_not": "user_lockSettings_bool_exp",
+    "_or": "[user_lockSettings_bool_exp!]",
+    "disablePublicChat": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "disablePublicChat": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_mediaGroup": {
+   "bool_exp": {
+    "_and": "[user_mediaGroup_bool_exp!]",
+    "_not": "user_mediaGroup_bool_exp",
+    "_or": "[user_mediaGroup_bool_exp!]",
+    "active": "Boolean_comparison_exp",
+    "createdAt": "timestamptz_comparison_exp",
+    "group": "mediaGroup_bool_exp",
+    "groupId": "String_comparison_exp",
+    "mediaType": "String_comparison_exp",
+    "receiver": "Boolean_comparison_exp",
+    "sender": "Boolean_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "active": "order_by",
+    "createdAt": "order_by",
+    "group": "mediaGroup_order_by",
+    "groupId": "order_by",
+    "mediaType": "order_by",
+    "receiver": "order_by",
+    "sender": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "active",
+    "createdAt",
+    "groupId",
+    "mediaType",
+    "receiver",
+    "sender",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "active": "Boolean",
+    "createdAt": "timestamptz",
+    "groupId": "String",
+    "mediaType": "String",
+    "receiver": "Boolean",
+    "sender": "Boolean",
+    "userId": "String"
+   }
+  },
+  "user_metadata": {
+   "bool_exp": {
+    "_and": "[user_metadata_bool_exp!]",
+    "_not": "user_metadata_bool_exp",
+    "_or": "[user_metadata_bool_exp!]",
+    "parameter": "String_comparison_exp",
+    "value": "String_comparison_exp"
+   },
+   "order_by": {
+    "parameter": "order_by",
+    "value": "order_by"
+   },
+   "select_column": [
+    "parameter",
+    "value"
+   ],
+   "stream_cursor_value": {
+    "parameter": "String",
+    "value": "String"
+   }
+  },
+  "user_presenceLog": {
+   "bool_exp": {
+    "_and": "[user_presenceLog_bool_exp!]",
+    "_not": "user_presenceLog_bool_exp",
+    "_or": "[user_presenceLog_bool_exp!]",
+    "currentlyInMeeting": "Boolean_comparison_exp",
+    "extId": "String_comparison_exp",
+    "isModerator": "Boolean_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "currentlyInMeeting": "order_by",
+    "extId": "order_by",
+    "isModerator": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "currentlyInMeeting",
+    "extId",
+    "isModerator",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "currentlyInMeeting": "Boolean",
+    "extId": "String",
+    "isModerator": "Boolean",
+    "userId": "String"
+   }
+  },
+  "user_reaction": {
+   "bool_exp": {
+    "_and": "[user_reaction_bool_exp!]",
+    "_not": "user_reaction_bool_exp",
+    "_or": "[user_reaction_bool_exp!]",
+    "createdAt": "timestamptz_comparison_exp",
+    "expiresAt": "timestamptz_comparison_exp",
+    "reactionEmoji": "String_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "createdAt": "order_by",
+    "expiresAt": "order_by",
+    "reactionEmoji": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "createdAt",
+    "expiresAt",
+    "reactionEmoji",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "createdAt": "timestamptz",
+    "expiresAt": "timestamptz",
+    "reactionEmoji": "String",
+    "userId": "String"
+   }
+  },
+  "user_ref": {
+   "bool_exp": {
+    "_and": "[user_ref_bool_exp!]",
+    "_not": "user_ref_bool_exp",
+    "_or": "[user_ref_bool_exp!]",
+    "authed": "Boolean_comparison_exp",
+    "avatar": "String_comparison_exp",
+    "away": "Boolean_comparison_exp",
+    "banned": "Boolean_comparison_exp",
+    "captionLocale": "String_comparison_exp",
+    "clientType": "String_comparison_exp",
+    "color": "String_comparison_exp",
+    "currentlyInMeeting": "Boolean_comparison_exp",
+    "disconnected": "Boolean_comparison_exp",
+    "expired": "Boolean_comparison_exp",
+    "extId": "String_comparison_exp",
+    "firstName": "String_comparison_exp",
+    "firstNameSortable": "String_comparison_exp",
+    "guest": "Boolean_comparison_exp",
+    "guestStatus": "String_comparison_exp",
+    "isDialIn": "Boolean_comparison_exp",
+    "isModerator": "Boolean_comparison_exp",
+    "joined": "Boolean_comparison_exp",
+    "lastName": "String_comparison_exp",
+    "lastNameSortable": "String_comparison_exp",
+    "locked": "Boolean_comparison_exp",
+    "loggedOut": "Boolean_comparison_exp",
+    "mobile": "Boolean_comparison_exp",
+    "name": "String_comparison_exp",
+    "nameSortable": "String_comparison_exp",
+    "pinned": "Boolean_comparison_exp",
+    "pinnedTime": "timestamptz_comparison_exp",
+    "presenter": "Boolean_comparison_exp",
+    "raiseHand": "Boolean_comparison_exp",
+    "reactionEmoji": "String_comparison_exp",
+    "registeredOn": "bigint_comparison_exp",
+    "role": "String_comparison_exp",
+    "speechLocale": "String_comparison_exp",
+    "userId": "String_comparison_exp",
+    "whiteboardWriteAccess": "Boolean_comparison_exp"
+   },
+   "order_by": {
+    "authed": "order_by",
+    "avatar": "order_by",
+    "away": "order_by",
+    "banned": "order_by",
+    "captionLocale": "order_by",
+    "clientType": "order_by",
+    "color": "order_by",
+    "currentlyInMeeting": "order_by",
+    "disconnected": "order_by",
+    "expired": "order_by",
+    "extId": "order_by",
+    "firstName": "order_by",
+    "firstNameSortable": "order_by",
+    "guest": "order_by",
+    "guestStatus": "order_by",
+    "isDialIn": "order_by",
+    "isModerator": "order_by",
+    "joined": "order_by",
+    "lastName": "order_by",
+    "lastNameSortable": "order_by",
+    "locked": "order_by",
+    "loggedOut": "order_by",
+    "mobile": "order_by",
+    "name": "order_by",
+    "nameSortable": "order_by",
+    "pinned": "order_by",
+    "pinnedTime": "order_by",
+    "presenter": "order_by",
+    "raiseHand": "order_by",
+    "reactionEmoji": "order_by",
+    "registeredOn": "order_by",
+    "role": "order_by",
+    "speechLocale": "order_by",
+    "userId": "order_by",
+    "whiteboardWriteAccess": "order_by"
+   },
+   "select_column": null,
+   "stream_cursor_value": null
+  },
+  "user_session": {
+   "bool_exp": {
+    "_and": "[user_session_bool_exp!]",
+    "_not": "user_session_bool_exp",
+    "_or": "[user_session_bool_exp!]",
+    "connectionsAlive": "bigint_comparison_exp",
+    "enforceLayout": "String_comparison_exp",
+    "sessionName": "String_comparison_exp",
+    "sessionToken": "String_comparison_exp"
+   },
+   "order_by": {
+    "connectionsAlive": "order_by",
+    "enforceLayout": "order_by",
+    "sessionName": "order_by",
+    "sessionToken": "order_by"
+   },
+   "select_column": [
+    "connectionsAlive",
+    "enforceLayout",
+    "sessionName",
+    "sessionToken"
+   ],
+   "stream_cursor_value": {
+    "connectionsAlive": "bigint",
+    "enforceLayout": "String",
+    "sessionName": "String",
+    "sessionToken": "String"
+   }
+  },
+  "user_session_current": {
+   "bool_exp": {
+    "_and": "[user_session_current_bool_exp!]",
+    "_not": "user_session_current_bool_exp",
+    "_or": "[user_session_current_bool_exp!]",
+    "enforceLayout": "String_comparison_exp",
+    "sessionName": "String_comparison_exp",
+    "sessionToken": "String_comparison_exp"
+   },
+   "order_by": {
+    "enforceLayout": "order_by",
+    "sessionName": "order_by",
+    "sessionToken": "order_by"
+   },
+   "select_column": [
+    "enforceLayout",
+    "sessionName",
+    "sessionToken"
+   ],
+   "stream_cursor_value": {
+    "enforceLayout": "String",
+    "sessionName": "String",
+    "sessionToken": "String"
+   }
+  },
+  "user_transcriptionError": {
+   "bool_exp": {
+    "_and": "[user_transcriptionError_bool_exp!]",
+    "_not": "user_transcriptionError_bool_exp",
+    "_or": "[user_transcriptionError_bool_exp!]",
+    "errorCode": "String_comparison_exp",
+    "errorMessage": "String_comparison_exp",
+    "lastUpdatedAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "errorCode": "order_by",
+    "errorMessage": "order_by",
+    "lastUpdatedAt": "order_by"
+   },
+   "select_column": [
+    "errorCode",
+    "errorMessage",
+    "lastUpdatedAt"
+   ],
+   "stream_cursor_value": {
+    "errorCode": "String",
+    "errorMessage": "String",
+    "lastUpdatedAt": "timestamptz"
+   }
+  },
+  "user_typing_private": {
+   "bool_exp": {
+    "_and": "[user_typing_private_bool_exp!]",
+    "_not": "user_typing_private_bool_exp",
+    "_or": "[user_typing_private_bool_exp!]",
+    "chatId": "String_comparison_exp",
+    "lastTypingAt": "timestamptz_comparison_exp",
+    "startedTypingAt": "timestamptz_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "chatId": "order_by",
+    "lastTypingAt": "order_by",
+    "startedTypingAt": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "chatId",
+    "lastTypingAt",
+    "startedTypingAt",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "chatId": "String",
+    "lastTypingAt": "timestamptz",
+    "startedTypingAt": "timestamptz",
+    "userId": "String"
+   }
+  },
+  "user_typing_public": {
+   "bool_exp": {
+    "_and": "[user_typing_public_bool_exp!]",
+    "_not": "user_typing_public_bool_exp",
+    "_or": "[user_typing_public_bool_exp!]",
+    "chatId": "String_comparison_exp",
+    "lastTypingAt": "timestamptz_comparison_exp",
+    "startedTypingAt": "timestamptz_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "chatId": "order_by",
+    "lastTypingAt": "order_by",
+    "startedTypingAt": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "chatId",
+    "lastTypingAt",
+    "startedTypingAt",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "chatId": "String",
+    "lastTypingAt": "timestamptz",
+    "startedTypingAt": "timestamptz",
+    "userId": "String"
+   }
+  },
+  "user_voice": {
+   "bool_exp": {
+    "_and": "[user_voice_bool_exp!]",
+    "_not": "user_voice_bool_exp",
+    "_or": "[user_voice_bool_exp!]",
+    "callerNum": "String_comparison_exp",
+    "callingWith": "String_comparison_exp",
+    "deafened": "Boolean_comparison_exp",
+    "endTime": "bigint_comparison_exp",
+    "floor": "Boolean_comparison_exp",
+    "joined": "Boolean_comparison_exp",
+    "lastFloorTime": "String_comparison_exp",
+    "listenOnly": "Boolean_comparison_exp",
+    "listenOnlyInputDevice": "Boolean_comparison_exp",
+    "muted": "Boolean_comparison_exp",
+    "spoke": "Boolean_comparison_exp",
+    "startTime": "bigint_comparison_exp",
+    "talking": "Boolean_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp",
+    "voiceConf": "String_comparison_exp",
+    "voiceUserId": "String_comparison_exp"
+   },
+   "order_by": {
+    "callerNum": "order_by",
+    "callingWith": "order_by",
+    "deafened": "order_by",
+    "endTime": "order_by",
+    "floor": "order_by",
+    "joined": "order_by",
+    "lastFloorTime": "order_by",
+    "listenOnly": "order_by",
+    "listenOnlyInputDevice": "order_by",
+    "muted": "order_by",
+    "spoke": "order_by",
+    "startTime": "order_by",
+    "talking": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by",
+    "voiceConf": "order_by",
+    "voiceUserId": "order_by"
+   },
+   "select_column": [
+    "callerNum",
+    "callingWith",
+    "deafened",
+    "endTime",
+    "floor",
+    "joined",
+    "lastFloorTime",
+    "listenOnly",
+    "listenOnlyInputDevice",
+    "muted",
+    "spoke",
+    "startTime",
+    "talking",
+    "userId",
+    "voiceConf",
+    "voiceUserId"
+   ],
+   "stream_cursor_value": {
+    "callerNum": "String",
+    "callingWith": "String",
+    "deafened": "Boolean",
+    "endTime": "bigint",
+    "floor": "Boolean",
+    "joined": "Boolean",
+    "lastFloorTime": "String",
+    "listenOnly": "Boolean",
+    "listenOnlyInputDevice": "Boolean",
+    "muted": "Boolean",
+    "spoke": "Boolean",
+    "startTime": "bigint",
+    "talking": "Boolean",
+    "userId": "String",
+    "voiceConf": "String",
+    "voiceUserId": "String"
+   }
+  },
+  "user_voice_activity": {
+   "bool_exp": {
+    "_and": "[user_voice_activity_bool_exp!]",
+    "_not": "user_voice_activity_bool_exp",
+    "_or": "[user_voice_activity_bool_exp!]",
+    "endTime": "bigint_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "muted": "Boolean_comparison_exp",
+    "startTime": "bigint_comparison_exp",
+    "talking": "Boolean_comparison_exp",
+    "user": "user_ref_bool_exp",
+    "userId": "String_comparison_exp",
+    "voiceActivityAt": "timestamptz_comparison_exp"
+   },
+   "order_by": {
+    "endTime": "order_by",
+    "meetingId": "order_by",
+    "muted": "order_by",
+    "startTime": "order_by",
+    "talking": "order_by",
+    "user": "user_ref_order_by",
+    "userId": "order_by",
+    "voiceActivityAt": "order_by"
+   },
+   "select_column": [
+    "endTime",
+    "meetingId",
+    "muted",
+    "startTime",
+    "talking",
+    "userId",
+    "voiceActivityAt"
+   ],
+   "stream_cursor_value": {
+    "endTime": "bigint",
+    "meetingId": "String",
+    "muted": "Boolean",
+    "startTime": "bigint",
+    "talking": "Boolean",
+    "userId": "String",
+    "voiceActivityAt": "timestamptz"
+   }
+  },
+  "user_welcomeMsgs": {
+   "bool_exp": {
+    "_and": "[user_welcomeMsgs_bool_exp!]",
+    "_not": "user_welcomeMsgs_bool_exp",
+    "_or": "[user_welcomeMsgs_bool_exp!]",
+    "welcomeMsg": "String_comparison_exp",
+    "welcomeMsgForModerators": "String_comparison_exp"
+   },
+   "order_by": {
+    "welcomeMsg": "order_by",
+    "welcomeMsgForModerators": "order_by"
+   },
+   "select_column": [
+    "welcomeMsg",
+    "welcomeMsgForModerators"
+   ],
+   "stream_cursor_value": {
+    "welcomeMsg": "String",
+    "welcomeMsgForModerators": "String"
+   }
+  },
+  "user_whiteboardCursorAccess": {
+   "bool_exp": {
+    "_and": "[user_whiteboardCursorAccess_bool_exp!]",
+    "_not": "user_whiteboardCursorAccess_bool_exp",
+    "_or": "[user_whiteboardCursorAccess_bool_exp!]",
+    "isModerator": "Boolean_comparison_exp",
+    "meetingId": "String_comparison_exp",
+    "name": "String_comparison_exp",
+    "presenter": "Boolean_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "isModerator": "order_by",
+    "meetingId": "order_by",
+    "name": "order_by",
+    "presenter": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "isModerator",
+    "meetingId",
+    "name",
+    "presenter",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "isModerator": "Boolean",
+    "meetingId": "String",
+    "name": "String",
+    "presenter": "Boolean",
+    "userId": "String"
+   }
+  },
+  "user_whiteboardWriteAccess": {
+   "bool_exp": {
+    "_and": "[user_whiteboardWriteAccess_bool_exp!]",
+    "_not": "user_whiteboardWriteAccess_bool_exp",
+    "_or": "[user_whiteboardWriteAccess_bool_exp!]",
+    "isModerator": "Boolean_comparison_exp",
+    "name": "String_comparison_exp",
+    "presenter": "Boolean_comparison_exp",
+    "userId": "String_comparison_exp"
+   },
+   "order_by": {
+    "isModerator": "order_by",
+    "name": "order_by",
+    "presenter": "order_by",
+    "userId": "order_by"
+   },
+   "select_column": [
+    "isModerator",
+    "name",
+    "presenter",
+    "userId"
+   ],
+   "stream_cursor_value": {
+    "isModerator": "Boolean",
+    "name": "String",
+    "presenter": "Boolean",
+    "userId": "String"
+   }
+  }
+ }
+}

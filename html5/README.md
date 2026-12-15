@@ -62,9 +62,9 @@ bbb-graphql-middleware serves these from its own Redis events, chosen by the ope
 | `getCursorCoordinatesStream` | `pres_page_cursor_stream` | `ui/components/whiteboard/queries.ts` |
 | `getUserVoiceStateStream` | `user_voice_activity_stream` | `ui/core/graphql/queries/voiceActivity.ts` |
 
-## What html5 relies on that the contract does not specify
+## The query language html5 uses
 
-The contract lists types and fields, but not the query language over them: Hasura's `where`, `order_by`, `limit`, `offset`, `distinct_on`, `_aggregate` and `_stream`. html5 uses it this often:
+Hasura's `where`, `order_by`, `limit`, `offset`, `distinct_on`, `_aggregate` and `_stream`, described in `query/`. Root fields, filter operators and sort orders are checked against it above. html5 uses:
 
 | Feature | Uses |
 | --- | ---: |
@@ -90,12 +90,6 @@ The contract lists types and fields, but not the query language over them: Hasur
 | `where as a variable` | 2 |
 | `where on an aggregate` | 2 |
 | `where through a relationship` | 5 |
-
-Variable types html5 declares that the contract does not define. Most are Hasura's generated input types; a client has to know their names to write the same operations:
-
-| Type | Operations |
-| --- | --- |
-| `user_bool_exp` | `UserListSubscription`, `UsersCount` |
 
 ## Against the contract's own reading of html5
 

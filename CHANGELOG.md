@@ -2,6 +2,16 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Query language** (`query/`, `tools/gen_query.py`, `conformance/tools/introspect-grammar.mjs`): filters,
+  sorting, paging, `distinct_on`, aggregates and streams, by rule from `schema/`, and checked against
+  what a live server generates for every type. Already part of the API; the contract now describes
+  it. The html5 gap report checks html5's root fields, operators and sort orders against it.
+  Conformance: 27 tests (from 21), with `05-query`.
+- **Finding:** `breakoutRoom_lastJoinedRoom` is in `schema/` but not served: its metadata file is
+  not included in Hasura's `tables.yaml`.
+
 ## 0.1.2 — 2026-12-15
 
 The same client API as 0.1.1 (BigBlueButton `v4.0.x-develop` at `5765cf7259`), now described

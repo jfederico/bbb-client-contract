@@ -216,7 +216,8 @@ class Parser:
 # ------------------------------------------------------------------------------------- checker
 
 class Checker:
-    def __init__(self, schema, catalogue, middleware_streams=(), streams=None):
+    def __init__(self, schema, catalogue, middleware_streams=(), streams=None, query=None):
+        self.query = query
         self.middleware_streams = set(middleware_streams)
         self.streams = {s["operation"]: s for s in (streams or {}).get("streams", [])}
         self.stream_types = (streams or {}).get("types", {})
@@ -231,6 +232,12 @@ class Checker:
         for t in self.types.values():
             for f in t["fields"]:
                 self.known_types.add(re.sub(r"[\[\]!]", "", f.get("liveType") or f["type"]))
+        if query:
+            for t, v in query["types"].items():
+                if v.get("served"):
+                    self.known_types |= {f"{t}_{x}" for x in ("bool_exp", "order_by", "select_column",
+                                                              "stream_cursor_input", "stream_cursor_value_input")}
+            self.known_types |= {"order_by", "cursor_ordering"} | {f"{k}_comparison_exp" for k in query["rules"]["comparison"]}
         self.gaps = []                       # (kind, file, operation, detail)
         self.used_types = collections.defaultdict(set)   # type -> fields html5 selects
         self.grammar = collections.Counter()  # Hasura query features html5 relies on
@@ -240,6 +247,23 @@ class Checker:
     # -- helpers
     def gap(self, kind, detail):
         self.gaps.append((kind, self.file, self.op, detail))
+
+    def offers_root(self, t, field, kind):
+        """Whether the query part offers this root field for the operation's kind."""
+        if not self.query:
+            return True
+        q = self.query["types"].get(t, {})
+        return field in q.get("subscriptionRoots" if kind == "subscription" else "queryRoots", [])
+
+    def check_operator(self, t, col, op, where):
+        if not self.query:
+            return
+        f = next(x for x in self.types[t]["fields"] if x["name"] == col)
+        base = re.sub(r"[\[\]!]", "", f["type"])
+        key = base + "_array" if f["type"].startswith("[") or (f.get("sqlType") or "").endswith("[]") else base
+        ops = self.query["rules"]["comparison"].get(key)
+        if ops is not None and op not in ops:
+            self.gap("Operator not in the query language", f"{where} `{col}: {{{op}}}` (`{key}`)")
 
     def fields_of(self, t):
         return {f["name"] for f in self.types[t]["fields"]}
@@ -290,6 +314,9 @@ class Checker:
         name = f["name"]
         if name == "__typename":
             return
+        root_type = name if name in self.types else re.sub(r"_(aggregate|stream)$", "", name)
+        if root_type in self.types and not self.offers_root(root_type, name, kind):
+            self.gap("Root field the query language does not offer", f"`{name}` ({kind})")
         if name in self.types:
             self.grammar["table query"] += 1
             self.check_table_args(name, f["args"], TABLE_ARGS, f"`{name}`")
@@ -419,6 +446,7 @@ class Checker:
                 if sub[0] == "obj":
                     for op in sub[1]:
                         self.grammar[f"where {op}"] += 1
+                        self.check_operator(t, k, op, where)
             else:
                 self.gap("Column not in the contract", f"{where} where `{k}` (type `{t}`)")
 
@@ -429,8 +457,12 @@ class Checker:
         for k, sub in v[1].items():
             if k in rels:
                 self.check_order(rels[k]["target"], sub, where)
+            elif k.endswith("_aggregate") and k[:-10] in rels and rels[k[:-10]]["kind"] == "array":
+                self.grammar["order_by an aggregate"] += 1
             elif k not in self.fields_of(t):
                 self.gap("Column not in the contract", f"{where} order_by `{k}` (type `{t}`)")
+            elif sub[0] == "enum" and self.query and sub[1] not in self.query["rules"]["orderBy"]:
+                self.gap("Sort order not in the query language", f"{where} order_by `{k}: {sub[1]}`")
 
     def check_stream(self, d):
         spec = self.streams.get(d["name"])
@@ -516,7 +548,9 @@ def generate(src, out_dir, contract_root=HERE):
     consts = dict(re.findall(r'(Op\w+)\s*=\s*"([^"]+)"', config))
     streams = [consts[c] for c in re.findall(r"Op\w+", block.group(1))] if block else []
     spath = os.path.join(contract_root, "streams", "streams.json")
-    chk = Checker(schema, catalogue, streams, json.load(open(spath)) if os.path.exists(spath) else None)
+    qpath = os.path.join(contract_root, "query", "query.json")
+    chk = Checker(schema, catalogue, streams, json.load(open(spath)) if os.path.exists(spath) else None,
+                  json.load(open(qpath)) if os.path.exists(qpath) else None)
     docs = extract(src)
     parsed, dynamic, failed = [], [], []
     for file, text, dyn in docs:
@@ -625,14 +659,14 @@ def render(r, prov):
               "| Operation | Root | File |", "| --- | --- | --- |"]
         L += [f"| `{x['operation']}` | {', '.join(f'`{y}`' for y in x['roots'])} | "
               f"`{x['file'].replace('bigbluebutton-html5/imports/', '')}` |" for x in r["servedByMiddleware"]]
-    L += ["", "## What html5 relies on that the contract does not specify", "",
-          "The contract lists types and fields, but not the query language over them: Hasura's `where`, "
-          "`order_by`, `limit`, `offset`, `distinct_on`, `_aggregate` and `_stream`. html5 uses it this often:", "",
+    L += ["", "## The query language html5 uses", "",
+          "Hasura's `where`, `order_by`, `limit`, `offset`, `distinct_on`, `_aggregate` and `_stream`, described in "
+          "`query/`. Root fields, filter operators and sort orders are checked against it above. html5 uses:", "",
           "| Feature | Uses |", "| --- | ---: |"]
     L += [f"| `{k}` | {v} |" for k, v in r["queryGrammar"].items()]
     if r["variableTypesNotInContract"]:
-        L += ["", "Variable types html5 declares that the contract does not define. Most are Hasura's generated input "
-              "types; a client has to know their names to write the same operations:", "",
+        L += ["", "Variable types html5 declares that the contract does not list by name. They are Hasura's generated "
+              "inputs, whose shape `query/` gives by rule (`T_bool_exp`, `T_order_by`, ...):", "",
               "| Type | Operations |", "| --- | --- |"]
         L += [f"| `{k}` | {', '.join(f'`{o}`' for o in v)} |" for k, v in r["variableTypesNotInContract"].items()]
     cc = r["crossCheck"]

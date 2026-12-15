@@ -27,6 +27,7 @@ from bbbsrc import BBBSource  # noqa: E402
 import gap_html5  # noqa: E402
 import gen_asyncapi  # noqa: E402
 import gen_mutations  # noqa: E402
+import gen_query  # noqa: E402
 import gen_streams  # noqa: E402
 import gen_schema  # noqa: E402
 
@@ -36,6 +37,7 @@ GENERATED = {
     "mutations": ["catalogue.json", "mutations.graphql", "README.md"],
     "asyncapi": ["asyncapi.yaml", "README.md"],
     "streams": ["streams.json", "streams.graphql", "README.md"],
+    "query": ["query.json", "README.md"],
     "html5": ["gaps.json", "README.md"],
 }
 
@@ -51,6 +53,12 @@ def generate_all(src, root, live_from=None):
     gen_mutations.generate(src, mut_dir)
     gen_asyncapi.generate(src, os.path.join(root, "asyncapi"), schema_dir, mut_dir)
     gen_streams.generate(src, os.path.join(root, "streams"))
+    # The query part reads the schema just generated and the live capture kept in the contract.
+    query_dir = os.path.join(root, "query")
+    os.makedirs(query_dir, exist_ok=True)
+    if os.path.abspath(query_dir) != os.path.join(HERE, "query"):
+        shutil.copy(os.path.join(HERE, "query", "introspected.json"), query_dir)
+    gen_query.generate(query_dir, schema_dir=schema_dir)
     gap_html5.generate(src, os.path.join(root, "html5"), contract_root=root)
 
 
@@ -60,6 +68,7 @@ def recorded_commit():
         commits[part] = json.load(open(os.path.join(HERE, part, f)))["provenance"]["commit"]
     commits["asyncapi"] = yaml.safe_load(open(os.path.join(HERE, "asyncapi", "asyncapi.yaml")))["x-bbb-source"]["commit"]
     commits["streams"] = json.load(open(os.path.join(HERE, "streams", "streams.json")))["provenance"]["commit"]
+    commits["query"] = json.load(open(os.path.join(HERE, "query", "query.json")))["provenance"]["commit"]
     commits["html5"] = json.load(open(os.path.join(HERE, "html5", "gaps.json")))["provenance"]["commit"]
     return commits
 

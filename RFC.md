@@ -47,7 +47,7 @@ Findings recorded while writing it, all in the contract's README: Hasura is not 
 
 `conformance/` is a suite of Node tests with no dependencies, run against a server:
 
-- **21 conformance tests** of the API as it is: transport, session, the pre-join rule, the middleware's streams. They pass on stock BigBlueButton; on 2026-12-11, 19/19 on `noble-40-dev` 4.0.8 (develop `c40f172b9e`).
+- **27 conformance tests** of the API as it is: transport, session, the pre-join rule, the middleware's streams, the query language. They pass on stock BigBlueButton; on 2026-12-11, 19/19 on `noble-40-dev` 4.0.8 (develop `c40f172b9e`).
 - **Proposal tests,** one file per proposed change. Each fails on a stock server and passes with the change. They show what a change does, from a client's side, before it is merged.
 
 ## Proposed server changes
@@ -78,7 +78,7 @@ Not yet filed: feature switches that only html5 obeys (`public.chat.enabled`, `p
 
 ### Status (2026-12-15)
 
-- **How far html5 is from the contract** (`html5/`): of html5's 176 operations, 167 match the contract as it is. The rest are small: arguments the handlers read but `actions.graphql` does not declare, one literal and three variable types. Two larger pieces were missing. The 4 subscriptions bbb-graphql-middleware answers itself by html5's operation names (chat messages, notifications, cursors, voice activity) are now described in `streams/`. The Hasura query language every query uses is still to do.
+- **How far html5 is from the contract** (`html5/`): of html5's 176 operations, 167 match the contract as it is. The rest are small: arguments the handlers read but `actions.graphql` does not declare, one literal and three variable types. Two larger pieces were missing. The 4 subscriptions bbb-graphql-middleware answers itself by html5's operation names (chat messages, notifications, cursors, voice activity) are now described in `streams/`. The Hasura query language every query uses is now described in `query/`, checked against what the server generates for all 86 types, and html5's queries stay within it.
 
 ### Status (2026-12-14)
 
