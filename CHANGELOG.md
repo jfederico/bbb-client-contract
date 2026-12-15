@@ -2,7 +2,10 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.2 — 2026-12-15
+
+The same client API as 0.1.1 (BigBlueButton `v4.0.x-develop` at `5765cf7259`), now described
+more fully: the middleware's own subscriptions, and how html5 measures against the contract.
 
 - **html5 gap report** (`html5/`, `tools/gap_html5.py`): every GraphQL operation html5 sends,
   parsed and checked against the contract; regenerated and checked by `drift.py` with the rest.
@@ -13,6 +16,8 @@ How versions are numbered, and how long a deprecated part keeps working: `VERSIO
   already part of the API; the contract now describes them. Conformance: 21 tests (from 19), with
   `04-streams`: the chat stream sends whole rows whatever the document selects, and is refused
   under a `Patched_` name.
+
+Deprecated: nothing.
 
 ## 0.1.1 — 2026-12-15
 
