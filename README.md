@@ -86,6 +86,11 @@ Version 0.1.0, generated from `v4.0.x-develop` at `5765cf7259`.
   arguments as `$variables` only. A client written to the GraphQL spec alone can break on this.
   [jfederico/bigbluebutton#6](https://github.com/jfederico/bigbluebutton/issues/6) proposes a GraphQL parser instead. See `transport/websocket.md` §2.6.
 - **A mutation's `true` means "published", not "applied".** Outcomes arrive through subscriptions.
+- **Inputs can need fields their declared type does not have.** akka-apps refuses a
+  `breakoutRoomCreate` room without `allPages` and `presId`, which the `BreakoutRoom` input in
+  `actions.graphql` does not declare; html5 sends both, and the middleware does not check inputs
+  against the declared types. The refusal is only in akka-apps' log: the mutation still returns
+  `true` and no rooms appear.
 - **3 declared mutations have no handler** (`allUsersClearEmoji`, `echoTestRunningAt`,
   `userSetEmojiStatus`). **2 handlers are not declared** but are callable
   (`presentationSetFitToWidth`, `userSetEchoTestRunning`).
