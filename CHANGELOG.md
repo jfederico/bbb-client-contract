@@ -2,7 +2,9 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.6 — 2026-12-16
+
+The same client API as 0.1.5 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
 
 - **Proposal test** `issue-31-declared-action-arguments`: a third check, that an argument a
   handler always requires is declared non-null (jfederico/bigbluebutton#34). Stock and loco-0.2 at
