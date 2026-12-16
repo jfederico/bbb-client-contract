@@ -2,7 +2,10 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.3 — 2026-12-16
+
+The same client API as 0.1.2 (BigBlueButton `v4.0.x-develop` at `5765cf7259`), now with its query
+language described, and `schema/` limited to what the server serves.
 
 - **Query language** (`query/`, `tools/gen_query.py`, `conformance/tools/introspect-grammar.mjs`): filters,
   sorting, paging, `distinct_on`, aggregates and streams, by rule from `schema/`, and checked against
