@@ -227,11 +227,12 @@ def parse_views(sql, rels):
 # ------------------------------------------------------------ Hasura metadata
 
 def load_types(src):
+    # Hasura serves only the files tables.yaml includes; a metadata file left out of it is not served.
+    included = re.findall(r'!include\s+"?([^"\s]+\.yaml)', src.show(f"{TABLES}/tables.yaml"))
     tables = {}
-    for p in src.ls(TABLES):
-        if p.endswith(".yaml") and not p.endswith("tables.yaml"):
-            d = yaml.safe_load(src.show(p)) or {}
-            tables[d["table"]["name"]] = d
+    for name in included:
+        d = yaml.safe_load(src.show(f"{TABLES}/{name}")) or {}
+        tables[d["table"]["name"]] = d
     gqlname = {t: ((d.get("configuration") or {}).get("custom_name") or t) for t, d in tables.items()}
     return tables, gqlname
 

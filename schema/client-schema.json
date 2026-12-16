@@ -537,59 +537,6 @@
     ]
    }
   },
-  "breakoutRoom_lastJoinedRoom": {
-   "sqlView": "v_breakoutRoom_lastJoinedRoom",
-   "fields": [
-    {
-     "name": "breakoutRoomMeetingId",
-     "column": "breakoutRoomMeetingId",
-     "sqlType": null,
-     "type": "unknown"
-    },
-    {
-     "name": "isDefaultName",
-     "column": "isDefaultName",
-     "sqlType": null,
-     "type": "unknown"
-    },
-    {
-     "name": "isUserCurrentlyInRoom",
-     "column": "isUserCurrentlyInRoom",
-     "sqlType": null,
-     "type": "unknown"
-    },
-    {
-     "name": "sequence",
-     "column": "sequence",
-     "sqlType": null,
-     "type": "unknown"
-    },
-    {
-     "name": "shortName",
-     "column": "shortName",
-     "sqlType": null,
-     "type": "unknown"
-    },
-    {
-     "name": "userId",
-     "column": "userId",
-     "sqlType": null,
-     "type": "unknown"
-    }
-   ],
-   "relationships": [],
-   "rowFilter": {},
-   "limit": null,
-   "allowAggregations": false,
-   "queryRootFields": [],
-   "subscriptionRootFields": [],
-   "comment": null,
-   "html5": {
-    "used": false,
-    "via": null,
-    "fieldsReferenced": []
-   }
-  },
   "breakoutRoom_participant": {
    "sqlView": "v_breakoutRoom_participant",
    "fields": [
@@ -9898,7 +9845,6 @@
   "notServed": [],
   "servedOnly": [],
   "typesNotServed": [
-   "breakoutRoom_lastJoinedRoom",
    "user_list_camera"
   ]
  }

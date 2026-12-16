@@ -547,5 +547,5 @@ x-bbb-session:
     with its authToken, then wait for user_current.joined. See ../transport/session.md.
   heartbeat: 'Every 10 s: GET /bigbluebutton/rtt-check, then the mutation userSetConnectionAlive with its X-Request-Id.
     See ../transport/session.md.'
-  readableTypes: 86
+  readableTypes: 85
   callableMutations: 112

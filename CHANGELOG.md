@@ -12,8 +12,9 @@ How versions are numbered, and how long a deprecated part keeps working: `VERSIO
 - **Transport:** `meeting_not_found` on connect comes from akka-apps, which can learn of a new meeting
   a moment after bbb-web answered `create` and `join`; a client may retry. Seen in CI right after an
   akka-apps restart.
-- **Finding:** `breakoutRoom_lastJoinedRoom` is in `schema/` but not served: its metadata file is
-  not included in Hasura's `tables.yaml`.
+- **Schema:** reads only the metadata files Hasura's `tables.yaml` includes, as the server does.
+  `breakoutRoom_lastJoinedRoom` is gone from `schema/` (85 types, 741 fields): its file is in the
+  source but not included, so the server never served it, and its 6 `unknown` field types with it.
 
 ## 0.1.2 — 2026-12-15
 

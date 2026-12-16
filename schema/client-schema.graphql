@@ -68,16 +68,6 @@ type breakoutRoom_createdLatest {
   startedAt: timestamptz
 }
 
-# view: v_breakoutRoom_lastJoinedRoom | row filter on: none | not used by html5
-type breakoutRoom_lastJoinedRoom {
-  breakoutRoomMeetingId: unknown
-  isDefaultName: unknown
-  isUserCurrentlyInRoom: unknown
-  sequence: unknown
-  shortName: unknown
-  userId: unknown
-}
-
 # view: v_breakoutRoom_participant | row filter on: x-hasura-meetingid | used by html5 (breakoutRoom.participants)
 type breakoutRoom_participant {
   isAudioOnly: Boolean

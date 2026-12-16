@@ -11,7 +11,6 @@ Every query and subscription is Hasura's generated GraphQL over the types in `sc
 - **14 of them** also have `T_aggregate` with the same arguments: `breakoutRoom`, `breakoutRoom_user_activity`, `caption`, `caption_history`, `poll`, `poll_option`, `poll_response`, `poll_user`, `pres_page`, `user`, `user_camera`, `user_guest`, `user_mediaGroup`, `user_session`.
 - **Every one of the 71** has `T_stream(batch_size: Int!, cursor: [T_stream_cursor_input]!, where)`, as a subscription only.
 - **14 types** are reached only through a relationship of another type: `breakoutRoom_assignedUser`, `breakoutRoom_participant`, `breakoutRoom_user_summary`, `breakoutroom_activity`, `chat_message_reaction`, `user_breakoutRoom_lastAssignedRoom`, `user_breakoutRoom_lastJoinedRoom`, `user_current_breakoutRoom_lastAssignedRoom`, `user_current_breakoutRoom_lastJoinedRoom`, `user_current_camera`, `user_list_camera`, `user_list_voice`, `user_lockSettings`, `user_ref`.
-- **Not served at all:** `breakoutRoom_lastJoinedRoom`. `schema/` lists it from its metadata file, but nothing reaches it: no root field, and no relationship. (For `breakoutRoom_lastJoinedRoom`, the file is not included in Hasura's `tables.yaml`.)
 - There is no `T_by_pk`. No type caps its rows.
 - Every row is already limited to the user's own meeting (and where noted in `schema/`, to the user); a `where` can only narrow it.
 

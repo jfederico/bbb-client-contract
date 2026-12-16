@@ -272,9 +272,6 @@
     "sequence"
    ]
   },
-  "breakoutRoom_lastJoinedRoom": {
-   "served": false
-  },
   "breakoutRoom_participant": {
    "served": true,
    "queryRoots": [],
