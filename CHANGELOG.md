@@ -2,6 +2,13 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Mutations:** a field the handler checks inside an argument (an item of a list argument, or the
+  object of a `json` argument) is a nested field, marked `in` in `validatedInput`, not a missing
+  argument. The two learning-analytics-dashboard plugin mutations no longer report `cardTitle`,
+  `columnTitle` and `value` as missing from `actions.graphql`.
+
 ## 0.1.3 — 2026-12-16
 
 The same client API as 0.1.2 (BigBlueButton `v4.0.x-develop` at `5765cf7259`), now with its query

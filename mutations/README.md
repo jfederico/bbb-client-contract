@@ -31,8 +31,6 @@ Mismatches between Hasura's `actions.graphql`, the action handlers and the html5
 - `chatSetVisible`: the handler requires `chatId`, missing from `actions.graphql`.
 - `chatSetVisible`: html5 sends `chatId`, missing from `actions.graphql`.
 - `echoTestRunningAt` is declared in Hasura but has no handler in `bbb-graphql-actions/src/actions`: calling it returns an error.
-- `pluginLearningAnalyticsDashboardDeleteUserData`: the handler requires `cardTitle`, `columnTitle`, missing from `actions.graphql`.
-- `pluginLearningAnalyticsDashboardUpsertUserData`: the handler requires `cardTitle`, `columnTitle`, `value`, missing from `actions.graphql`.
 - `presentationSetFitToWidth`: the handler requires `pageId`, `fitToWidth`, missing from `actions.graphql`.
 - `presentationSetFitToWidth` has a handler but is not declared in Hasura. The middleware still forwards it, so it is callable.
 - `userJoinMeeting`: the handler requires `clientIsMobile`, missing from `actions.graphql`.

@@ -76,8 +76,16 @@ def parse_graphql(text):
 def parse_handler(ts):
     guards = sorted({GUARDS[g] for g in GUARDS if re.search(r"\b" + g + r"\s*\(", ts)})
     validated = []
+    # Each throwErrorIfInvalidInput(<target>, [...]) call checks the fields that follow it, up to the next
+    # call. A target other than `input` is a value inside an argument (an item of a list, or a json
+    # argument's object), so its fields are nested, not arguments.
+    calls = [(c.start(), c.group(1)) for c in re.finditer(r"throwErrorIfInvalidInput\(\s*(\w+)", ts)]
     for m in re.finditer(r"\{\s*name\s*:\s*['\"](\w+)['\"]\s*,\s*type\s*:\s*['\"](\w+)['\"]\s*,\s*required\s*:\s*(true|false)", ts):
-        validated.append({"name": m.group(1), "type": m.group(2), "required": m.group(3) == "true"})
+        target = next((t for pos, t in reversed(calls) if pos < m.start()), "input")
+        v = {"name": m.group(1), "type": m.group(2), "required": m.group(3) == "true"}
+        if target != "input":
+            v["in"] = target
+        validated.append(v)
     other_checks = sorted({g for g in re.findall(r"\b(throwErrorIf\w+)\s*\(", ts)
                            if g not in GUARDS and g != "throwErrorIfInvalidInput"})
     errors = sorted(set(re.findall(r"new\s+ValidationError\(\s*[`'\"](.*?)[`'\"]\s*,\s*(\d+)", ts)))
@@ -131,9 +139,10 @@ def build(src):
             entry.update(parse_handler(src.show(handlers[name])))
             declared = {a["name"] for a in entry["args"]}
             nested = {f["name"] for a in entry["args"] for f in inputs.get(re.sub(r"[\[\]!]", "", a["type"]), [])}
-            checked = {v["name"] for v in entry["validatedInput"]}
+            checked = {v["name"] for v in entry["validatedInput"] if "in" not in v}
+            inside = {v["name"] for v in entry["validatedInput"] if "in" in v}
             entry["argsNotValidated"] = sorted(declared - checked)
-            entry["validatedNestedFields"] = sorted((checked - declared) & nested)
+            entry["validatedNestedFields"] = sorted(((checked - declared) & nested) | (inside - declared))
             missing = sorted(checked - declared - nested)
             entry["validatedButNotDeclared"] = missing
             required_missing = [v["name"] for v in entry["validatedInput"] if v["required"] and v["name"] in missing]

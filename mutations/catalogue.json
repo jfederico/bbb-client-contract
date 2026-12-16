@@ -247,42 +247,50 @@
     {
      "name": "captureNotesFilename",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "captureSlidesFilename",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "freeJoin",
      "type": "boolean",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "isDefaultName",
      "type": "boolean",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "name",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "sequence",
      "type": "int",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "shortName",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     },
     {
      "name": "users",
      "type": "stringArray",
-     "required": true
+     "required": true,
+     "in": "breakoutRooms"
     }
    ],
    "otherChecks": [],
@@ -1878,12 +1886,14 @@
     {
      "name": "guest",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "guests"
     },
     {
      "name": "status",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "guests"
     }
    ],
    "otherChecks": [],
@@ -2090,27 +2100,32 @@
     {
      "name": "groupId",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "entry"
     },
     {
      "name": "mediaType",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "entry"
     },
     {
      "name": "sender",
      "type": "boolean",
-     "required": true
+     "required": true,
+     "in": "entry"
     },
     {
      "name": "receiver",
      "type": "boolean",
-     "required": true
+     "required": true,
+     "in": "entry"
     },
     {
      "name": "active",
      "type": "boolean",
-     "required": true
+     "required": true,
+     "in": "entry"
     }
    ],
    "otherChecks": [],
@@ -3003,12 +3018,14 @@
     {
      "name": "cardTitle",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "userDataForLearningAnalyticsDashboard"
     },
     {
      "name": "columnTitle",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "userDataForLearningAnalyticsDashboard"
     }
    ],
    "otherChecks": [],
@@ -3021,11 +3038,11 @@
     "x-hasura-userid"
    ],
    "argsNotValidated": [],
-   "validatedNestedFields": [],
-   "validatedButNotDeclared": [
+   "validatedNestedFields": [
     "cardTitle",
     "columnTitle"
    ],
+   "validatedButNotDeclared": [],
    "html5SendsArgs": [
     "pluginName",
     "targetUserId",
@@ -3076,17 +3093,20 @@
     {
      "name": "cardTitle",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "userDataForLearningAnalyticsDashboard"
     },
     {
      "name": "columnTitle",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "userDataForLearningAnalyticsDashboard"
     },
     {
      "name": "value",
      "type": "string",
-     "required": true
+     "required": true,
+     "in": "userDataForLearningAnalyticsDashboard"
     }
    ],
    "otherChecks": [],
@@ -3099,12 +3119,12 @@
     "x-hasura-userid"
    ],
    "argsNotValidated": [],
-   "validatedNestedFields": [],
-   "validatedButNotDeclared": [
+   "validatedNestedFields": [
     "cardTitle",
     "columnTitle",
     "value"
    ],
+   "validatedButNotDeclared": [],
    "html5SendsArgs": [
     "pluginName",
     "targetUserId",
@@ -5978,8 +5998,6 @@
   "`chatSetVisible`: the handler requires `chatId`, missing from `actions.graphql`.",
   "`chatSetVisible`: html5 sends `chatId`, missing from `actions.graphql`.",
   "`echoTestRunningAt` is declared in Hasura but has no handler in `bbb-graphql-actions/src/actions`: calling it returns an error.",
-  "`pluginLearningAnalyticsDashboardDeleteUserData`: the handler requires `cardTitle`, `columnTitle`, missing from `actions.graphql`.",
-  "`pluginLearningAnalyticsDashboardUpsertUserData`: the handler requires `cardTitle`, `columnTitle`, `value`, missing from `actions.graphql`.",
   "`presentationSetFitToWidth`: the handler requires `pageId`, `fitToWidth`, missing from `actions.graphql`.",
   "`presentationSetFitToWidth` has a handler but is not declared in Hasura. The middleware still forwards it, so it is callable.",
   "`userJoinMeeting`: the handler requires `clientIsMobile`, missing from `actions.graphql`.",
