@@ -63,7 +63,7 @@ html5 client treats `id: "-1"` as "the server ended this session".
 | `param_missing` | One of the four headers is missing from `payload.headers`. | 4403 |
 | `too_many_connections` | The token already has `max_connections_per_session_token` connections (default **3**). | 4403 |
 | `check_authorization_error` | `bbb-web` refused the token (unknown token, or a valid token sent without its session cookie), or could not be reached. | 4403 |
-| `meeting_not_found` / `user_not_found` | `bbb-web` accepted the token but returned no meeting or user. | 4403 |
+| `meeting_not_found` / `user_not_found` | `bbb-web` accepted the token, but akka-apps (`/userInfo`) does not know the meeting or user. bbb-web answers `create` and `join` from its own memory and tells akka-apps through Redis, so right after `create`, while akka-apps is busy or starting, a client can connect before akka-apps knows the meeting. Retry after a moment. | 4403 |
 | `connections_limit_exceeded` | The server is at `max_connections` (default 500). Sent right after the upgrade, before `connection_init`. | 1011 |
 | `joined_another_window_reason` | Sent to an **existing** connection when the same session connects from another window. | 4403 |
 | *(none)* | `connection_init` not received within 30 s. | 4408 (retryable) |

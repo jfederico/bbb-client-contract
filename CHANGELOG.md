@@ -9,6 +9,9 @@ How versions are numbered, and how long a deprecated part keeps working: `VERSIO
   what a live server generates for every type. Already part of the API; the contract now describes
   it. The html5 gap report checks html5's root fields, operators and sort orders against it.
   Conformance: 27 tests (from 21), with `05-query`.
+- **Transport:** `meeting_not_found` on connect comes from akka-apps, which can learn of a new meeting
+  a moment after bbb-web answered `create` and `join`; a client may retry. Seen in CI right after an
+  akka-apps restart.
 - **Finding:** `breakoutRoom_lastJoinedRoom` is in `schema/` but not served: its metadata file is
   not included in Hasura's `tables.yaml`.
 
