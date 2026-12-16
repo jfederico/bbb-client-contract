@@ -1,6 +1,7 @@
 // Proposal: jfederico/bigbluebutton#31. What the server declares for each mutation (actions.graphql,
 // read here by introspection) covers what its handler in bbb-graphql-actions checks: every argument
-// the handler validates is declared, and every mutation with a handler is declared at all. The handlers' checks come from mutations/catalogue.json. Mutations
+// the handler validates is declared, one it always requires as non-null (jfederico/bigbluebutton#34),
+// and every mutation with a handler is declared at all. The handlers' checks come from mutations/catalogue.json. Mutations
 // do not pass through Hasura (the middleware sends them to bbb-graphql-actions), so this is about
 // what the server declares to clients, not what it accepts. Stock BigBlueButton fails these by
 // design. Run with `npm run test:proposals`. Needs the API secret.
@@ -66,4 +67,22 @@ test('every argument a handler validates is declared', (t) => {
     }
   }
   assert.deepEqual([...new Set(missing)], [], `not declared: ${missing.join(', ')}`);
+});
+
+test('an argument the handler always requires is declared non-null', (t) => {
+  if (!requireSecret(t)) return;
+  const nullable = [];
+  for (const [name, m] of entries) {
+    const args = s.declared[name];
+    if (!args) continue;
+    const nested = new Set(m.validatedNestedFields || []);
+    const top = m.validatedInput.filter((x) => !x.in && !nested.has(x.name));
+    for (const argName of new Set(top.map((x) => x.name))) {
+      // Required only when every check of it requires it: pollCreate's correctAnswer is required for a quiz only.
+      if (!top.filter((x) => x.name === argName).every((x) => x.required)) continue;
+      const a = args.find((x) => x.name === argName);
+      if (a && a.type.kind !== 'NON_NULL') nullable.push(`${name}(${argName})`);
+    }
+  }
+  assert.deepEqual(nullable, [], `required, declared nullable: ${nullable.join(', ')}`);
 });
