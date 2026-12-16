@@ -2,6 +2,14 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Proposal test** `issue-31-declared-action-arguments` (jfederico/bigbluebutton#31): the server
+  declares every argument the mutation handlers validate, and every mutation that has a handler.
+  Stock fails it (`cameraBroadcastStart`, `chatSetLastSeen`, `chatSetVisible`, `userJoinMeeting`,
+  `userSetConnectionAlive`; `presentationSetFitToWidth` and `userSetEchoTestRunning` undeclared).
+  38 proposal tests (from 36).
+
 ## 0.1.4 — 2026-12-16
 
 The same client API as 0.1.3 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
