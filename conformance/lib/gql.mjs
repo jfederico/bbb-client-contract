@@ -68,15 +68,27 @@ export class GqlClient {
     });
   }
 
-  /** Connect with the four headers the contract requires. */
-  connectAs(sessionToken, { clientType = 'conformance', isMobile = false, uuid } = {}) {
+  /**
+   * Connect with the four headers the contract requires. A refusal with meeting_not_found is tried
+   * again for a few seconds, as transport/websocket.md tells a client to: akka-apps can learn of a
+   * new meeting a moment after bbb-web answered create and join.
+   */
+  async connectAs(sessionToken, { clientType = 'conformance', isMobile = false, uuid, retryMs = 10000 } = {}) {
     if (uuid) this.clientSessionUUID = uuid;
-    return this.connect({
+    const headers = {
       'X-Session-Token': sessionToken,
       'X-ClientSessionUUID': this.clientSessionUUID,
       'X-ClientType': clientType,
       'X-ClientIsMobile': isMobile ? 'true' : 'false',
-    });
+    };
+    const until = Date.now() + retryMs;
+    for (;;) {
+      const r = await this.connect(headers);
+      if (r.ok || r.error?.messageId !== 'meeting_not_found' || Date.now() >= until) return r;
+      this.closed = null;
+      this.terminalError = null;
+      await new Promise((res) => setTimeout(res, 500));
+    }
   }
 
   waitClosed(timeoutMs = 10000) {
