@@ -70,7 +70,8 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
   new window and closes the old one (`joined_another_window_reason`).
 - Retry after close code 4408, after a close with no `id: "-1"` message, and after network
   errors. After 4403, the `messageId` sent just before it says why:
-  - `internal_error`: akka-apps could not be reached. Transient: retry after a moment.
+  - `internal_error`: akka-apps could not be reached. Transient: retry after a moment. (Proposed in
+    jfederico/bigbluebutton#40: closed with 1013 instead, without `id: "-1"`.)
   - `meeting_not_found` / `user_not_found`: retry for a few seconds right after `create` or
     `join` (akka-apps may not know the meeting yet). Later it is final: the meeting ended and
     was cleaned up, or akka-apps restarted ([§3.6](#36-when-akka-apps-restarts)).

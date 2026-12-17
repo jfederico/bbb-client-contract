@@ -69,6 +69,14 @@ html5 client treats `id: "-1"` as "the server ended this session".
 | `joined_another_window_reason` | Sent to an **existing** connection when the same session connects from another window. | 4403 |
 | *(none)* | `connection_init` not received within 30 s. | 4408 (retryable) |
 
+**Proposed: transient refusals closed with 1013** ([jfederico/bigbluebutton#40](https://github.com/jfederico/bigbluebutton/issues/40)).
+When bbb-web or akka-apps could not be asked (`check_authorization_error` because bbb-web was
+unreachable, or `internal_error`), the connection is closed with **1013** (Try Again Later) and the
+`messageId` as the close reason, without the `id: "-1"` message. graphql-transport-ws clients
+retry 1013, and html5 does so without changes. bbb-web refusing the token is still
+`check_authorization_error` with 4403. `npm run test:proposals` checks the `internal_error` case
+when it may stop akka-apps.
+
 Every refusal while the connection is being set up is closed with 4403, whatever its cause
 (`websrv/connhandler.go`). 4403 therefore does not by itself mean "do not retry": see
 [session.md](session.md#33-reconnecting) for which `messageId`s are worth a retry.

@@ -13,6 +13,11 @@ How versions are numbered, and how long a deprecated part keeps working: `VERSIO
   without an `id: "-1"` message (idle timeout, middleware exit, Hasura's own close), and which
   4403 `messageId`s are worth a retry: every refusal during setup is 4403, transient ones too.
 
+- **Proposal test** `issue-40-retryable-init-errors` (jfederico/bigbluebutton#40): a connection
+  refused while akka-apps is away is closed with 1013 and the `messageId` as the reason, without
+  `id: "-1"`. It stops akka-apps, so it runs only when `BBB_CONFORMANCE_STOP_AKKA` and
+  `BBB_CONFORMANCE_START_AKKA` are set.
+
 ## 0.1.7 — 2026-12-16
 
 The same client API as 0.1.6 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
