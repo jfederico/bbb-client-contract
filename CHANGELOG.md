@@ -2,7 +2,9 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.9 — 2026-12-17
+
+The same client API as 0.1.8 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
 
 - **Proposal test** `issue-42-akka-restart-meetings` (jfederico/bigbluebutton#42): after akka-apps
   restarts, a meeting that was running is ended in bbb-web too, its users are logged out, and its

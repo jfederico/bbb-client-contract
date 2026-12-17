@@ -18,7 +18,7 @@ The proposal behind it, for upstream: [RFC.md](RFC.md) (draft).
 | `conformance/` | Conformance test suite, run against a BBB 4.0.x server, and the live-schema reader |
 | `tools/` | Scripts that generate the above from the BBB source, the drift check and the CI steps |
 
-**Version 0.1.8** (`VERSION`), for BigBlueButton `v4.0.x-develop` at `5765cf7259`. What changed in
+**Version 0.1.9** (`VERSION`), for BigBlueButton `v4.0.x-develop` at `5765cf7259`. What changed in
 each version: `CHANGELOG.md`; how versions are numbered and how long a deprecated part keeps
 working: `VERSIONING.md`. Source in `~/xdev/bigbluebutton`.
 
@@ -68,7 +68,7 @@ The schedule itself is set in the CI settings (GitLab: CI/CD > Schedules); GitHu
 
 ## Status
 
-Version 0.1.8, generated from `v4.0.x-develop` at `5765cf7259`.
+Version 0.1.9, generated from `v4.0.x-develop` at `5765cf7259`.
 
 | Part | State |
 | --- | --- |
