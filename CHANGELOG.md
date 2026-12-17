@@ -2,7 +2,9 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.10 — 2026-12-17
+
+The same client API as 0.1.9 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
 
 - **Proposal test** `issue-44-disconnect-grace-setting` (jfederico/bigbluebutton#44): how long a
   user whose last connection closed stays in the meeting is the akka-apps setting
