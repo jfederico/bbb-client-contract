@@ -144,3 +144,12 @@ called from `BigBlueButtonActor.preStart`). It does not recreate them.
   again.
 
 There is no other signal that tells a restart from a meeting that ended normally.
+
+**Proposed: the restart ends the meeting everywhere** ([jfederico/bigbluebutton#42](https://github.com/jfederico/bigbluebutton/issues/42)).
+akka-apps ends each meeting it finds open at startup as a normal end does: its users are marked
+logged out, and it sends `MeetingEndedEvtMsg`, so bbb-web ends the meeting too (`getMeetingInfo`
+answers `notFound`, end callbacks run) and its `meetingID` can be created again. A `create` for a
+meeting bbb-web still runs is sent to akka-apps again, which ignores it for a meeting it runs, so a
+`create` akka-apps missed while it was down takes effect when the client repeats it. The voice
+conference and media rooms of the ended meeting are not cleaned up by this. `npm run
+test:proposals` checks it when it may stop akka-apps.

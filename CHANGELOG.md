@@ -2,6 +2,14 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Proposal test** `issue-42-akka-restart-meetings` (jfederico/bigbluebutton#42): after akka-apps
+  restarts, a meeting that was running is ended in bbb-web too, its users are logged out, and its
+  `meetingID` works again; a `create` akka-apps missed while down takes effect when repeated. Stops
+  akka-apps, so it runs only with `BBB_CONFORMANCE_STOP_AKKA` and `BBB_CONFORMANCE_START_AKKA`.
+  `transport/session.md` §3.6 describes the proposal.
+
 ## 0.1.8 — 2026-12-17
 
 The same client API as 0.1.7 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
