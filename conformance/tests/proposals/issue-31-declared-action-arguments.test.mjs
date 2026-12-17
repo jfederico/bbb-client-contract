@@ -1,7 +1,8 @@
 // Proposal: jfederico/bigbluebutton#31. What the server declares for each mutation (actions.graphql,
 // read here by introspection) covers what its handler in bbb-graphql-actions checks: every argument
 // the handler validates is declared, one it always requires as non-null (jfederico/bigbluebutton#34),
-// and every mutation with a handler is declared at all. The handlers' checks come from mutations/catalogue.json. Mutations
+// one the handler checks as JSON not as a plain scalar (jfederico/bigbluebutton#37), and every
+// mutation with a handler is declared at all. The handlers' checks come from mutations/catalogue.json. Mutations
 // do not pass through Hasura (the middleware sends them to bbb-graphql-actions), so this is about
 // what the server declares to clients, not what it accepts. Stock BigBlueButton fails these by
 // design. Run with `npm run test:proposals`. Needs the API secret.
@@ -20,7 +21,7 @@ const JOIN = `mutation ProposalJoin($authToken: String!, $clientType: String!, $
   userJoinMeeting(authToken: $authToken, clientType: $clientType, clientIsMobile: $clientIsMobile)
 }`;
 const MUTATIONS = `query ProposalMutationArgs {
-  __type(name: "mutation_root") { fields { name args { name type { kind name } } } }
+  __type(name: "mutation_root") { fields { name args { name type { kind name ofType { kind name } } } } }
 }`;
 const s = {};
 
@@ -85,4 +86,24 @@ test('an argument the handler always requires is declared non-null', (t) => {
     }
   }
   assert.deepEqual(nullable, [], `required, declared nullable: ${nullable.join(', ')}`);
+});
+
+test('an argument the handler checks as JSON is not declared as a plain scalar', (t) => {
+  if (!requireSecret(t)) return;
+  // json, a list or an input object all carry an object; String, Int, Float or Boolean cannot.
+  const SCALARS = new Set(['String', 'Int', 'Float', 'Boolean']);
+  const named = (type) => (type.kind === 'NON_NULL' ? type.ofType : type);
+  const wrong = [];
+  for (const [name, m] of entries) {
+    const args = s.declared[name];
+    if (!args) continue;
+    const nested = new Set(m.validatedNestedFields || []);
+    for (const v of m.validatedInput.filter((x) => !x.in && !nested.has(x.name))) {
+      if (!['json', 'jsonArray', 'objectArray'].includes(v.type)) continue;
+      const a = args.find((x) => x.name === v.name);
+      const type = a && named(a.type);
+      if (type?.kind === 'SCALAR' && SCALARS.has(type.name)) wrong.push(`${name}(${v.name}): ${type.name}`);
+    }
+  }
+  assert.deepEqual([...new Set(wrong)], [], `checked as JSON, declared as a scalar: ${wrong.join(', ')}`);
 });

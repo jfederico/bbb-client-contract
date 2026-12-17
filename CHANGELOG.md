@@ -2,6 +2,13 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Proposal test** `issue-31-declared-action-arguments`: a fourth check, that an argument a
+  handler checks as JSON is not declared as `String`, `Int`, `Float` or `Boolean`
+  (jfederico/bigbluebutton#37). Stock and loco-0.2 at `f581b7eaa8` fail it on `payloadJson` of
+  `pluginDataChannelPushEntry` and `pluginDataChannelReplaceEntry`.
+
 ## 0.1.6 — 2026-12-16
 
 The same client API as 0.1.5 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
