@@ -94,6 +94,10 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
   code, not a setting). When the meeting's `meetingExpireWhenLastUserLeftInMinutes` is 0, the
   user is removed at the next audit instead. On removal, `joined` becomes `false`, the user leaves
   the user list, and the presenter role moves on if they had it.
+  **Proposed: the 10 s is a setting** ([jfederico/bigbluebutton#44](https://github.com/jfederico/bigbluebutton/issues/44)),
+  akka-apps `apps.disconnectedUserGraceSec` (default 10), so removal comes that long to 10 s more
+  after the close. A client should not rely on a particular window: after reconnecting, it reads
+  `user_current.joined` and sends `userJoinMeeting` if it is `false`.
 - A client that stops sending without closing is closed by the middleware after 60 s idle
   ([websocket.md](websocket.md#23-rejections)), and the above follows.
 - **When the meeting ends, the socket is not closed.** The end arrives as data: `meeting.ended`
