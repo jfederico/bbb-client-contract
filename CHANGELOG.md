@@ -2,7 +2,9 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.8 — 2026-12-17
+
+The same client API as 0.1.7 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
 
 - **Disconnects** (`transport/session.md` §3.3, §3.4, new §3.6; `transport/websocket.md` §2.3):
   what a client sees when its socket drops (the user is removed 10 to 20 s later; reconnecting
