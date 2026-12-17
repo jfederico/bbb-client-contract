@@ -2,6 +2,17 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Disconnects** (`transport/session.md` §3.3, §3.4, new §3.6; `transport/websocket.md` §2.3):
+  what a client sees when its socket drops (the user is removed 10 to 20 s later; reconnecting
+  before that resumes the session, after it needs `userJoinMeeting` again), when it is ejected
+  (data only, rejoin refused through `joinErrorCode`, the eject reason codes), and when
+  akka-apps restarts (open meetings end with `ENDED_DUE_TO_SERVICE_INTERRUPTION`, reconnects get
+  `meeting_not_found` for good). Adds `internal_error` to the rejections, the closes that come
+  without an `id: "-1"` message (idle timeout, middleware exit, Hasura's own close), and which
+  4403 `messageId`s are worth a retry: every refusal during setup is 4403, transient ones too.
+
 ## 0.1.7 — 2026-12-16
 
 The same client API as 0.1.6 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).

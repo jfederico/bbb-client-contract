@@ -63,13 +63,26 @@ html5 client treats `id: "-1"` as "the server ended this session".
 | `param_missing` | One of the four headers is missing from `payload.headers`. | 4403 |
 | `too_many_connections` | The token already has `max_connections_per_session_token` connections (default **3**). | 4403 |
 | `check_authorization_error` | `bbb-web` refused the token (unknown token, or a valid token sent without its session cookie), or could not be reached. | 4403 |
-| `meeting_not_found` / `user_not_found` | `bbb-web` accepted the token, but akka-apps (`/userInfo`) does not know the meeting or user. bbb-web answers `create` and `join` from its own memory and tells akka-apps through Redis, so right after `create`, while akka-apps is busy or starting, a client can connect before akka-apps knows the meeting. Retry after a moment. | 4403 |
+| `meeting_not_found` / `user_not_found` | `bbb-web` accepted the token, but akka-apps (`/userInfo`) does not know the meeting or user. After akka-apps restarts, a meeting created before the restart is gone for good and stays `meeting_not_found` ([session.md](session.md#36-when-akka-apps-restarts)). bbb-web answers `create` and `join` from its own memory and tells akka-apps through Redis, so right after `create`, while akka-apps is busy or starting, a client can connect before akka-apps knows the meeting. Retry after a moment. | 4403 |
+| `internal_error` | bbb-web accepted the token, but akka-apps could not be asked (`/userInfo` unreachable, for example while akka-apps restarts). The fault is transient, but the close code is still 4403. Retry after a moment. | 4403 |
 | `connections_limit_exceeded` | The server is at `max_connections` (default 500). Sent right after the upgrade, before `connection_init`. | 1011 |
 | `joined_another_window_reason` | Sent to an **existing** connection when the same session connects from another window. | 4403 |
 | *(none)* | `connection_init` not received within 30 s. | 4408 (retryable) |
 
+Every refusal while the connection is being set up is closed with 4403, whatever its cause
+(`websrv/connhandler.go`). 4403 therefore does not by itself mean "do not retry": see
+[session.md](session.md#33-reconnecting) for which `messageId`s are worth a retry.
+
 Akka can also force a close with its own `messageId` (`session_token_replaced` at `4d1de5aa8c`). A meeting
 ending does **not** close the socket; see [session.md](session.md#34-leaving).
+
+Some closes come **without** an `id: "-1"` message:
+
+| Close | When |
+| --- | --- |
+| **1000** `idle timeout` | No message from the client for 60 s (`websocket_idle_timeout_seconds`, checked every 15 s). The heartbeat ([session.md](session.md#32-heartbeat)) prevents it. |
+| Abnormal (no close frame, 1006 in browsers) | The middleware process exited. It exits when it loses its Redis subscription (`websrv/rediscli.go`), and is restarted by systemd. Retry. |
+| Hasura's own code and reason | Hasura (`bbb-graphql-server`) closed the middleware's upstream connection with a close frame; the middleware passes it on and closes. When Hasura drops without a close frame, the middleware reconnects to it and the client sees nothing. |
 
 > **Observed on the deployed build `7d27e7e206`:** a `connection_init` whose payload has no
 > `headers` object at all is closed with **1011** and no error message, instead of `param_missing`.

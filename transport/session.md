@@ -68,8 +68,17 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
 
 - Reconnect with the **same** session token and `X-ClientSessionUUID`. A new UUID is treated as a
   new window and closes the old one (`joined_another_window_reason`).
-- Retry after close code 4408 and after network errors. Do **not** retry after 4403: the
-  `messageId` sent just before it says why the session ended.
+- Retry after close code 4408, after a close with no `id: "-1"` message, and after network
+  errors. After 4403, the `messageId` sent just before it says why:
+  - `internal_error`: akka-apps could not be reached. Transient: retry after a moment.
+  - `meeting_not_found` / `user_not_found`: retry for a few seconds right after `create` or
+    `join` (akka-apps may not know the meeting yet). Later it is final: the meeting ended and
+    was cleaned up, or akka-apps restarted ([§3.6](#36-when-akka-apps-restarts)).
+  - any other `messageId`: final. Do not retry.
+- **Within about 10 s of losing the socket** the session resumes as it was: reconnecting with the
+  same token and UUID clears the user's `disconnected` flag, and `userJoinMeeting` is not needed.
+  Later the user has been removed ([§3.4](#34-leaving)): the connection is still accepted, but
+  `user_current.joined` is `false` and the client must send `userJoinMeeting` again.
 - After reconnecting, subscriptions start over with a full result. Clients using `Patched_` must
   drop the previous result they patched against.
 
@@ -77,8 +86,15 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
 
 - `userLeaveMeeting` tells the server the user left on purpose.
 - If the socket closes without it, the middleware tells Akka that the connection closed
-  (`SendUserGraphqlConnectionClosedSysMsg` in `websrv/connhandler.go`). How long Akka keeps the user
-  in the meeting after that is decided in `akka-bbb-apps` and is not yet documented here.
+  (`SendUserGraphqlConnectionClosedSysMsg` in `websrv/connhandler.go`). When the user's last
+  connection closes, Akka sets the user's left flag at once: others see `user.disconnected = true`.
+  Akka's audit (every 10 s) removes a user whose flag is older than **10 s**, so removal comes
+  10 to 20 s after the close (`Users2x.findAllExpiredUserLeftFlags`; the 10 s is fixed in the
+  code, not a setting). When the meeting's `meetingExpireWhenLastUserLeftInMinutes` is 0, the
+  user is removed at the next audit instead. On removal, `joined` becomes `false`, the user leaves
+  the user list, and the presenter role moves on if they had it.
+- A client that stops sending without closing is closed by the middleware after 60 s idle
+  ([websocket.md](websocket.md#23-rejections)), and the above follows.
 - **When the meeting ends, the socket is not closed.** The end arrives as data: `meeting.ended`
   becomes `true` (with `endedReasonCode`, `endedBy`, `endedAt`) and `user_current.loggedOut`
   becomes `true`. The client then closes the socket itself. For a user who never joined,
@@ -90,8 +106,17 @@ The heartbeat also keeps the socket from hitting the middleware's **60 s idle ti
 - The server closes a connection with an `id: "-1"` error itself only when Akka sends
   `ForceUserGraphqlDisconnectionSysMsg`. At `4d1de5aa8c` that happens in one place: the user
   connected with a new session token (`session_token_replaced`,
-  `RegisterUserSessionTokenReqMsgHdlr.scala`). How ejection reaches the client is not yet
-  documented here.
+  `RegisterUserSessionTokenReqMsgHdlr.scala`).
+- **Ejection does not close the socket either.** It arrives as data: `user_current.ejected`
+  becomes `true`, with `ejectReason`, `ejectReasonCode` and `ejectedByModerator`, and the user
+  leaves the meeting. The client then closes the socket itself. The same token still connects,
+  but `userJoinMeeting` is refused: `user_current.joinErrorCode` is set
+  (`user_requested_eject_reason`, or `banned_user_rejoining_reason` when the user was banned).
+  Eject reason codes (`Users2x.scala`, `EjectReasonCode`): `not_eject_reason`,
+  `duplicate_user_in_meeting_eject_reason`, `not_enough_permission_eject_reason`,
+  `user_requested_eject_reason`, `system_requested_eject_reason`,
+  `validate_token_failed_eject_reason`, `user_inactivity_eject_reason`,
+  `banned_user_rejoining_reason`, `user_logged_out_reason`, `max_participants_reason`.
 
 ## 3.5 Media
 
@@ -99,3 +124,22 @@ Audio, video and screen sharing are not on this socket. In this build they go th
 default (`defaultFullAudioBridge: livekit` in the html5 settings; bridges per meeting in
 `meetingStaticData`). Their contract is a separate document still to be written; see the Phase 4
 roadmap item on media.
+
+## 3.6 When akka-apps restarts
+
+akka-apps keeps meetings in memory only. When it starts, it marks every meeting still open in the
+database as ended (`MeetingDAO.setAllMeetingsEnded`, reason `ENDED_DUE_TO_SERVICE_INTERRUPTION`,
+called from `BigBlueButtonActor.preStart`). It does not recreate them.
+
+- **Open connections** stay open. The end arrives as data, as for any end
+  ([§3.4](#34-leaving)): `meeting.ended` is `true` with `endedReasonCode`
+  `ENDED_DUE_TO_SERVICE_INTERRUPTION`. Unlike a normal end, the users' rows are not marked logged
+  out, so a client should act on `meeting.ended` rather than wait for `user_current.loggedOut`.
+- **While akka-apps is down**, new connections are refused with `internal_error`; retry.
+- **Once it is back**, connections for a meeting from before the restart are refused with
+  `meeting_not_found`, for good. bbb-web still lists the meeting, answers `create` for its
+  `meetingID` without telling akka-apps again, and accepts `join`, but akka-apps ignores those joins.
+  The meeting has to end in bbb-web (or be created under a new `meetingID`) before it can be used
+  again.
+
+There is no other signal that tells a restart from a meeting that ended normally.
