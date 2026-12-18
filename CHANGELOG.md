@@ -2,7 +2,9 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.11 — 2026-12-18
+
+The same client API as 0.1.10 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
 
 - **Proposal test** `issue-46-restart-voice-conference` (jfederico/bigbluebutton#46): after an
   akka-apps restart, the FreeSWITCH conference of a meeting that was running is ended. Opt-in: it
