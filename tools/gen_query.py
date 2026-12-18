@@ -102,7 +102,12 @@ def generate(out_dir, schema_dir=None):
     schema = json.load(open(os.path.join(schema_dir, "client-schema.json")))
     types = schema["types"]
     live = json.load(open(os.path.join(out_dir, "introspected.json")))
-    live_roots = json.load(open(os.path.join(schema_dir, "introspected.json")))["moderator"]
+    # The live root fields: from the schema just generated when it has a capture, else the
+    # contract's own (drift.py report generates static schemas on both sides).
+    roots_file = os.path.join(schema_dir, "introspected.json")
+    if not os.path.exists(roots_file):
+        roots_file = os.path.join(HERE, "schema", "introspected.json")
+    live_roots = json.load(open(roots_file))["moderator"]
 
     per_type, differences = {}, {}
     reach = targeted(types)

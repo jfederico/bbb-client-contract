@@ -2,6 +2,15 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Recorded at a newer commit:** BigBlueButton `v4.0.x-develop` at `72fe3af87c` (54 commits after
+  `5765cf7259`). `tools/drift.py report` finds no change to the client API between the two. The
+  html5 gap report counts one fewer use of `where` on an aggregate, since html5 changed a query.
+  The fork's server changes were rebased onto it as `v4.0.x-develop-loco-0.3`.
+- **Fixed** `tools/drift.py report`: generating the query part needs the live root fields, which a
+  static schema has none of; it now falls back to the contract's own capture.
+
 ## 0.1.11 — 2026-12-18
 
 The same client API as 0.1.10 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
