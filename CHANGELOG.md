@@ -2,6 +2,13 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **Proposal test** `issue-46-restart-voice-conference` (jfederico/bigbluebutton#46): after an
+  akka-apps restart, the FreeSWITCH conference of a meeting that was running is ended. Opt-in: it
+  stops akka-apps and puts a caller in FreeSWITCH through shell commands it is given.
+  `transport/session.md` §3.6 describes the proposal, and that LiveKit rooms are already deleted.
+
 ## 0.1.10 — 2026-12-17
 
 The same client API as 0.1.9 (BigBlueButton `v4.0.x-develop` at `5765cf7259`).
