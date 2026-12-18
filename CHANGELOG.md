@@ -2,7 +2,9 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
-## Unreleased
+## 0.1.12 — 2026-12-18
+
+The same client API as 0.1.11, now recorded at BigBlueButton `v4.0.x-develop` `72fe3af87c`.
 
 - **Recorded at a newer commit:** BigBlueButton `v4.0.x-develop` at `72fe3af87c` (54 commits after
   `5765cf7259`). `tools/drift.py report` finds no change to the client API between the two. The

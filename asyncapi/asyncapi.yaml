@@ -3,7 +3,7 @@ asyncapi: 3.1.0
 id: urn:bigbluebutton:client-websocket
 info:
   title: BigBlueButton client WebSocket
-  version: 0.1.11+72fe3af87c
+  version: 0.1.12+72fe3af87c
   description: |-
     The GraphQL WebSocket a BigBlueButton 4.0 client uses for everything but media: `graphql-transport-ws` through `bbb-graphql-middleware`. This document describes the **server**: `receive` operations are what a client sends, `send` operations what it gets.
 
@@ -449,7 +449,7 @@ components:
         extensions:
           type: object
 x-bbb-source:
-  contractVersion: 0.1.11
+  contractVersion: 0.1.12
   source: bigbluebutton
   describe: v4.0.7-286-g72fe3af87c
   commit: 72fe3af87c2ea90c66da5585b7a6957a76ea8c1f
