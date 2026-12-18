@@ -2,6 +2,10 @@
 
 How versions are numbered, and how long a deprecated part keeps working: `VERSIONING.md`.
 
+## Unreleased
+
+- **License:** LGPL-3.0-only, as BigBlueButton (`LICENSE`). Before this the repository had none.
+
 ## 0.1.12 — 2026-12-18
 
 The same client API as 0.1.11, now recorded at BigBlueButton `v4.0.x-develop` `72fe3af87c`.

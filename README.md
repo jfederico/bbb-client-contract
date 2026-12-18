@@ -133,3 +133,9 @@ Version 0.1.12, generated from `v4.0.x-develop` at `72fe3af87c`.
   source the contract describes. Its live schema is a subset of the source's: 2 types, 2 fields and
   the mutation `breakoutRoomUnassignUser` are in the source but not served, and it serves nothing
   the source lacks. Middleware behaviour differs more (see `conformance/README.md`).
+
+## License
+
+The contract, its generated files, tools and conformance suite are free software under the GNU
+Lesser General Public License, version 3 (LGPL-3.0-only), the license BigBlueButton itself uses.
+See [LICENSE](LICENSE).
